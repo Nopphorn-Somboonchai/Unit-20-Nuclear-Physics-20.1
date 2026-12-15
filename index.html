@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="สื่อการเรียนรู้ฟิสิกส์ ม.6 หัวข้อ 20.1 เสถียรภาพของนิวเคลียส (Nuclear Stability) - แรงนิวเคลียร์ พลังงานยึดเหนี่ยว ส่วนพร่องมวล และพลังงานยึดเหนี่ยวต่อนิวคลีออน โรงเรียนห้องสอนศึกษา ในพระอุปถัมภ์ฯ" />
+  <meta name="author" content="Nopphorn Somboonchai" />
+  <title>ฟิสิกส์ ม.6: หัวข้อ 20.1 เสถียรภาพของนิวเคลียส (Nuclear Stability) ⚛️</title>
+
+  <!-- Preconnect for Typography & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+
+  <!-- Google Fonts: Prompt, Sarabun, Lora, Fira Code -->
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&family=Lora:ital,wght@0,400..700;1,400..700&family=Fira+Code:wght@400;500;700&display=swap" />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&family=Lora:ital,wght@0,400..700;1,400..700&family=Fira+Code:wght@400;500;700&display=swap" />
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Local Offline KaTeX (No CDN) -->
+  <link rel="stylesheet" href="./vendor/katex/katex.min.css" />
+  <script defer src="./vendor/katex/katex.min.js"></script>
+  <script defer src="./vendor/katex/contrib/auto-render.min.js"></script>
+
+  <!-- Compiled Application Styles & Animations -->
+  <link rel="stylesheet" href="./assets/styles/style.css" />
+  <link rel="stylesheet" href="./assets/styles/animations.css" />
+</head>
+
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <a href="#main-content" class="skip-link">ข้ามไปยังเนื้อหาหลัก</a>
+
+  <!-- ==========================================================================
+       STICKY HEADER BANNER (PHYSICS LEARNING STANDARD v1.13.0)
+       ========================================================================== -->
+  <header class="text-white sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-3">
+      <div class="flex items-center gap-3">
+        <div
+          class="bg-indigo-500/20 text-cyan-300 p-3 rounded-xl border border-indigo-400/30 shadow-inner text-2xl flex items-center justify-center">
+          <i class="fa-solid fa-atom" aria-hidden="true"></i>
+        </div>
+        <div>
+          <p class="text-xl md:text-2xl font-bold tracking-wide text-white drop-shadow-md">
+            ฟิสิกส์ ม.6 บทที่ 20 ฟิสิกส์นิวเคลียร์และฟิสิกส์อนุภาค
+          </p>
+          <p class="text-xs md:text-sm text-cyan-200">
+            หัวข้อ 20.1 เสถียรภาพของนิวเคลียส (Nuclear Stability) | โรงเรียนห้องสอนศึกษา ในพระอุปถัมภ์ฯ
+          </p>
+        </div>
+      </div>
+
+      <div class="hidden md:flex items-center gap-2">
+        <span class="bg-black/40 text-cyan-300 px-3 py-1.5 rounded-full text-xs font-semibold border border-white/10">
+          <i class="fa-solid fa-graduation-cap mr-1" aria-hidden="true"></i> มัธยมศึกษาปีที่ 6
+        </span>
+        <button type="button" id="btn-header-home" data-nav-target="home" onclick="showSection('home')"
+          class="bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg text-xs font-medium border border-white/10 transition flex items-center gap-1 cursor-pointer">
+          <i class="fa-solid fa-house" aria-hidden="true"></i> หน้าแรก
+        </button>
+      </div>
+
+      <div class="w-full md:hidden flex items-center justify-between">
+        <span
+          class="bg-black/40 text-cyan-200 px-3 py-1.5 rounded-full text-[11px] font-semibold border border-white/10">
+          มัธยมศึกษาปีที่ 6
+        </span>
+        <button type="button" id="btn-mobile-menu" onclick="toggleMobileMenu()" aria-expanded="false"
+          aria-controls="mobile-menu"
+          class="bg-white/10 hover:bg-white/20 px-3 py-2 rounded-lg text-sm transition cursor-pointer"
+          aria-label="เปิด/ปิดเมนู">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-menu" aria-label="เมนูหลัก"
+      class="hidden md:hidden border-t border-white/10 bg-slate-950/95 backdrop-blur-md">
+      <div class="max-w-6xl mx-auto px-4 py-3 grid grid-cols-2 gap-2 text-sm font-medium text-white">
+        <button type="button" id="btn-mobile-home" data-nav-target="home" onclick="showSection('home')"
+          class="bg-white/10 hover:bg-white/20 rounded-lg py-2 transition cursor-pointer">หน้าหลัก</button>
+        <button type="button" data-nav-target="learn" onclick="showSection('learn')"
+          class="bg-white/10 hover:bg-white/20 rounded-lg py-2 transition cursor-pointer">บทเรียน PART A–D</button>
+        <button type="button" data-nav-target="simulations" onclick="showSection('simulations')"
+          class="bg-white/10 hover:bg-white/20 rounded-lg py-2 transition cursor-pointer">Simulations</button>
+        <button type="button" data-nav-target="practice" onclick="showSection('practice')"
+          class="bg-white/10 hover:bg-white/20 rounded-lg py-2 transition cursor-pointer">ฝึกทำโจทย์</button>
+        <button type="button" data-nav-target="exam" onclick="showSection('exam')"
+          class="bg-white/10 hover:bg-white/20 rounded-lg py-2 transition cursor-pointer">สอบเก็บคะแนน</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==========================================================================
+       MAIN CONTENT CONTAINER
+       ========================================================================== -->
+  <main id="main-content" class="flex-grow max-w-6xl w-full mx-auto px-4 py-6">
+
+    <!-- ========================================================================
+         SECTION 1: HOME / LANDING PORTAL (sec-home)
+         ======================================================================== -->
+    <section id="sec-home" class="space-y-8 animate-[fadeIn_0.5s_ease-out]">
+      <!-- Hero Welcome Card -->
+      <div
+        class="bg-gradient-to-br from-indigo-950/90 via-slate-900/95 to-slate-950 text-white rounded-3xl p-6 md:p-8 shadow-xl border border-indigo-500/30 flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
+        <div class="space-y-4 max-w-2xl relative z-10">
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 text-cyan-300 border border-indigo-400/30 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+            ว33206 ฟิสิกส์ 6 | ภาคเรียนที่ 2 | 5 ชั่วโมง
+          </div>
+          <h2 tabindex="-1"
+            class="text-2xl md:text-3xl font-extrabold tracking-tight text-white leading-tight focus:outline-none">
+            20.1 เสถียรภาพของนิวเคลียส <br class="hidden sm:inline" />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-indigo-300 to-purple-300">
+              Nuclear Stability &amp; พลังงานยึดเหนี่ยว
+            </span>
+          </h2>
+          <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+            โปรตอนในนิวเคลียสมีแรงผลักทางไฟฟ้าระหว่างกัน แล้วเพราะเหตุใดจึงรวมกันอยู่ได้?
+            เรียนรู้แรงนิวเคลียร์ซึ่งยึดเหนี่ยวนิวคลีออนไว้ คำนวณส่วนพร่องมวลและพลังงานยึดเหนี่ยว (\(E = (\Delta m)c^2\))
+            แล้วใช้พลังงานยึดเหนี่ยวต่อนิวคลีออนพิจารณาเสถียรภาพของนิวเคลียส
+          </p>
+          <div
+            class="flex items-center gap-3 bg-white/10 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/10 w-fit">
+            <div class="flex items-center gap-2 text-xs md:text-sm text-slate-200">
+              <i class="fa-solid fa-book-open-reader text-cyan-400 text-lg" aria-hidden="true"></i>
+              <span>เนื้อหา 4 ส่วน: <strong class="text-white">PART A–D</strong></span>
+            </div>
+            <button type="button" onclick="showSection('learn')"
+              class="text-cyan-300 hover:text-cyan-100 font-semibold text-xs flex items-center gap-1 transition ml-2 cursor-pointer">
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> เริ่มเรียน
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero Graphic: Inline SVG — separated nucleons weigh more than the nucleus they form -->
+        <div class="w-full md:w-72 flex justify-center relative z-10">
+          <svg class="w-64 h-56 drop-shadow-xl" viewBox="0 0 250 195" fill="none" xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="แผนภาพนิวเคลียสได้รับพลังงานยึดเหนี่ยวแล้วนิวคลีออนทั้งหมดแยกออกจากกัน พร้อมสมการ E เท่ากับ เดลตา m คูณ c กำลังสอง">
+            <defs>
+              <radialGradient id="nucleusGlow" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.5" />
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <!-- Nucleus: nucleons held together -->
+            <circle cx="55" cy="66" r="46" fill="url(#nucleusGlow)" />
+            <circle cx="44" cy="55" r="13" fill="#fbbf24" stroke="#fef3c7" stroke-width="1.5" />
+            <circle cx="66" cy="57" r="13" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1.5" />
+            <circle cx="45" cy="77" r="13" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1.5" />
+            <circle cx="67" cy="79" r="13" fill="#fbbf24" stroke="#fef3c7" stroke-width="1.5" />
+            <text x="44" y="59" fill="#0f172a" font-size="11" font-weight="bold" font-family="Fira Code" text-anchor="middle">p</text>
+            <text x="66" y="61" fill="#0f172a" font-size="11" font-weight="bold" font-family="Fira Code" text-anchor="middle">n</text>
+            <text x="45" y="81" fill="#0f172a" font-size="11" font-weight="bold" font-family="Fira Code" text-anchor="middle">n</text>
+            <text x="67" y="83" fill="#0f172a" font-size="11" font-weight="bold" font-family="Fira Code" text-anchor="middle">p</text>
+            <text x="55" y="124" fill="#7dd3fc" font-size="9.5" font-weight="bold" font-family="Prompt" text-anchor="middle">นิวเคลียส</text>
+
+            <!-- Binding energy -->
+            <line x1="108" y1="67" x2="140" y2="67" stroke="#4ade80" stroke-width="2.5" />
+            <polygon points="148,67 137,61 137,73" fill="#4ade80" />
+            <text x="127" y="55" fill="#86efac" font-size="11" font-weight="bold" font-family="Fira Code" text-anchor="middle">+ E</text>
+
+            <!-- Separated nucleons -->
+            <circle cx="174" cy="36" r="13" fill="#fbbf24" stroke="#fef3c7" stroke-width="1.5" />
+            <circle cx="222" cy="36" r="13" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1.5" />
+            <circle cx="174" cy="96" r="13" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1.5" />
+            <circle cx="222" cy="96" r="13" fill="#fbbf24" stroke="#fef3c7" stroke-width="1.5" />
+            <text x="174" y="40" fill="#0f172a" font-size="11" font-weight="bold" font-family="Fira Code" text-anchor="middle">p</text>
+            <text x="222" y="40" fill="#0f172a" font-size="11" font-weight="bold" font-family="Fira Code" text-anchor="middle">n</text>
+            <text x="174" y="100" fill="#0f172a" font-size="11" font-weight="bold" font-family="Fira Code" text-anchor="middle">n</text>
+            <text x="222" y="100" fill="#0f172a" font-size="11" font-weight="bold" font-family="Fira Code" text-anchor="middle">p</text>
+            <text x="198" y="124" fill="#7dd3fc" font-size="9.5" font-weight="bold" font-family="Prompt" text-anchor="middle">นิวคลีออนแยกกัน</text>
+
+            <!-- Bottom Formula Badges -->
+            <rect x="12" y="148" width="114" height="30" rx="6" fill="#0f172a" stroke="#334155" />
+            <text x="69" y="168" fill="#38bdf8" font-size="10.5" font-weight="bold" font-family="Fira Code"
+              text-anchor="middle">E = (Δm)c²</text>
+
+            <rect x="134" y="148" width="104" height="30" rx="6" fill="#0f172a" stroke="#334155" />
+            <text x="186" y="168" fill="#4ade80" font-size="10.5" font-weight="bold" font-family="Fira Code"
+              text-anchor="middle">A = Z + N</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- ======================================================================
+           4 MAIN ACTION NAVIGATION CARDS (all four available)
+           ====================================================================== -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- 1. Learn (available) -->
+        <button type="button" onclick="showSection('learn')" data-nav-card="learn" data-availability="available"
+          class="group text-left bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:border-blue-300 hover:shadow-md transition-all duration-300 relative overflow-hidden cursor-pointer">
+          <div
+            class="absolute top-0 right-0 w-24 h-24 bg-blue-50 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110">
+          </div>
+          <div
+            class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl mb-4 relative z-10">
+            <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-2 flex items-center gap-2 relative z-10">
+            1. บทเรียน PART A–D <i
+              class="fa-solid fa-arrow-right text-sm text-blue-500 opacity-0 group-hover:opacity-100 transform -translate-x-2 group-hover:translate-x-0 transition-all"
+              aria-hidden="true"></i>
+          </h3>
+          <p class="text-sm text-slate-600 leading-relaxed relative z-10">
+            นิวเคลียสและสัญลักษณ์นิวเคลียร์ แรงนิวเคลียร์ พลังงานยึดเหนี่ยว และพลังงานยึดเหนี่ยวต่อนิวคลีออนกับเสถียรภาพ
+          </p>
+        </button>
+
+        <!-- 2. Simulations (available: SIM01) -->
+        <button type="button" onclick="showSection('simulations')" data-nav-card="simulations"
+          data-availability="available"
+          class="group text-left bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:border-cyan-300 hover:shadow-md transition-all duration-300 relative overflow-hidden cursor-pointer">
+          <div
+            class="absolute top-0 right-0 w-24 h-24 bg-cyan-50 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110">
+          </div>
+          <div
+            class="w-12 h-12 bg-cyan-100 text-cyan-700 rounded-xl flex items-center justify-center text-xl mb-4 relative z-10">
+            <i class="fa-solid fa-flask" aria-hidden="true"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-2 flex items-center gap-2 relative z-10">
+            2. Simulations <i
+              class="fa-solid fa-arrow-right text-sm text-cyan-600 opacity-0 group-hover:opacity-100 transform -translate-x-2 group-hover:translate-x-0 transition-all"
+              aria-hidden="true"></i>
+          </h3>
+          <p class="text-sm text-slate-600 leading-relaxed relative z-10">
+            SIM01 เครื่องคำนวณพลังงานยึดเหนี่ยว — เลือกนิวไคลด์แล้วดูการคำนวณทีละขั้น ·
+            SIM02 สำรวจความสัมพันธ์ N–Z — เปรียบเทียบจำนวนนิวตรอนกับจำนวนโปรตอนของนิวเคลียสที่เสถียร ·
+            INFO01 อินโฟกราฟิกพลังงานยึดเหนี่ยวต่อนิวคลีออน — ดูว่าช่วงเลขมวลใดมีค่ามากที่สุด
+          </p>
+        </button>
+
+        <!-- 3. Practice (available: PRA01) -->
+        <button type="button" onclick="showSection('practice')" data-nav-card="practice"
+          data-availability="available"
+          class="group text-left bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:border-emerald-300 hover:shadow-md transition-all duration-300 relative overflow-hidden cursor-pointer">
+          <div
+            class="absolute top-0 right-0 w-24 h-24 bg-emerald-50 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110">
+          </div>
+          <div
+            class="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-xl flex items-center justify-center text-xl mb-4 relative z-10">
+            <i class="fa-solid fa-pencil" aria-hidden="true"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-2 flex items-center gap-2 relative z-10">
+            3. ฝึกทำโจทย์ <i
+              class="fa-solid fa-arrow-right text-sm text-emerald-600 opacity-0 group-hover:opacity-100 transform -translate-x-2 group-hover:translate-x-0 transition-all"
+              aria-hidden="true"></i>
+          </h3>
+          <p class="text-sm text-slate-600 leading-relaxed relative z-10">
+            โจทย์ 20 ข้อ ครอบคลุม PART A–D ตรวจคำตอบทันที พร้อมคำอธิบายและวิธีคิด มีโหมดมาตรฐานและโหมดสุ่มตัวเลข
+          </p>
+        </button>
+
+        <!-- 4. Exam (available: EXAM01) -->
+        <button type="button" onclick="showSection('exam')" data-nav-card="exam" data-availability="available"
+          class="group text-left bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:border-indigo-300 hover:shadow-md transition-all duration-300 relative overflow-hidden cursor-pointer">
+          <div
+            class="absolute top-0 right-0 w-24 h-24 bg-indigo-50 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110">
+          </div>
+          <div
+            class="w-12 h-12 bg-indigo-100 text-indigo-700 rounded-xl flex items-center justify-center text-xl mb-4 relative z-10">
+            <i class="fa-solid fa-stopwatch" aria-hidden="true"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-2 flex items-center gap-2 relative z-10">
+            4. สอบเก็บคะแนน <i
+              class="fa-solid fa-arrow-right text-sm text-indigo-600 opacity-0 group-hover:opacity-100 transform -translate-x-2 group-hover:translate-x-0 transition-all"
+              aria-hidden="true"></i>
+          </h3>
+          <p class="text-sm text-slate-600 leading-relaxed relative z-10">
+            ข้อสอบจับเวลา 5 ข้อ 10 คะแนน เวลา 15 นาที เกณฑ์ผ่าน 60% ตรวจและให้คะแนนอัตโนมัติ
+          </p>
+        </button>
+      </div>
+
+      <!-- Learning objectives -->
+      <div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+        <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+          <i class="fa-solid fa-bullseye text-cyan-600" aria-hidden="true"></i> จุดประสงค์การเรียนรู้ (สสวท.)
+        </h3>
+        <p class="text-sm text-slate-600">เมื่อเรียนจบหัวข้อ 20.1 (ใช้เวลาเรียนประมาณ 5 ชั่วโมง) ผู้เรียนสามารถ:</p>
+        <ol class="list-decimal pl-5 space-y-1.5 text-sm text-slate-800">
+          <li>อธิบายธรรมชาติของแรงนิวเคลียร์ (PART B)</li>
+          <li>อธิบายความสัมพันธ์ระหว่างแรงนิวเคลียร์กับเสถียรภาพของนิวเคลียส (PART B)</li>
+          <li>อธิบายความสัมพันธ์ระหว่างพลังงานยึดเหนี่ยวกับส่วนพร่องมวล (PART C)</li>
+          <li>คำนวณพลังงานยึดเหนี่ยวและพลังงานยึดเหนี่ยวต่อนิวคลีออน (PART C และ PART D)</li>
+          <li>อธิบายความสัมพันธ์ระหว่างพลังงานยึดเหนี่ยวกับเสถียรภาพของนิวเคลียส (PART D)</li>
+        </ol>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          <strong>คำถามสำคัญ:</strong> เพราะเหตุใดนิวเคลียสบางชนิดจึงเสถียรแต่บางชนิดไม่เสถียร
+        </p>
+      </div>
+
+      <!-- ======================================================================
+           4 QUICK CONCEPT SUMMARY CARDS (DARK SLATE BOX — สสวท. 20.1)
+           ====================================================================== -->
+      <div
+        class="bg-gradient-to-r from-slate-900 to-slate-950 p-6 rounded-2xl border border-slate-800 text-white shadow-lg space-y-4">
+        <div class="border-b border-slate-800 pb-3 flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-base font-bold text-slate-200 flex items-center gap-2">
+            <i class="fa-solid fa-atom text-cyan-400" aria-hidden="true"></i> สรุปแก่นทฤษฎีและสูตรสำคัญประจำหัวข้อ 20.1 (สสวท.)
+          </h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Card A -->
+          <div
+            class="bg-black/30 p-4 rounded-xl border border-white/10 hover:border-cyan-500/50 transition flex flex-col justify-between gap-3">
+            <div>
+              <div class="text-cyan-400 font-bold text-xs mb-1 uppercase tracking-wider flex items-center gap-1.5">
+                <i class="fa-solid fa-atom" aria-hidden="true"></i> PART A · นิวเคลียสและสัญลักษณ์นิวเคลียร์
+              </div>
+              <h4 class="font-bold text-sm mb-2 text-slate-100">นิวคลีออน ไอโซโทป และหน่วย u</h4>
+              <p class="text-xs text-slate-300 leading-relaxed mb-2">
+                นิวเคลียสประกอบด้วยโปรตอนและนิวตรอน เขียนแทนด้วยสัญลักษณ์นิวเคลียร์ \({}^{A}_{Z}\text{X}\) ที่บอกเลขมวลและเลขอะตอม
+              </p>
+              <div
+                class="text-xs font-mono text-cyan-300 bg-black/40 p-2 rounded text-center border border-white/5">
+                \( A = Z + N \)
+              </div>
+            </div>
+            <button type="button" onclick="openLearnPart('part-a')"
+              class="self-start text-cyan-300 hover:text-cyan-100 font-semibold text-xs flex items-center gap-1 cursor-pointer">
+              ไปที่ PART A <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <!-- Card B -->
+          <div
+            class="bg-black/30 p-4 rounded-xl border border-white/10 hover:border-blue-500/50 transition flex flex-col justify-between gap-3">
+            <div>
+              <div class="text-blue-400 font-bold text-xs mb-1 uppercase tracking-wider flex items-center gap-1.5">
+                <i class="fa-solid fa-magnet" aria-hidden="true"></i> PART B · 20.1.1 แรงนิวเคลียร์
+              </div>
+              <h4 class="font-bold text-sm mb-2 text-slate-100">แรงที่ยึดเหนี่ยวนิวคลีออนไว้ด้วยกัน</h4>
+              <p class="text-xs text-slate-300 leading-relaxed mb-2">
+                แรงดึงดูดระหว่างนิวคลีออนที่อยู่ติดกัน ไม่ขึ้นกับประจุและมวล และไม่ส่งผลต่ออิเล็กตรอน นิวเคลียสที่เสถียรมีจำนวนนิวตรอนดังนี้
+              </p>
+              <div
+                class="text-xs font-mono text-cyan-300 bg-black/40 p-2 rounded text-center border border-white/5 mb-2">
+                \( Z \lt 20:\ N \approx Z \quad|\quad Z \gt 20:\ N \gt Z \)
+              </div>
+              <ul class="space-y-1 text-[11px] text-slate-300 list-disc pl-4 leading-normal">
+                <li>นิวเคลียสเสถียรมีประมาณ 270 ชนิด</li>
+                <li>\(Z \gt 83\): ไม่มีนิวเคลียสที่มีเสถียรภาพ</li>
+              </ul>
+            </div>
+            <button type="button" onclick="openLearnPart('part-b')"
+              class="self-start text-cyan-300 hover:text-cyan-100 font-semibold text-xs flex items-center gap-1 cursor-pointer">
+              ไปที่ PART B <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <!-- Card C -->
+          <div
+            class="bg-black/30 p-4 rounded-xl border border-white/10 hover:border-purple-500/50 transition flex flex-col justify-between gap-3">
+            <div>
+              <div class="text-purple-400 font-bold text-xs mb-1 uppercase tracking-wider flex items-center gap-1.5">
+                <i class="fa-solid fa-bolt" aria-hidden="true"></i> PART C · 20.1.2 พลังงานยึดเหนี่ยว
+              </div>
+              <h4 class="font-bold text-sm mb-2 text-slate-100">ส่วนพร่องมวลเทียบเท่ากับพลังงาน</h4>
+              <p class="text-xs text-slate-300 leading-relaxed mb-2">
+                มวลของนิวเคลียสน้อยกว่ามวลรวมของนิวคลีออน ส่วนที่ต่างกันคือส่วนพร่องมวล \(\Delta m\)
+                ซึ่งเทียบเท่ากับพลังงานที่ใช้แยกนิวคลีออนทั้งหมดออกจากกัน
+              </p>
+              <div
+                class="text-xs font-mono text-cyan-300 bg-black/40 p-2 rounded text-center border border-white/5 mb-2">
+                \( E = (\Delta m)c^2 = (\Delta m)(931.5\ \text{MeV/u}) \)
+              </div>
+              <ul class="space-y-1 text-[11px] text-slate-300 list-disc pl-4 leading-normal">
+                <li>\(\Delta m\) = มวลรวมขององค์ประกอบอะตอม − มวลอะตอม</li>
+                <li>ดิวเทอรอน: \(\Delta m = 0.002388\ \text{u}\) เทียบเท่า 2.22 MeV</li>
+              </ul>
+            </div>
+            <button type="button" onclick="openLearnPart('part-c')"
+              class="self-start text-cyan-300 hover:text-cyan-100 font-semibold text-xs flex items-center gap-1 cursor-pointer">
+              ไปที่ PART C <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <!-- Card D -->
+          <div
+            class="bg-black/30 p-4 rounded-xl border border-white/10 hover:border-emerald-500/50 transition flex flex-col justify-between gap-3">
+            <div>
+              <div class="text-emerald-400 font-bold text-xs mb-1 tracking-wider flex items-center gap-1.5">
+                <i class="fa-solid fa-chart-area" aria-hidden="true"></i> PART D · พลังงานยึดเหนี่ยวต่อนิวคลีออน
+              </div>
+              <h4 class="font-bold text-sm mb-2 text-slate-100">ใช้เปรียบเทียบเสถียรภาพของนิวเคลียส</h4>
+              <p class="text-xs text-slate-300 leading-relaxed mb-2">
+                พลังงานเฉลี่ยที่ต้องใช้ทำให้นิวคลีออนแต่ละนิวคลีออนแยกออกจากกัน
+                มีค่ามากที่สุดในช่วงเลขมวลประมาณ 55–70
+              </p>
+              <div
+                class="text-xs font-mono text-cyan-300 bg-black/40 p-2 rounded text-center border border-white/5">
+                \( \frac{E}{A} = \frac{(\Delta m)(931.5\ \text{MeV/u})}{A} \)
+              </div>
+            </div>
+            <button type="button" onclick="openLearnPart('part-d')"
+              class="self-start text-cyan-300 hover:text-cyan-100 font-semibold text-xs flex items-center gap-1 cursor-pointer">
+              ไปที่ PART D <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 2: LEARN (sec-learn — 4 Sub-Tabs: PART A–D)
+         ======================================================================== -->
+    <section id="sec-learn" class="hidden space-y-6 animate-[fadeIn_0.3s_ease-out]">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <h2 tabindex="-1" class="text-2xl font-bold text-slate-800 focus:outline-none">
+            📖 บทเรียน: เสถียรภาพของนิวเคลียส
+          </h2>
+          <p class="text-sm text-slate-600">
+            PART A นิวเคลียสและสัญลักษณ์นิวเคลียร์ · PART B แรงนิวเคลียร์ · PART C พลังงานยึดเหนี่ยว · PART D พลังงานยึดเหนี่ยวต่อนิวคลีออนกับเสถียรภาพ
+          </p>
+        </div>
+        <button type="button" onclick="showSection('home')"
+          class="self-start sm:self-auto px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-sm font-semibold border border-slate-200 transition flex items-center gap-1.5 cursor-pointer">
+          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> กลับหน้าแรก
+        </button>
+      </div>
+
+      <!-- 4 Sub-Tab Navigation Pills -->
+      <div role="tablist" aria-label="ส่วนของบทเรียน"
+        class="flex items-center gap-2 bg-slate-100 p-1.5 rounded-xl border border-slate-200 overflow-x-auto">
+        <button type="button" role="tab" id="btn-tab-part-a" aria-controls="learn-tab-part-a" aria-selected="true"
+          onclick="switchLearnTab('part-a')"
+          class="flex-1 min-w-[160px] text-center py-2.5 text-xs md:text-sm font-bold rounded-lg transition-all duration-200 bg-white text-blue-600 shadow-sm cursor-pointer">
+          PART A · นิวเคลียสและสัญลักษณ์
+        </button>
+        <button type="button" role="tab" id="btn-tab-part-b" aria-controls="learn-tab-part-b" aria-selected="false"
+          onclick="switchLearnTab('part-b')"
+          class="flex-1 min-w-[160px] text-center py-2.5 text-xs md:text-sm font-bold rounded-lg transition-all duration-200 text-slate-500 hover:text-slate-800 hover:bg-slate-200/50 cursor-pointer">
+          PART B · 20.1.1 แรงนิวเคลียร์
+        </button>
+        <button type="button" role="tab" id="btn-tab-part-c" aria-controls="learn-tab-part-c" aria-selected="false"
+          onclick="switchLearnTab('part-c')"
+          class="flex-1 min-w-[160px] text-center py-2.5 text-xs md:text-sm font-bold rounded-lg transition-all duration-200 text-slate-500 hover:text-slate-800 hover:bg-slate-200/50 cursor-pointer">
+          PART C · 20.1.2 พลังงานยึดเหนี่ยว
+        </button>
+        <button type="button" role="tab" id="btn-tab-part-d" aria-controls="learn-tab-part-d" aria-selected="false"
+          onclick="switchLearnTab('part-d')"
+          class="flex-1 min-w-[160px] text-center py-2.5 text-xs md:text-sm font-bold rounded-lg transition-all duration-200 text-slate-500 hover:text-slate-800 hover:bg-slate-200/50 cursor-pointer">
+          PART D · พลังงานต่อนิวคลีออน
+        </button>
+      </div>
+
+      <!-- ======================================================================
+           PART A — นิวเคลียสและสัญลักษณ์นิวเคลียร์
+           ====================================================================== -->
+      <div id="learn-tab-part-a" role="tabpanel" aria-labelledby="btn-tab-part-a" tabindex="0" class="space-y-6">
+
+        <div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+          <h3 class="text-lg font-bold text-cyan-700 flex items-center gap-2">
+            <i class="fa-solid fa-atom" aria-hidden="true"></i> PART A · นิวเคลียสและสัญลักษณ์นิวเคลียร์
+          </h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            อะตอมเป็นองค์ประกอบพื้นฐานของสสารทุกชนิด ภายในอะตอมมีนิวเคลียสที่มีประจุไฟฟ้าบวกอยู่ตรงกลาง
+            และมีอิเล็กตรอนที่มีประจุไฟฟ้าลบเคลื่อนที่อยู่รอบ ๆ ส่วนนี้เตรียมคำศัพท์ สัญลักษณ์ และข้อมูลของนิวเคลียสที่จะใช้ตลอดหัวข้อ 20.1
+          </p>
+        </div>
+
+        <!-- A1: nucleons -->
+        <div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-4">
+          <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-circle-nodes text-blue-600" aria-hidden="true"></i> นิวคลีออน: สิ่งที่อยู่ภายในนิวเคลียส
+          </h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            ภายในนิวเคลียสมี<strong>โปรตอน</strong>ที่มีประจุไฟฟ้าบวก และ<strong>นิวตรอน</strong>ที่เป็นกลางทางไฟฟ้าอยู่รวมกัน
+            เรียกอนุภาคทั้งสองว่า <strong>นิวคลีออน (nucleon)</strong>
+          </p>
+          <ul class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <li class="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-1">
+              <div class="font-bold text-sm text-slate-900">โปรตอน (p)</div>
+              <p class="text-xs text-slate-700">ประจุไฟฟ้าบวก อยู่ในนิวเคลียส</p>
+              <p class="text-xs font-mono text-indigo-700">1.007276 u</p>
+            </li>
+            <li class="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-1">
+              <div class="font-bold text-sm text-slate-900">นิวตรอน (n)</div>
+              <p class="text-xs text-slate-700">เป็นกลางทางไฟฟ้า อยู่ในนิวเคลียส</p>
+              <p class="text-xs font-mono text-indigo-700">1.008665 u</p>
+            </li>
+            <li class="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-1">
+              <div class="font-bold text-sm text-slate-900">อิเล็กตรอน (e)</div>
+              <p class="text-xs text-slate-700">ประจุไฟฟ้าลบ อยู่รอบนิวเคลียส ไม่ใช่นิวคลีออน</p>
+              <p class="text-xs font-mono text-indigo-700">0.000549 u</p>
+            </li>
+          </ul>
+        </div>
+
+        <!-- A2: nuclear symbol -->
+        <div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+          <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-hashtag text-indigo-600" aria-hidden="true"></i> สัญลักษณ์นิวเคลียร์ (nuclear symbol)
+          </h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            สัญลักษณ์นิวเคลียร์แสดงจำนวนโปรตอนและจำนวนนิวตรอนในนิวเคลียสของธาตุ
+            เขียนเลขมวลไว้ด้านบนซ้ายและเขียนเลขอะตอมไว้ด้านล่างซ้ายของสัญลักษณ์ของธาตุ
+          </p>
+          <div class="sim-formula-box rounded-2xl p-4 md:p-5 space-y-3">
+            <div class="sim-formula-title">วิธีเขียนแบบสากล เมื่อ X แทนสัญลักษณ์ของธาตุใด ๆ</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="sim-formula-item">
+                <div class="sim-formula-label">สัญลักษณ์นิวเคลียร์</div>
+                <div class="sim-formula-math">\( {}^{A}_{Z}\text{X} \)</div>
+              </div>
+              <div class="sim-formula-item">
+                <div class="sim-formula-label">ความสัมพันธ์ของตัวเลข</div>
+                <div class="sim-formula-math-accent">\( A = Z + N \)</div>
+              </div>
+            </div>
+          </div>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700">
+            <li><strong>เลขอะตอม (atomic number, \(Z\))</strong> คือจำนวนโปรตอนในนิวเคลียส</li>
+            <li><strong>เลขมวล (mass number, \(A\))</strong> คือผลรวมของจำนวนโปรตอนและจำนวนนิวตรอนในนิวเคลียส</li>
+            <li><strong>เลขนิวตรอน (\(N\))</strong> คือจำนวนนิวตรอนในนิวเคลียส</li>
+          </ul>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            <strong>ตัวอย่างการอ่าน:</strong> \({}^{27}_{13}\text{Al}\) มีโปรตอน 13 โปรตอน และมีนิวตรอน \(N = A - Z = 27 - 13 = 14\) นิวตรอน
+          </p>
+        </div>
+
+        <!-- A3: isotopes -->
+        <div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-4">
+          <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-layer-group text-emerald-600" aria-hidden="true"></i> ไอโซโทป (isotope)
+          </h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            อะตอมของธาตุเดียวกันที่มีเลขมวลต่างกัน เรียกว่า <strong>ไอโซโทป</strong> ธาตุชนิดหนึ่งอาจมีหลายไอโซโทป
+            บางไอโซโทปมีอยู่ในธรรมชาติในสัดส่วนที่มากกว่าไอโซโทปอื่น และบางไอโซโทปได้จากการสังเคราะห์ ตัวอย่างไอโซโทปของคาร์บอน ได้แก่
+          </p>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <li class="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-1">
+              <div class="font-bold text-sm text-slate-900">คาร์บอน-11 \({}^{11}_{6}\text{C}\)</div>
+              <p class="text-xs text-slate-700">เกิดจากการสังเคราะห์ในห้องปฏิบัติการเท่านั้น</p>
+            </li>
+            <li class="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-1">
+              <div class="font-bold text-sm text-slate-900">คาร์บอน-12 \({}^{12}_{6}\text{C}\)</div>
+              <p class="text-xs text-slate-700">มีในธรรมชาติประมาณร้อยละ 98.90</p>
+            </li>
+            <li class="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-1">
+              <div class="font-bold text-sm text-slate-900">คาร์บอน-13 \({}^{13}_{6}\text{C}\)</div>
+              <p class="text-xs text-slate-700">มีในธรรมชาติเพียงร้อยละ 1.10</p>
+            </li>
+            <li class="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-1">
+              <div class="font-bold text-sm text-slate-900">คาร์บอน-14 \({}^{14}_{6}\text{C}\)</div>
+              <p class="text-xs text-slate-700">มีในธรรมชาติน้อยมาก</p>
+            </li>
+          </ul>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            <strong>การเรียกชื่อ:</strong> ใช้ชื่อธาตุตามด้วยเลขมวลของไอโซโทป เช่น คาร์บอน-14 หรือ ฮีเลียม-3
+            ส่วนไอโซโทปของไฮโดรเจนเป็นไอโซโทปชนิดแรกที่นักวิทยาศาสตร์ค้นพบ จึงมีชื่อเฉพาะตามตาราง 20.2
+          </p>
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-sm text-left border-collapse" data-table="20.2">
+              <caption class="sr-only">ตาราง 20.2 ชื่อไอโซโทปของไฮโดรเจนและชื่อนิวเคลียสของไอโซโทป</caption>
+              <thead>
+                <tr class="bg-slate-900 text-white">
+                  <th scope="col" class="p-3 font-bold">สัญลักษณ์นิวเคลียร์</th>
+                  <th scope="col" class="p-3 font-bold">ชื่อไอโซโทป</th>
+                  <th scope="col" class="p-3 font-bold">ชื่อนิวเคลียสของไอโซโทป</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white">
+                <tr><td class="p-3">\({}^{1}_{1}\text{H}\)</td><td class="p-3">โปรเทียม</td><td class="p-3">โปรตอน</td></tr>
+                <tr><td class="p-3">\({}^{2}_{1}\text{H}\)</td><td class="p-3">ดิวเทอเรียม</td><td class="p-3">ดิวเทอรอน</td></tr>
+                <tr><td class="p-3">\({}^{3}_{1}\text{H}\)</td><td class="p-3">ทริเทียม</td><td class="p-3">ทริทอน</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-slate-600">ตาราง 20.2 ชื่อไอโซโทปของไฮโดรเจนและชื่อนิวเคลียสของไอโซโทป (หนังสือเรียน หน้า 120)</p>
+        </div>
+
+        <!-- A4: atomic mass unit and table 20.1 -->
+        <div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-4">
+          <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-table text-amber-600" aria-hidden="true"></i> หน่วย u และตัวอย่างไอโซโทปที่มีนิวเคลียสเสถียร
+          </h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            มวลของอะตอมและนิวเคลียสเล็กมาก จึงนิยมใช้หน่วย <strong>u</strong> โดย \(1\ \text{u} = 1.660540 \times 10^{-27}\ \text{kg}\)
+            ซึ่งเท่ากับ \(\dfrac{1}{12}\) ของมวลของอะตอมของคาร์บอน-12
+          </p>
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full min-w-[640px] text-sm text-left border-collapse" data-table="20.1">
+              <caption class="sr-only">ตาราง 20.1 ตัวอย่างไอโซโทปของธาตุบางชนิดที่มีนิวเคลียสเป็นนิวเคลียสเสถียร</caption>
+              <thead>
+                <tr class="bg-slate-900 text-white">
+                  <th scope="col" class="p-3 font-bold">ไอโซโทป</th>
+                  <th scope="col" class="p-3 font-bold">สัญลักษณ์</th>
+                  <th scope="col" class="p-3 font-bold">เลขอะตอม \(Z\)</th>
+                  <th scope="col" class="p-3 font-bold">เลขมวล \(A\)</th>
+                  <th scope="col" class="p-3 font-bold">มวลอะตอม (u)</th>
+                  <th scope="col" class="p-3 font-bold">ปริมาณในธรรมชาติ (%)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white">
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">ไฮโดรเจน-1</th><td class="p-3">\({}^{1}_{1}\text{H}\)</td><td class="p-3 font-mono">1</td><td class="p-3 font-mono">1</td><td class="p-3 font-mono">1.007825</td><td class="p-3 font-mono">99.98</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">ไฮโดรเจน-2</th><td class="p-3">\({}^{2}_{1}\text{H}\)</td><td class="p-3 font-mono">1</td><td class="p-3 font-mono">2</td><td class="p-3 font-mono">2.014102</td><td class="p-3 font-mono">0.02</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">คาร์บอน-12</th><td class="p-3">\({}^{12}_{6}\text{C}\)</td><td class="p-3 font-mono">6</td><td class="p-3 font-mono">12</td><td class="p-3 font-mono">12.000000</td><td class="p-3 font-mono">98.90</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">คาร์บอน-13</th><td class="p-3">\({}^{13}_{6}\text{C}\)</td><td class="p-3 font-mono">6</td><td class="p-3 font-mono">13</td><td class="p-3 font-mono">13.003354</td><td class="p-3 font-mono">1.10</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">ออกซิเจน-16</th><td class="p-3">\({}^{16}_{8}\text{O}\)</td><td class="p-3 font-mono">8</td><td class="p-3 font-mono">16</td><td class="p-3 font-mono">15.994915</td><td class="p-3 font-mono">99.76</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">ออกซิเจน-17</th><td class="p-3">\({}^{17}_{8}\text{O}\)</td><td class="p-3 font-mono">8</td><td class="p-3 font-mono">17</td><td class="p-3 font-mono">16.999134</td><td class="p-3 font-mono">0.04</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">อะลูมิเนียม-27</th><td class="p-3">\({}^{27}_{13}\text{Al}\)</td><td class="p-3 font-mono">13</td><td class="p-3 font-mono">27</td><td class="p-3 font-mono">26.981538</td><td class="p-3 font-mono">100.00</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">คลอรีน-35</th><td class="p-3">\({}^{35}_{17}\text{Cl}\)</td><td class="p-3 font-mono">17</td><td class="p-3 font-mono">35</td><td class="p-3 font-mono">34.968853</td><td class="p-3 font-mono">75.78</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">แมงกานีส-55</th><td class="p-3">\({}^{55}_{25}\text{Mn}\)</td><td class="p-3 font-mono">25</td><td class="p-3 font-mono">55</td><td class="p-3 font-mono">54.938048</td><td class="p-3 font-mono">100.00</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">คริปทอน-84</th><td class="p-3">\({}^{84}_{36}\text{Kr}\)</td><td class="p-3 font-mono">36</td><td class="p-3 font-mono">84</td><td class="p-3 font-mono">83.911497</td><td class="p-3 font-mono">56.99</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">แคดเมียม-110</th><td class="p-3">\({}^{110}_{48}\text{Cd}\)</td><td class="p-3 font-mono">48</td><td class="p-3 font-mono">110</td><td class="p-3 font-mono">109.903008</td><td class="p-3 font-mono">12.49</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">แบเรียม-138</th><td class="p-3">\({}^{138}_{56}\text{Ba}\)</td><td class="p-3 font-mono">56</td><td class="p-3 font-mono">138</td><td class="p-3 font-mono">137.905247</td><td class="p-3 font-mono">71.70</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">ทังสเตน-182</th><td class="p-3">\({}^{182}_{74}\text{W}\)</td><td class="p-3 font-mono">74</td><td class="p-3 font-mono">182</td><td class="p-3 font-mono">181.948206</td><td class="p-3 font-mono">26.50</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">ทองคำ-197</th><td class="p-3">\({}^{197}_{79}\text{Au}\)</td><td class="p-3 font-mono">79</td><td class="p-3 font-mono">197</td><td class="p-3 font-mono">196.966570</td><td class="p-3 font-mono">100.00</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">ตะกั่ว-208</th><td class="p-3">\({}^{208}_{82}\text{Pb}\)</td><td class="p-3 font-mono">82</td><td class="p-3 font-mono">208</td><td class="p-3 font-mono">207.976652</td><td class="p-3 font-mono">52.30</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">บิสมัท-209</th><td class="p-3">\({}^{209}_{83}\text{Bi}\)</td><td class="p-3 font-mono">83</td><td class="p-3 font-mono">209</td><td class="p-3 font-mono">208.980401</td><td class="p-3 font-mono">100.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-slate-600">
+            ตาราง 20.1 ตัวอย่างไอโซโทปของธาตุบางชนิดที่มีนิวเคลียสเป็นนิวเคลียสเสถียร (หนังสือเรียน หน้า 116)
+            ที่มา: สหภาพเคมีบริสุทธิ์และเคมีประยุกต์ระหว่างประเทศ (IUPAC) ·
+            ไฮโดรเจน-1 เรียกว่าโปรเทียม และไฮโดรเจน-2 เรียกว่าดิวเทอเรียม
+          </p>
+        </div>
+
+        <!-- A5: bridge to the nuclear force -->
+        <div class="rounded-2xl p-5 md:p-6 border border-indigo-300 bg-indigo-50 space-y-3">
+          <h3 class="text-base font-bold text-indigo-900 flex items-center gap-2">
+            <i class="fa-solid fa-link" aria-hidden="true"></i> จากส่วนประกอบของนิวเคลียสสู่แรงที่ยึดเหนี่ยวไว้
+          </h3>
+          <p class="text-sm text-indigo-950 leading-relaxed">
+            โปรตอนมีประจุบวกเหมือนกัน จึงมีแรงผลักทางไฟฟ้าระหว่างกัน แต่โปรตอนหลายอนุภาคก็ยังรวมกันอยู่ในนิวเคลียสได้
+          </p>
+          <p class="text-sm text-indigo-950 leading-relaxed">
+            <strong>คำถามต่อไป:</strong> แรงใดยึดเหนี่ยวให้โปรตอนในนิวเคลียสรวมกันอยู่ได้ และเพราะเหตุใดนิวเคลียสบางชนิดจึงเสถียรแต่บางชนิดไม่เสถียร
+          </p>
+          <button type="button" onclick="openLearnPart('part-b')"
+            class="px-4 py-2 bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-bold rounded-lg transition cursor-pointer inline-flex items-center gap-2">
+            ไปที่ PART B: แรงนิวเคลียร์ <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- ======================================================================
+           PART B — 20.1.1 แรงนิวเคลียร์
+           ====================================================================== -->
+      <div id="learn-tab-part-b" role="tabpanel" aria-labelledby="btn-tab-part-b" tabindex="0" class="hidden space-y-6">
+
+        <div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+          <h3 class="text-lg font-bold text-cyan-700 flex items-center gap-2">
+            <i class="fa-solid fa-magnet" aria-hidden="true"></i> PART B · 20.1.1 แรงนิวเคลียร์
+          </h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            โปรตอนหลายอนุภาครวมกันอยู่ในนิวเคลียสได้ทั้งที่มีแรงผลักทางไฟฟ้าระหว่างกัน แสดงว่าต้องมีแรงอีกชนิดหนึ่งที่มีขนาดมากกว่าแรงไฟฟ้า
+            ยึดเหนี่ยวให้โปรตอนรวมกันอยู่ นักฟิสิกส์เรียกแรงนี้ว่า <strong>แรงนิวเคลียร์ (nuclear force)</strong>
+          </p>
+        </div>
+
+        <!-- B1: history -->
+        <div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-4">
+          <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-timeline text-amber-600" aria-hidden="true"></i> ความเป็นมาของแนวคิดเรื่องแรงนิวเคลียร์
+          </h3>
+          <ol class="relative border-l-2 border-slate-200 ml-2 space-y-4">
+            <li class="ml-5">
+              <span class="inline-block text-xs font-bold bg-slate-100 text-slate-800 border border-slate-300 rounded-full px-2.5 py-0.5">พ.ศ. 2462</span>
+              <p class="text-sm text-slate-700 mt-1">เออร์เนสต์ รัทเทอร์ฟอร์ด (Ernest Rutherford) เรียกนิวเคลียสของไฮโดรเจนว่าโปรตอน</p>
+            </li>
+            <li class="ml-5">
+              <span class="inline-block text-xs font-bold bg-slate-100 text-slate-800 border border-slate-300 rounded-full px-2.5 py-0.5">พ.ศ. 2475</span>
+              <p class="text-sm text-slate-700 mt-1">เจมส์ แชดวิก (James Chadwick) ค้นพบนิวตรอน นักฟิสิกส์ในช่วงนั้นจึงมั่นใจว่าในนิวเคลียสมีแรงอีกชนิดหนึ่งที่มีขนาดมากกว่าแรงผลักทางไฟฟ้าระหว่างโปรตอน</p>
+            </li>
+            <li class="ml-5">
+              <span class="inline-block text-xs font-bold bg-slate-100 text-slate-800 border border-slate-300 rounded-full px-2.5 py-0.5">พ.ศ. 2478</span>
+              <p class="text-sm text-slate-700 mt-1">ฮิเดกิ ยุกะวะ (Hideki Yukawa) เสนอทฤษฎีอธิบายธรรมชาติของแรงนิวเคลียร์ได้สำเร็จเป็นคนแรก และอธิบายผลการทดลองในช่วงเวลานั้นได้เป็นอย่างดี</p>
+            </li>
+            <li class="ml-5">
+              <span class="inline-block text-xs font-bold bg-cyan-100 text-cyan-900 border border-cyan-300 rounded-full px-2.5 py-0.5">ต่อมา</span>
+              <p class="text-sm text-slate-700 mt-1">มีหลักฐานเกี่ยวกับองค์ประกอบภายในโปรตอนและนิวตรอนที่ทฤษฎีของยุกะวะอธิบายไม่ได้ จึงต้องพัฒนาทฤษฎีขึ้นใหม่ แต่แนวคิดของยุกะวะนำไปสู่การค้นพบอนุภาคชนิดใหม่ที่มาจากอวกาศและความเข้าใจเรื่องอนุภาคมูลฐาน (เรียนต่อในหัวข้อ 20.5 ฟิสิกส์อนุภาค)</p>
+            </li>
+          </ol>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="rounded-xl border border-indigo-200 bg-indigo-50 p-4 space-y-1">
+              <div class="text-sm font-bold text-indigo-900 flex flex-wrap items-center gap-2">
+                เจมส์ แชดวิก (ค.ศ. 1891–1974)
+                <span class="text-xs font-semibold text-indigo-800 bg-white border border-indigo-200 px-2 py-0.5 rounded-full">เสริม</span>
+              </div>
+              <p class="text-sm text-slate-700">นักฟิสิกส์ชาวอังกฤษ ได้รับรางวัลโนเบลสาขาฟิสิกส์ พ.ศ. 2478 จากผลงานการค้นพบนิวตรอน</p>
+            </div>
+            <div class="rounded-xl border border-indigo-200 bg-indigo-50 p-4 space-y-1">
+              <div class="text-sm font-bold text-indigo-900 flex flex-wrap items-center gap-2">
+                ฮิเดกิ ยุกะวะ (ค.ศ. 1907–1981)
+                <span class="text-xs font-semibold text-indigo-800 bg-white border border-indigo-200 px-2 py-0.5 rounded-full">เสริม</span>
+              </div>
+              <p class="text-sm text-slate-700">นักฟิสิกส์ชาวญี่ปุ่น ได้รับรางวัลโนเบลสาขาฟิสิกส์ พ.ศ. 2492 จากผลงานด้านทฤษฎีเกี่ยวกับแรงนิวเคลียร์</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- B2: properties of the nuclear force -->
+        <div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-4">
+          <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-list-check text-indigo-600" aria-hidden="true"></i> สมบัติของแรงนิวเคลียร์
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-5 items-center">
+            <ul class="list-disc pl-5 space-y-2 text-sm text-slate-700 leading-relaxed">
+              <li>เป็น<strong>แรงดึงดูด</strong>ระหว่างโปรตอนกับโปรตอน นิวตรอนกับนิวตรอน และโปรตอนกับนิวตรอน</li>
+              <li><strong>ไม่ขึ้นกับประจุและมวล</strong>ของนิวคลีออน แรงระหว่างคู่นิวคลีออนเหล่านี้จึงมีค่าเท่ากัน</li>
+              <li>ส่งผลเฉพาะใน<strong>ระยะใกล้มาก (very short-range force)</strong> จึงกระทำระหว่างนิวคลีออนที่อยู่ติดกันเท่านั้น ไม่ส่งผลต่อนิวคลีออนอื่นที่อยู่ถัดออกไป</li>
+              <li><strong>ไม่ส่งผลต่ออิเล็กตรอน</strong></li>
+            </ul>
+            <svg viewBox="0 0 220 150" class="w-56 h-40 mx-auto" role="img"
+              aria-label="ภาพประกอบนิวคลีออนสี่อนุภาคเรียงกัน แรงนิวเคลียร์กระทำเฉพาะระหว่างนิวคลีออนที่อยู่ติดกัน ไม่กระทำกับนิวคลีออนที่อยู่ถัดออกไป">
+              <rect x="1" y="1" width="218" height="148" rx="12" fill="#f8fafc" stroke="#e2e8f0" />
+              <line x1="62" y1="66" x2="70" y2="66" stroke="#0891b2" stroke-width="4" />
+              <line x1="106" y1="66" x2="114" y2="66" stroke="#0891b2" stroke-width="4" />
+              <line x1="150" y1="66" x2="158" y2="66" stroke="#0891b2" stroke-width="4" />
+              <circle cx="44" cy="66" r="18" fill="#f59e0b" stroke="#b45309" />
+              <circle cx="88" cy="66" r="18" fill="#94a3b8" stroke="#475569" />
+              <circle cx="132" cy="66" r="18" fill="#f59e0b" stroke="#b45309" />
+              <circle cx="176" cy="66" r="18" fill="#94a3b8" stroke="#475569" />
+              <text x="44" y="71" fill="#0f172a" font-size="14" font-weight="bold" font-family="Prompt" text-anchor="middle">p</text>
+              <text x="88" y="71" fill="#0f172a" font-size="14" font-weight="bold" font-family="Prompt" text-anchor="middle">n</text>
+              <text x="132" y="71" fill="#0f172a" font-size="14" font-weight="bold" font-family="Prompt" text-anchor="middle">p</text>
+              <text x="176" y="71" fill="#0f172a" font-size="14" font-weight="bold" font-family="Prompt" text-anchor="middle">n</text>
+              <path d="M 44 42 C 60 22 116 22 132 42" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="4,3" fill="none" />
+              <text x="110" y="19" fill="#be123c" font-size="9.5" font-family="Prompt" text-anchor="middle">ไม่ติดกัน: ไม่มีแรงนิวเคลียร์</text>
+              <text x="110" y="108" fill="#0e7490" font-size="10.5" font-weight="bold" font-family="Prompt" text-anchor="middle">เส้นทึบ = แรงนิวเคลียร์ (แรงดึงดูด)</text>
+              <text x="110" y="125" fill="#334155" font-size="9.5" font-family="Prompt" text-anchor="middle">กระทำเฉพาะนิวคลีออนที่อยู่ติดกัน</text>
+              <text x="110" y="140" fill="#475569" font-size="9" font-family="Prompt" text-anchor="middle">ภาพประกอบ ไม่ตรงสเกลจริง</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- B3: stable nuclei -->
+        <div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+          <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-scale-balanced text-emerald-600" aria-hidden="true"></i> นิวเคลียสเสถียรและนิวเคลียสที่ไม่เสถียร
+          </h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            แรงนิวเคลียร์ทำให้นิวเคลียสของธาตุและไอโซโทปของธาตุ<strong>ประมาณ 270 ชนิด</strong>มีเสถียรภาพ คือไม่มีการเปลี่ยนสภาพตามเวลา
+            เรียกว่า <strong>นิวเคลียสเสถียร (stable nucleus)</strong> ในขณะเดียวกันยังมีนิวเคลียสอีก<strong>หลายร้อยชนิด</strong>ที่ไม่เสถียร
+            และพร้อมจะเปลี่ยนสภาพตลอดเวลา ตัวอย่างไอโซโทปที่มีนิวเคลียสเสถียรอยู่ในตาราง 20.1 (PART A)
+          </p>
+        </div>
+
+        <!-- B4: the activity of p.117 and its conclusions -->
+        <div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-4">
+          <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-chart-line text-purple-600" aria-hidden="true"></i> จำนวนนิวตรอนกับจำนวนโปรตอนของนิวเคลียสที่เสถียร
+          </h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            <strong>กิจกรรมลองทำดู:</strong> เขียนกราฟให้แกนตั้งแทนจำนวนนิวตรอน (\(N\)) และแกนนอนแทนจำนวนโปรตอน (\(Z\)) แล้ววาดจุดจากข้อมูลในตาราง 20.1
+            จากนั้นลากเส้นที่ \(N = Z\) สังเกตความสัมพันธ์ระหว่างจำนวนนิวตรอนกับจำนวนโปรตอนของนิวเคลียสที่เสถียร
+          </p>
+          <div class="rounded-xl border border-cyan-200 bg-cyan-50 p-3 text-sm text-slate-700 flex items-center justify-between gap-3 flex-wrap"
+            data-availability="available" data-link="sim02">
+            <span class="flex items-center gap-2">
+              <i class="fa-solid fa-diagram-project text-cyan-700" aria-hidden="true"></i>
+              <span>SIM02 ทำกิจกรรมนี้แบบโต้ตอบ: เลือกจุดของแต่ละไอโซโทป เปิด–ปิดเส้น N = Z และดูเส้นแบ่งที่ Z = 20 และ Z = 83</span>
+            </span>
+            <button type="button" onclick="showSection('simulations')"
+              class="min-h-[44px] px-4 py-2 bg-cyan-600 hover:bg-cyan-700 text-white text-sm font-bold rounded-lg transition cursor-pointer flex items-center gap-1.5">
+              <i class="fa-solid fa-flask" aria-hidden="true"></i> เปิดหน้า Simulations
+            </button>
+          </div>
+          <h4 class="text-sm font-bold text-slate-800">ข้อสรุปจากกราฟ</h4>
+          <ol class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+            <li class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
+              <div class="font-bold text-sm text-slate-900">\(Z \lt 20\)</div>
+              <p class="text-sm text-slate-700 leading-relaxed">นิวเคลียสที่เสถียรมีจำนวนนิวตรอน<strong>ประมาณเท่ากับ</strong>จำนวนโปรตอน</p>
+            </li>
+            <li class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
+              <div class="font-bold text-sm text-slate-900">\(Z > 20\)</div>
+              <p class="text-sm text-slate-700 leading-relaxed">นิวเคลียสที่เสถียรมีจำนวนนิวตรอน<strong>มากกว่า</strong>โปรตอน (\(N > Z\)) เพราะเมื่อโปรตอนเพิ่มขึ้น แรงผลักทางไฟฟ้ายิ่งเพิ่มขึ้น
+                จึงต้องมีนิวตรอนเพิ่มขึ้นอย่างเหมาะสม ให้มีแรงยึดเหนี่ยวทางนิวเคลียร์มากพอ</p>
+            </li>
+            <li class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
+              <div class="font-bold text-sm text-slate-900">\(Z > 83\)</div>
+              <p class="text-sm text-slate-700 leading-relaxed"><strong>ไม่มี</strong>นิวเคลียสที่มีเสถียรภาพ เพราะไม่ว่าจะเพิ่มจำนวนนิวตรอนเท่าไร
+                แรงนิวเคลียร์ก็ไม่สามารถชดเชยแรงผลักทางไฟฟ้าระหว่างโปรตอนจำนวนมากได้</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="rounded-2xl p-5 md:p-6 border border-amber-300 bg-amber-50 space-y-2">
+          <h3 class="text-base font-bold text-amber-950 flex items-center gap-2">
+            <i class="fa-solid fa-triangle-exclamation text-amber-700" aria-hidden="true"></i> นิวตรอนมากไม่ได้แปลว่าเสถียรเสมอ
+          </h3>
+          <p class="text-sm text-amber-950 leading-relaxed">
+            จำนวนนิวตรอนที่<strong>เหมาะสม</strong>ทำให้มีแรงนิวเคลียร์มากพอที่จะชดเชยแรงผลักทางไฟฟ้า แต่ถ้านิวตรอนมากเกินไป นิวเคลียสก็ไม่เสถียรได้
+          </p>
+        </div>
+
+        <!-- B5: misconceptions -->
+        <div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+          <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-circle-question text-rose-600" aria-hidden="true"></i> ความเข้าใจคลาดเคลื่อนที่พบบ่อย (PART B)
+          </h3>
+          <div class="space-y-3">
+            <div class="grid grid-cols-1 md:grid-cols-2 rounded-xl border border-slate-200 overflow-hidden">
+              <div class="bg-rose-50 p-4 text-sm text-rose-950 space-y-1">
+                <div class="font-bold text-rose-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> ความเข้าใจคลาดเคลื่อน</div>
+                <p>"แรงนิวเคลียร์ส่งผลได้ไกลเหมือนแรงไฟฟ้าและแรงโน้มถ่วง"</p>
+              </div>
+              <div class="bg-emerald-50 p-4 text-sm text-emerald-950 space-y-1">
+                <div class="font-bold text-emerald-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> แนวคิดที่ถูกต้อง</div>
+                <p>แรงนิวเคลียร์เป็นแรงที่ส่งผลเฉพาะในระยะใกล้มาก</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 rounded-xl border border-slate-200 overflow-hidden">
+              <div class="bg-rose-50 p-4 text-sm text-rose-950 space-y-1">
+                <div class="font-bold text-rose-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> ความเข้าใจคลาดเคลื่อน</div>
+                <p>"แรงนิวเคลียร์เป็นแรงดึงดูดระหว่างโปรตอนกับโปรตอนเท่านั้น"</p>
+              </div>
+              <div class="bg-emerald-50 p-4 text-sm text-emerald-950 space-y-1">
+                <div class="font-bold text-emerald-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> แนวคิดที่ถูกต้อง</div>
+                <p>แรงนิวเคลียร์เป็นแรงดึงดูดระหว่างโปรตอนกับโปรตอน นิวตรอนกับนิวตรอน และโปรตอนกับนิวตรอน</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 rounded-xl border border-slate-200 overflow-hidden">
+              <div class="bg-rose-50 p-4 text-sm text-rose-950 space-y-1">
+                <div class="font-bold text-rose-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> ความเข้าใจคลาดเคลื่อน</div>
+                <p>"แรงนิวเคลียร์ขึ้นกับขนาดของประจุไฟฟ้าและมวล"</p>
+              </div>
+              <div class="bg-emerald-50 p-4 text-sm text-emerald-950 space-y-1">
+                <div class="font-bold text-emerald-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> แนวคิดที่ถูกต้อง</div>
+                <p>แรงนิวเคลียร์ไม่ขึ้นกับขนาดของประจุไฟฟ้าและไม่ขึ้นกับมวล</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 rounded-xl border border-slate-200 overflow-hidden">
+              <div class="bg-rose-50 p-4 text-sm text-rose-950 space-y-1">
+                <div class="font-bold text-rose-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> ความเข้าใจคลาดเคลื่อน</div>
+                <p>"แรงนิวเคลียร์ทำให้ธาตุและไอโซโทปของธาตุทุกชนิดมีเสถียรภาพ"</p>
+              </div>
+              <div class="bg-emerald-50 p-4 text-sm text-emerald-950 space-y-1">
+                <div class="font-bold text-emerald-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> แนวคิดที่ถูกต้อง</div>
+                <p>แรงนิวเคลียร์ทำให้ธาตุและไอโซโทปของธาตุประมาณ 270 ชนิดมีเสถียรภาพ ยังมีธาตุและไอโซโทปของธาตุอีกหลายร้อยชนิดที่ถึงแม้จะมีแรงนิวเคลียร์ แต่ไม่มีเสถียรภาพ</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 rounded-xl border border-slate-200 overflow-hidden">
+              <div class="bg-rose-50 p-4 text-sm text-rose-950 space-y-1">
+                <div class="font-bold text-rose-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> ความเข้าใจคลาดเคลื่อน</div>
+                <p>"นิวเคลียสที่มีจำนวนนิวตรอนมากกว่าโปรตอน จะมีเสถียรภาพ"</p>
+              </div>
+              <div class="bg-emerald-50 p-4 text-sm text-emerald-950 space-y-1">
+                <div class="font-bold text-emerald-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> แนวคิดที่ถูกต้อง</div>
+                <p>ต้องมีจำนวนนิวตรอนมากกว่าโปรตอนในจำนวนที่เหมาะสม จึงมีเสถียรภาพ ถ้ามีนิวตรอนมากเกินไปหรือน้อยเกินไป นิวเคลียสจะไม่มีเสถียรภาพ</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 rounded-xl border border-slate-200 overflow-hidden">
+              <div class="bg-rose-50 p-4 text-sm text-rose-950 space-y-1">
+                <div class="font-bold text-rose-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> ความเข้าใจคลาดเคลื่อน</div>
+                <p>"แรงนิวเคลียร์เกิดขึ้นขณะเกิดระเบิดนิวเคลียร์เท่านั้น"</p>
+              </div>
+              <div class="bg-emerald-50 p-4 text-sm text-emerald-950 space-y-1">
+                <div class="font-bold text-emerald-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> แนวคิดที่ถูกต้อง</div>
+                <p>แรงนิวเคลียร์มีอยู่ในนิวเคลียสตลอดเวลา ทำให้นิวเคลียสมีเสถียรภาพ</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- B6: supplementary knowledge from the teacher manual -->
+        <div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-4">
+          <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-lightbulb text-amber-500" aria-hidden="true"></i> ความรู้เพิ่มเติม
+          </h3>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <article class="rounded-xl border border-indigo-200 bg-indigo-50 p-4 space-y-2 min-w-0">
+              <h4 class="text-sm font-bold text-indigo-900 flex flex-wrap items-center gap-2">
+                แถบเสถียรภาพ (belt of stability)
+                <span class="text-xs font-semibold text-indigo-800 bg-white border border-indigo-200 px-2 py-0.5 rounded-full">เสริม</span>
+              </h4>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                ถ้าเขียนกราฟ \(N\) กับ \(Z\) ของไอโซโทปทั้งหมดที่ค้นพบหรือสังเคราะห์ได้ จุดของนิวเคลียสที่เสถียรจะเรียงเป็นแถบยาว เรียกว่าแถบเสถียรภาพ
+                ส่วนนิวเคลียสที่อยู่นอกแถบมีแนวโน้มเปลี่ยนไปเป็นนิวเคลียสชนิดใหม่ที่มีเสถียรภาพมากกว่า
+              </p>
+              <ul class="list-disc pl-5 space-y-1 text-sm text-slate-700">
+                <li>\(Z > 83\): มีแนวโน้มสลายให้แอลฟา</li>
+                <li>เหนือแถบ (สัดส่วนนิวตรอนมากเกินไป): มีแนวโน้มสลายให้บีตาลบ</li>
+                <li>ใต้แถบ (สัดส่วนนิวตรอนน้อยเกินไป): มีแนวโน้มสลายให้บีตาบวก</li>
+              </ul>
+              <p class="text-xs text-slate-600">การสลายแต่ละชนิดเรียนในหัวข้อ 20.2 กัมมันตภาพรังสี</p>
+            </article>
+            <article class="rounded-xl border border-indigo-200 bg-indigo-50 p-4 space-y-2 min-w-0">
+              <h4 class="text-sm font-bold text-indigo-900 flex flex-wrap items-center gap-2">
+                รัศมีของนิวเคลียส
+                <span class="text-xs font-semibold text-indigo-800 bg-white border border-indigo-200 px-2 py-0.5 rounded-full">เสริม</span>
+              </h4>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                นิวเคลียสส่วนใหญ่มีลักษณะเป็นทรงกลม และมีรัศมีโดยเฉลี่ยขึ้นกับเลขมวล เมื่อ \(a = 1.2 \times 10^{-15}\ \text{m}\)
+              </p>
+              <div class="text-sm text-slate-900 overflow-x-auto">\[ r = aA^{1/3} \]</div>
+              <ul class="list-disc pl-5 space-y-1 text-sm text-slate-700">
+                <li>ไฮโดรเจน (\(A = 1\)) มีรัศมีประมาณ \(1.2 \times 10^{-15}\ \text{m}\)</li>
+                <li>ทองคำ (\(A = 197\)) มีรัศมีประมาณ \(7.0 \times 10^{-15}\ \text{m}\)</li>
+                <li>\(10^{-15}\ \text{m}\) เรียกว่า 1 เฟมโตเมตร หรือ 1 แฟร์มี (\(1\ \text{fm}\)) เล็กมากเมื่อเทียบกับขนาดของอะตอม ซึ่งประมาณ \(10^{-10}\ \text{m}\)</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <div class="rounded-2xl p-5 md:p-6 border border-indigo-300 bg-indigo-50 space-y-3">
+          <h3 class="text-base font-bold text-indigo-900 flex items-center gap-2">
+            <i class="fa-solid fa-link" aria-hidden="true"></i> จากแรงสู่พลังงาน
+          </h3>
+          <p class="text-sm text-indigo-950 leading-relaxed">
+            นอกจากพิจารณาจากแรงนิวเคลียร์แล้ว เรายังพิจารณาเสถียรภาพของนิวเคลียสได้จาก<strong>พลังงานที่ใช้ทำให้นิวคลีออนแยกออกจากกัน</strong>
+          </p>
+          <button type="button" onclick="openLearnPart('part-c')"
+            class="px-4 py-2 bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-bold rounded-lg transition cursor-pointer inline-flex items-center gap-2">
+            ไปที่ PART C: พลังงานยึดเหนี่ยว <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- ======================================================================
+           PART C — 20.1.2 พลังงานยึดเหนี่ยว
+           ====================================================================== -->
+      <div id="learn-tab-part-c" role="tabpanel" aria-labelledby="btn-tab-part-c" tabindex="0" class="hidden space-y-6">
+
+        <div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+          <h3 class="text-lg font-bold text-cyan-700 flex items-center gap-2">
+            <i class="fa-solid fa-bolt" aria-hidden="true"></i> PART C · 20.1.2 พลังงานยึดเหนี่ยว
+          </h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            อิเล็กตรอนไม่หลุดออกจากอะตอมเพราะมีแรงดึงดูดทางไฟฟ้าระหว่างอิเล็กตรอนกับโปรตอนในนิวเคลียส แต่ถ้าให้พลังงานมากพอ อิเล็กตรอนก็หลุดออกได้
+            เช่น ให้พลังงาน 13.6 eV แก่อะตอมของไฮโดรเจน ในทำนองเดียวกัน ถ้าให้พลังงานกับนิวเคลียสมากพอ นิวคลีออนก็หลุดออกจากนิวเคลียสได้
+            พลังงานนี้เกี่ยวข้องโดยตรงกับแรงนิวเคลียร์ที่ยึดเหนี่ยวนิวคลีออนไว้
+          </p>
+        </div>
+
+        <!-- C1: definition and the deuteron -->
+        <div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-4">
+          <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-burst text-amber-600" aria-hidden="true"></i> ความหมายของพลังงานยึดเหนี่ยว
+          </h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            <strong>พลังงานยึดเหนี่ยว (binding energy)</strong> คือพลังงานที่พอดีทำให้นิวคลีออน<strong>ทั้งหมด</strong>ในนิวเคลียสแยกออกจากกัน
+          </p>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-3">
+            <p class="text-sm text-slate-700 leading-relaxed">
+              <strong>ตัวอย่าง:</strong> ดิวเทอรอน (deuteron) คือนิวเคลียสของดิวเทอเรียม \({}^{2}_{1}\text{H}\) ประกอบด้วยโปรตอน 1 โปรตอน และนิวตรอน 1 นิวตรอน
+              เมื่อฉายรังสีแกมมาไปที่ดิวเทอรอน พบว่ารังสีแกมมาต้องมีพลังงานไม่น้อยกว่า 2.22 MeV จึงทำให้โปรตอนและนิวตรอนแยกออกจากกันได้
+            </p>
+            <svg viewBox="0 0 440 110" class="w-full max-w-lg h-auto mx-auto" role="img"
+              aria-label="แผนภาพรังสีแกมมาพลังงาน 2.22 เมกะอิเล็กตรอนโวลต์ตกกระทบดิวเทอรอน แล้วโปรตอนและนิวตรอนแยกออกจากกัน">
+              <path d="M 14 55 q 8 -16 16 0 t 16 0 t 16 0 t 16 0 t 16 0" stroke="#7c3aed" stroke-width="2.5" fill="none" />
+              <polygon points="108,55 97,49 97,61" fill="#7c3aed" />
+              <text x="58" y="30" fill="#5b21b6" font-size="12" font-weight="bold" font-family="Prompt" text-anchor="middle">รังสีแกมมา</text>
+              <text x="58" y="86" fill="#5b21b6" font-size="12" font-weight="bold" font-family="Fira Code" text-anchor="middle">≥ 2.22 MeV</text>
+              <circle cx="140" cy="55" r="17" fill="#f59e0b" stroke="#b45309" />
+              <circle cx="172" cy="55" r="17" fill="#94a3b8" stroke="#475569" />
+              <text x="140" y="60" fill="#0f172a" font-size="14" font-weight="bold" font-family="Prompt" text-anchor="middle">p</text>
+              <text x="172" y="60" fill="#0f172a" font-size="14" font-weight="bold" font-family="Prompt" text-anchor="middle">n</text>
+              <text x="156" y="94" fill="#334155" font-size="12" font-family="Prompt" text-anchor="middle">ดิวเทอรอน</text>
+              <line x1="208" y1="55" x2="252" y2="55" stroke="#334155" stroke-width="2.5" />
+              <polygon points="262,55 250,48 250,62" fill="#334155" />
+              <circle cx="300" cy="55" r="17" fill="#f59e0b" stroke="#b45309" />
+              <circle cx="400" cy="55" r="17" fill="#94a3b8" stroke="#475569" />
+              <text x="300" y="60" fill="#0f172a" font-size="14" font-weight="bold" font-family="Prompt" text-anchor="middle">p</text>
+              <text x="400" y="60" fill="#0f172a" font-size="14" font-weight="bold" font-family="Prompt" text-anchor="middle">n</text>
+              <text x="350" y="60" fill="#334155" font-size="16" font-weight="bold" font-family="Prompt" text-anchor="middle">+</text>
+              <text x="350" y="94" fill="#334155" font-size="12" font-family="Prompt" text-anchor="middle">แยกออกจากกัน</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- C2: table 20.3 and the mass of a nucleus -->
+        <div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-4">
+          <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-table text-indigo-600" aria-hidden="true"></i> มวลของนิวคลีออน อิเล็กตรอน และนิวเคลียส
+          </h3>
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-sm text-left border-collapse" data-table="20.3">
+              <caption class="sr-only">ตาราง 20.3 สัญลักษณ์นิวเคลียร์และมวลของนิวคลีออนและอิเล็กตรอน</caption>
+              <thead>
+                <tr class="bg-slate-900 text-white">
+                  <th scope="col" class="p-3 font-bold">สัญลักษณ์นิวเคลียร์</th>
+                  <th scope="col" class="p-3 font-bold">ชนิดของอนุภาค</th>
+                  <th scope="col" class="p-3 font-bold">มวล (u)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white">
+                <tr><td class="p-3">\({}^{1}_{1}\text{p}\) หรือ \({}^{1}_{1}\text{H}\)</td><td class="p-3">โปรตอน</td><td class="p-3 font-mono">1.007276</td></tr>
+                <tr><td class="p-3">\({}^{1}_{0}\text{n}\)</td><td class="p-3">นิวตรอน</td><td class="p-3 font-mono">1.008665</td></tr>
+                <tr><td class="p-3">\({}^{\ \ 0}_{-1}\text{e}\)</td><td class="p-3">อิเล็กตรอน</td><td class="p-3 font-mono">0.000549</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-slate-600">ตาราง 20.3 สัญลักษณ์นิวเคลียร์และมวลของนิวคลีออนและอิเล็กตรอน (หนังสือเรียน หน้า 120)</p>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            ตารางข้อมูลของธาตุทั่วไปมักให้<strong>มวลอะตอม</strong> ถ้าต้องการ<strong>มวลของนิวเคลียส</strong> ให้หักมวลรวมของอิเล็กตรอนในอะตอมออก
+          </p>
+          <div data-worked-example="deuteron" data-example-label="กรณีศึกษา"
+            class="bg-white rounded-2xl p-5 shadow-sm border-2 border-cyan-300 space-y-3 min-w-0"></div>
+        </div>
+
+        <!-- C3: where 931.5 MeV/u comes from -->
+        <div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+          <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-square-root-variable text-purple-600" aria-hidden="true"></i> ที่มาของค่า 931.5 MeV ต่อ 1 u
+          </h3>
+          <ol class="space-y-2">
+            <li class="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 min-w-0">
+              <div class="text-xs font-bold text-slate-600">ขั้นที่ 1 · ใช้ความสัมพันธ์ระหว่างมวลกับพลังงานของไอน์สไตน์กับมวล 1 u</div>
+              <div class="text-sm text-slate-900 overflow-x-auto">\[ E = mc^2 = (1.660540 \times 10^{-27}\ \text{kg})(2.997925 \times 10^{8}\ \text{m/s})^2 = 1.492419 \times 10^{-10}\ \text{J} \]</div>
+            </li>
+            <li class="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 min-w-0">
+              <div class="text-xs font-bold text-slate-600">ขั้นที่ 2 · เปลี่ยนเป็นหน่วยที่สะดวกในระดับนิวเคลียส โดย \(1\ \text{MeV} = 1.602177 \times 10^{-13}\ \text{J}\)</div>
+              <div class="text-sm text-slate-900 overflow-x-auto">\[ E = \dfrac{1.492419 \times 10^{-10}\ \text{J}}{1.602177 \times 10^{-13}\ \text{J/MeV}} = 931.4945\ \text{MeV} \]</div>
+            </li>
+          </ol>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            เพื่อความสะดวก เรามักใช้ค่า <strong>931.5 MeV</strong> เป็นพลังงานที่เทียบเท่ามวล 1 u
+          </p>
+        </div>
+
+        <!-- C4: mass defect -->
+        <div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+          <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-weight-scale text-blue-600" aria-hidden="true"></i> <span>ส่วนพร่องมวล (mass defect, \(\Delta m\))</span>
+          </h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            ในธรรมชาติ นิวเคลียสของธาตุและไอโซโทปทุกชนิดมีมวล<strong>น้อยกว่า</strong>มวลรวมของนิวคลีออนที่อยู่ภายใน
+            เพราะการที่นิวคลีออนจะมารวมกันอยู่ในนิวเคลียสได้ ต้องมีการเปลี่ยนมวลบางส่วนเป็นพลังงานสำหรับใช้ยึดเหนี่ยวให้อยู่ร่วมกัน
+            ส่วนของมวลที่แตกต่างกันนี้เรียกว่า <strong>ส่วนพร่องมวล</strong> ซึ่งเทียบเท่ากับพลังงานยึดเหนี่ยวของนิวเคลียส
+          </p>
+        </div>
+
+        <!-- C5: equations -->
+        <div class="sim-formula-box rounded-2xl p-4 md:p-5 space-y-3">
+          <div class="sim-formula-title">สูตรสำคัญ: ส่วนพร่องมวลและพลังงานยึดเหนี่ยว</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="sim-formula-item">
+              <div class="sim-formula-label">พลังงานยึดเหนี่ยวในหน่วยจูล เมื่อ \(\Delta m\) มีหน่วย kg (20.1a)</div>
+              <div class="sim-formula-math">\( E = (\Delta m)c^2 \)</div>
+            </div>
+            <div class="sim-formula-item">
+              <div class="sim-formula-label">พลังงานยึดเหนี่ยวในหน่วย MeV เมื่อ \(\Delta m\) มีหน่วย u (20.1b)</div>
+              <div class="sim-formula-math-accent">\( E = (\Delta m)(931.5\ \text{MeV/u}) \)</div>
+            </div>
+            <div class="sim-formula-item min-w-0">
+              <div class="sim-formula-label">ใช้มวลของโปรตอน นิวตรอน และอิเล็กตรอน (20.2a)</div>
+              <div class="sim-formula-math overflow-x-auto">\( \Delta m = [Zm_p + (A - Z)m_n + Zm_e] - m_x \)</div>
+            </div>
+            <div class="sim-formula-item min-w-0">
+              <div class="sim-formula-label">ใช้มวลอะตอมของไฮโดรเจน \(m_H = m_p + m_e\) (20.2b)</div>
+              <div class="sim-formula-math-accent overflow-x-auto">\( \Delta m = [Zm_H + (A - Z)m_n] - m_x \)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-4">
+          <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-circle-info text-cyan-600" aria-hidden="true"></i> ทำไมใช้มวลอะตอมแทนมวลของนิวเคลียสได้
+          </h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            มวลของนิวเคลียสไม่นิยมระบุในตารางธาตุหรือตารางข้อมูลทั่วไป จึงหาส่วนพร่องมวลจากผลต่างระหว่าง<strong>มวลรวมขององค์ประกอบอะตอม</strong>
+            (โปรตอน นิวตรอน และอิเล็กตรอน) กับ<strong>มวลอะตอม</strong> มวลรวมของอิเล็กตรอนอยู่ในทั้งสองปริมาณจึงหักล้างกันพอดี
+          </p>
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-sm text-left border-collapse">
+              <caption class="sr-only">ตัวแปรในสมการส่วนพร่องมวลและพลังงานยึดเหนี่ยว</caption>
+              <thead>
+                <tr class="bg-slate-900 text-white">
+                  <th scope="col" class="p-3 font-bold">สัญลักษณ์</th>
+                  <th scope="col" class="p-3 font-bold">ความหมาย</th>
+                  <th scope="col" class="p-3 font-bold">หน่วยหรือค่าที่ใช้</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white">
+                <tr><td class="p-3">\(\Delta m\)</td><td class="p-3">ส่วนพร่องมวล</td><td class="p-3 text-slate-700">u หรือ kg</td></tr>
+                <tr><td class="p-3">\(E\)</td><td class="p-3">พลังงานยึดเหนี่ยว</td><td class="p-3 text-slate-700">MeV หรือ J</td></tr>
+                <tr><td class="p-3">\(m_x\)</td><td class="p-3">มวลอะตอมของไอโซโทป \({}^{A}_{Z}\text{X}\)</td><td class="p-3 text-slate-700">u (จากตาราง 20.1 หรือโจทย์)</td></tr>
+                <tr><td class="p-3">\(m_p,\ m_n,\ m_e\)</td><td class="p-3">มวลของโปรตอน นิวตรอน และอิเล็กตรอน</td><td class="p-3 text-slate-700">ตาราง 20.3</td></tr>
+                <tr><td class="p-3">\(m_H\)</td><td class="p-3">มวลอะตอมของไฮโดรเจน \({}^{1}_{1}\text{H}\)</td><td class="p-3 text-slate-700">1.007825 u</td></tr>
+                <tr><td class="p-3">\(c\)</td><td class="p-3">อัตราเร็วของแสงในสุญญากาศ</td><td class="p-3 text-slate-700">ในตัวอย่างใช้ \(3 \times 10^{8}\ \text{m/s}\)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- C6: worked examples (rendered from the Physics Domain) -->
+        <div class="space-y-3">
+          <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-calculator text-emerald-600" aria-hidden="true"></i> ตัวอย่างการคำนวณพร้อมหน่วย
+          </h3>
+          <p class="text-sm text-slate-700">ตัวอย่าง 20.1 และ 20.2 จากหนังสือเรียน หน้า 123–125 ค่าทุกค่าคำนวณจากสูตรในโมดูลฟิสิกส์ของโปรเจกต์</p>
+          <div class="grid grid-cols-1 gap-4">
+            <div data-worked-example="carbon-12" data-example-label="ตัวอย่าง 20.1"
+              class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3 min-w-0"></div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div data-worked-example="chlorine-35" data-example-label="ตัวอย่าง 20.2 ก"
+              class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3 min-w-0"></div>
+            <div data-worked-example="manganese-55" data-example-label="ตัวอย่าง 20.2 ข"
+              class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3 min-w-0"></div>
+          </div>
+          <div class="rounded-xl border border-cyan-200 bg-cyan-50 p-3 text-sm text-slate-700 flex items-center justify-between gap-3 flex-wrap"
+            data-availability="available" data-link="sim01">
+            <span class="flex items-center gap-2">
+              <i class="fa-solid fa-calculator text-cyan-700" aria-hidden="true"></i>
+              <span>SIM01 เครื่องคำนวณพลังงานยึดเหนี่ยว: เลือกนิวไคลด์อื่น แล้วดูการคำนวณทีละขั้นด้วยสมการ (20.2a) หรือ (20.2b)</span>
+            </span>
+            <button type="button" onclick="showSection('simulations')"
+              class="min-h-[44px] px-4 py-2 bg-cyan-600 hover:bg-cyan-700 text-white text-sm font-bold rounded-lg transition cursor-pointer flex items-center gap-1.5">
+              <i class="fa-solid fa-flask" aria-hidden="true"></i> เปิดหน้า Simulations
+            </button>
+          </div>
+        </div>
+
+        <!-- C7: misconceptions -->
+        <div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+          <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-circle-question text-rose-600" aria-hidden="true"></i> ความเข้าใจคลาดเคลื่อนที่พบบ่อย (PART C)
+          </h3>
+          <div class="space-y-3">
+            <div class="grid grid-cols-1 md:grid-cols-2 rounded-xl border border-slate-200 overflow-hidden">
+              <div class="bg-rose-50 p-4 text-sm text-rose-950 space-y-1">
+                <div class="font-bold text-rose-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> ความเข้าใจคลาดเคลื่อน</div>
+                <p>"พลังงานยึดเหนี่ยวของนิวเคลียสมีค่าเท่ากับพลังงานที่พอดีทำให้นิวคลีออนบางนิวคลีออนในนิวเคลียสแยกออกจากกัน"</p>
+              </div>
+              <div class="bg-emerald-50 p-4 text-sm text-emerald-950 space-y-1">
+                <div class="font-bold text-emerald-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> แนวคิดที่ถูกต้อง</div>
+                <p>พลังงานยึดเหนี่ยวของนิวเคลียสมีค่าเท่ากับพลังงานที่พอดีทำให้นิวคลีออนทั้งหมดในนิวเคลียสแยกออกจากกัน</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 rounded-xl border border-slate-200 overflow-hidden">
+              <div class="bg-rose-50 p-4 text-sm text-rose-950 space-y-1">
+                <div class="font-bold text-rose-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> ความเข้าใจคลาดเคลื่อน</div>
+                <p>"นิวเคลียสเสถียรที่มีพลังงานยึดเหนี่ยวมาก เป็นนิวเคลียสที่มีเสถียรภาพสูง"</p>
+              </div>
+              <div class="bg-emerald-50 p-4 text-sm text-emerald-950 space-y-1">
+                <div class="font-bold text-emerald-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> แนวคิดที่ถูกต้อง</div>
+                <p>นิวเคลียสเสถียรที่มีพลังงานยึดเหนี่ยวต่อนิวคลีออนมาก จะเป็นนิวเคลียสที่มีเสถียรภาพสูง (เรียนต่อใน PART D)</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 rounded-xl border border-slate-200 overflow-hidden">
+              <div class="bg-rose-50 p-4 text-sm text-rose-950 space-y-1">
+                <div class="font-bold text-rose-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> ความเข้าใจคลาดเคลื่อน</div>
+                <p>"นิวเคลียสใด ๆ ที่มีพลังงานยึดเหนี่ยวต่อนิวคลีออนมาก เป็นนิวเคลียสที่เสถียร"</p>
+              </div>
+              <div class="bg-emerald-50 p-4 text-sm text-emerald-950 space-y-1">
+                <div class="font-bold text-emerald-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> แนวคิดที่ถูกต้อง</div>
+                <p>นิวเคลียสใด ๆ ที่มีพลังงานยึดเหนี่ยวต่อนิวคลีออนมาก อาจเป็นนิวเคลียสที่เสถียรหรือไม่เสถียรก็ได้</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl p-5 md:p-6 border border-indigo-300 bg-indigo-50 space-y-3">
+          <h3 class="text-base font-bold text-indigo-900 flex items-center gap-2">
+            <i class="fa-solid fa-link" aria-hidden="true"></i> นิวเคลียสที่มีพลังงานยึดเหนี่ยวมาก เสถียรกว่าจริงหรือ
+          </h3>
+          <p class="text-sm text-indigo-950 leading-relaxed">
+            พลังงานยึดเหนี่ยวของคาร์บอน-12 คือ 92.16 MeV ส่วนของแมงกานีส-55 คือ 482.1 MeV ค่าที่มากกว่านี้บอกว่าแมงกานีส-55 เสถียรกว่าหรือไม่
+          </p>
+          <button type="button" onclick="openLearnPart('part-d')"
+            class="px-4 py-2 bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-bold rounded-lg transition cursor-pointer inline-flex items-center gap-2">
+            ไปที่ PART D: พลังงานยึดเหนี่ยวต่อนิวคลีออน <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- ======================================================================
+           PART D — พลังงานยึดเหนี่ยวต่อนิวคลีออนกับเสถียรภาพ
+           ====================================================================== -->
+      <div id="learn-tab-part-d" role="tabpanel" aria-labelledby="btn-tab-part-d" tabindex="0" class="hidden space-y-6">
+
+        <div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+          <h3 class="text-lg font-bold text-cyan-700 flex items-center gap-2">
+            <i class="fa-solid fa-chart-area" aria-hidden="true"></i> PART D · พลังงานยึดเหนี่ยวต่อนิวคลีออนกับเสถียรภาพ
+          </h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            จากตัวอย่าง 20.1 และ 20.2 นิวเคลียสที่มีจำนวนนิวคลีออนมากมีพลังงานยึดเหนี่ยวมากกว่านิวเคลียสที่มีจำนวนนิวคลีออนน้อย
+            แต่จะสรุปว่านิวเคลียสที่มีพลังงานยึดเหนี่ยวมากกว่าเป็นนิวเคลียสที่เสถียรกว่า<strong>ไม่ได้</strong>
+            เพราะนิวเคลียสที่มีเลขอะตอมมากกว่า 83 มีพลังงานยึดเหนี่ยวมากแต่ไม่เสถียร
+          </p>
+        </div>
+
+        <!-- D1: binding energy per nucleon -->
+        <div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+          <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-divide text-indigo-600" aria-hidden="true"></i> พลังงานยึดเหนี่ยวต่อนิวคลีออน
+          </h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            การพิจารณาว่านิวเคลียสใดมีเสถียรภาพมากหรือน้อย ต้องพิจารณา<strong>พลังงานยึดเหนี่ยวต่อนิวคลีออน</strong>
+            ซึ่งเป็นพลังงาน<strong>เฉลี่ย</strong>ที่ต้องใช้ในการทำให้นิวคลีออนแต่ละนิวคลีออนในนิวเคลียสแยกออกจากกัน
+          </p>
+          <div class="sim-formula-box rounded-2xl p-4 md:p-5 space-y-3">
+            <div class="sim-formula-title">สูตรสำคัญ: พลังงานยึดเหนี่ยวต่อนิวคลีออน</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="sim-formula-item">
+                <div class="sim-formula-label">หน่วย J/nucleon (20.3a)</div>
+                <div class="sim-formula-math">\( \dfrac{E}{A} = \dfrac{(\Delta m)c^2}{A} \)</div>
+              </div>
+              <div class="sim-formula-item">
+                <div class="sim-formula-label">หน่วย MeV/nucleon เมื่อ \(\Delta m\) มีหน่วย u (20.3b)</div>
+                <div class="sim-formula-math-accent">\( \dfrac{E}{A} = \dfrac{(\Delta m)(931.5\ \text{MeV/u})}{A} \)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- D2: E/A against A -->
+        <div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-4">
+          <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-chart-line text-purple-600" aria-hidden="true"></i> พลังงานยึดเหนี่ยวต่อนิวคลีออนกับเลขมวล
+          </h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+            <li>นิวเคลียสที่มีเลขมวลประมาณ <strong>55–70</strong> มีพลังงานยึดเหนี่ยวต่อนิวคลีออนมากกว่านิวเคลียสในช่วงเลขมวลอื่น ๆ
+              การทำให้นิวคลีออนในนิวเคลียสช่วงนี้แยกออกจากกันจึงทำได้ยากกว่า</li>
+            <li><strong>นิกเกิล \({}^{62}_{28}\text{Ni}\)</strong> มีพลังงานยึดเหนี่ยวต่อนิวคลีออนมากที่สุด</li>
+            <li>ดิวเทอรอนมีพลังงานยึดเหนี่ยวต่อนิวคลีออนน้อยที่สุด</li>
+          </ul>
+          <div class="rounded-xl border border-cyan-200 bg-cyan-50 p-3 text-sm text-slate-700 flex items-center justify-between gap-3 flex-wrap"
+            data-availability="available" data-link="info01">
+            <span class="flex items-center gap-2">
+              <i class="fa-solid fa-diagram-project text-cyan-700" aria-hidden="true"></i>
+              <span>INFO01 กราฟพลังงานยึดเหนี่ยวต่อนิวคลีออนที่คำนวณจากข้อมูลในหนังสือเรียน: เลื่อนดูทีละนิวไคลด์ และเทียบเหล็ก-56 กับยูเรเนียม-238
+                (อยู่ท้ายหน้า Simulations)</span>
+            </span>
+            <button type="button" onclick="showSection('simulations')"
+              class="min-h-[44px] px-4 py-2 bg-cyan-600 hover:bg-cyan-700 text-white text-sm font-bold rounded-lg transition cursor-pointer flex items-center gap-1.5">
+              <i class="fa-solid fa-flask" aria-hidden="true"></i> เปิดหน้า Simulations
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+          <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-lightbulb text-amber-500" aria-hidden="true"></i> ชวนคิด
+          </h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            การทำให้นิวคลีออนของเหล็ก \({}^{56}_{26}\text{Fe}\) แยกออกจากกัน ง่ายหรือยากกว่าการทำให้นิวคลีออนของโซเดียม \({}^{23}_{11}\text{Na}\)
+            แยกออกจากกัน เพราะเหตุใด
+          </p>
+          <details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+            <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+            <p class="mt-2 leading-relaxed">
+              ยากกว่า เพราะนิวเคลียสของเหล็กมีพลังงานยึดเหนี่ยวต่อนิวคลีออนมากกว่านิวเคลียสของโซเดียม
+            </p>
+          </details>
+        </div>
+
+        <!-- D3: worked examples -->
+        <div class="space-y-3">
+          <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-calculator text-emerald-600" aria-hidden="true"></i> ตัวอย่างการคำนวณ: เหล็ก-56 กับยูเรเนียม-238
+          </h3>
+          <p class="text-sm text-slate-700">ตัวอย่าง 20.3 จากหนังสือเรียน หน้า 128–129 ค่าทุกค่าคำนวณจากสูตรในโมดูลฟิสิกส์ของโปรเจกต์</p>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div data-worked-example="iron-56" data-example-label="ตัวอย่าง 20.3 ก"
+              class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3 min-w-0"></div>
+            <div data-worked-example="uranium-238" data-example-label="ตัวอย่าง 20.3 ข"
+              class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3 min-w-0"></div>
+          </div>
+        </div>
+
+        <!-- D4: conclusion -->
+        <div class="rounded-2xl p-5 md:p-6 border border-amber-300 bg-amber-50 space-y-2">
+          <h3 class="text-base font-bold text-amber-950 flex items-center gap-2">
+            <i class="fa-solid fa-triangle-exclamation text-amber-700" aria-hidden="true"></i> พลังงานยึดเหนี่ยวต่อนิวคลีออนมาก ไม่ได้แปลว่าเสถียรเสมอ
+          </h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm text-amber-950 leading-relaxed">
+            <li>นิวเคลียสที่มีพลังงานยึดเหนี่ยวต่อนิวคลีออนมาก ต้องใช้พลังงานมากในการทำให้นิวคลีออนแยกออกจากกัน
+              แต่นิวเคลียสนั้นอาจเสถียรหรือไม่เสถียรก็ได้ ขึ้นอยู่กับปัจจัยอื่น ๆ อีก</li>
+            <li>ยูเรเนียม-238 มีค่าประมาณ 7.57 MeV/nucleon แต่ไม่เสถียร ในขณะที่ฮีเลียมและไนโตรเจนมีค่า 6.82 และ 7.47 MeV/nucleon ตามลำดับ
+              ซึ่งน้อยกว่า แต่มีเสถียรภาพมากกว่ายูเรเนียม-238 (ค่าตามคู่มือครู)</li>
+          </ul>
+        </div>
+
+        <!-- D5: check your understanding -->
+        <div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+          <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-clipboard-question text-blue-600" aria-hidden="true"></i> คำถามตรวจสอบความเข้าใจ 20.1
+          </h3>
+          <ol class="space-y-3">
+            <li class="space-y-2">
+              <p class="text-sm text-slate-800 leading-relaxed"><strong>1.</strong> เพราะเหตุใดแรงผลักทางไฟฟ้าระหว่างโปรตอนในนิวเคลียสจึงไม่สามารถทำให้โปรตอนแยกออกจากกัน</p>
+              <details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+                <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+                <p class="mt-2 leading-relaxed">เพราะระหว่างโปรตอนมีแรงนิวเคลียร์ที่มีขนาดมากกว่าแรงไฟฟ้า ยึดเหนี่ยวให้โปรตอนอยู่รวมกันในนิวเคลียส</p>
+              </details>
+            </li>
+            <li class="space-y-2">
+              <p class="text-sm text-slate-800 leading-relaxed"><strong>2.</strong> เพราะเหตุใดนิวเคลียสของไอโซโทปที่เสถียรและมีเลขอะตอมระหว่าง 20 ถึง 83 จึงมีจำนวนนิวตรอนมากกว่าจำนวนโปรตอน</p>
+              <details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+                <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+                <p class="mt-2 leading-relaxed">เพราะการมีจำนวนนิวตรอนมากกว่าจำนวนโปรตอนในปริมาณที่เหมาะสม ทำให้มีแรงนิวเคลียร์มากพอที่จะชดเชยแรงผลักทางไฟฟ้าระหว่างโปรตอน นิวเคลียสจึงมีเสถียรภาพ</p>
+              </details>
+            </li>
+            <li class="space-y-2">
+              <p class="text-sm text-slate-800 leading-relaxed"><strong>3.</strong> จงให้ความหมายของพลังงานยึดเหนี่ยวและส่วนพร่องมวล</p>
+              <details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+                <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+                <p class="mt-2 leading-relaxed">พลังงานยึดเหนี่ยวคือพลังงานที่พอดีทำให้นิวคลีออนทั้งหมดในนิวเคลียสแยกออกจากกัน ส่วนพร่องมวลคือส่วนของมวลที่แตกต่างระหว่างมวลรวมของนิวคลีออนทั้งหมดในนิวเคลียสกับมวลของนิวเคลียส</p>
+              </details>
+            </li>
+            <li class="space-y-2">
+              <p class="text-sm text-slate-800 leading-relaxed"><strong>4.</strong> พลังงานยึดเหนี่ยวมีความสัมพันธ์กับส่วนพร่องมวลอย่างไร</p>
+              <details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+                <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+                <p class="mt-2 leading-relaxed">พลังงานยึดเหนี่ยวเท่ากับพลังงานที่เทียบเท่าส่วนพร่องมวล ตามสมการความสัมพันธ์ระหว่างมวลกับพลังงาน \(E = (\Delta m)c^2\)</p>
+              </details>
+            </li>
+            <li class="space-y-2">
+              <p class="text-sm text-slate-800 leading-relaxed"><strong>5.</strong> พลังงานยึดเหนี่ยวต่อนิวคลีออนของนิวเคลียสมีความสัมพันธ์กับเสถียรภาพของนิวเคลียสอย่างไร</p>
+              <details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+                <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+                <p class="mt-2 leading-relaxed">สำหรับนิวเคลียสที่เสถียร นิวเคลียสที่มีเสถียรภาพมากจะมีพลังงานยึดเหนี่ยวต่อนิวคลีออนมาก แต่สำหรับนิวเคลียสที่ไม่เสถียร พลังงานยึดเหนี่ยวต่อนิวคลีออนไม่สัมพันธ์กับเสถียรภาพของนิวเคลียส</p>
+              </details>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- References -->
+      <details class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 text-sm text-slate-700">
+        <summary class="cursor-pointer font-bold text-slate-800">แหล่งอ้างอิงของเนื้อหา</summary>
+        <ul class="list-disc pl-5 mt-3 space-y-1.5">
+          <li>สถาบันส่งเสริมการสอนวิทยาศาสตร์และเทคโนโลยี (สสวท.), <em>หนังสือเรียนรายวิชาเพิ่มเติม ฟิสิกส์ ชั้นมัธยมศึกษาปีที่ 6 เล่ม 6</em>, บทที่ 20 ฟิสิกส์นิวเคลียร์และฟิสิกส์อนุภาค หัวข้อ 20.1 หน้า 112–130 และแบบฝึกหัดท้ายบทที่ 20 หน้า 209 และ 213</li>
+          <li>สสวท., <em>คู่มือครูรายวิชาเพิ่มเติม ฟิสิกส์ ชั้นมัธยมศึกษาปีที่ 6 เล่ม 6</em>, หัวข้อ 20.1 — ความเข้าใจคลาดเคลื่อน แนวคำตอบ และความรู้เพิ่มเติม (กล่องที่มีป้าย "เสริม")</li>
+          <li>มวลอะตอมทุกค่ามาจากหนังสือเรียน (ตาราง 20.1 ตัวอย่าง และแบบฝึกหัด) ค่าพลังงานยึดเหนี่ยวทุกค่าคำนวณจากมวลอะตอมนั้น ยกเว้นค่าที่ระบุว่าโจทย์หรือคู่มือครูกำหนดให้</li>
+          <li>ภาพประกอบและกราฟวาดขึ้นใหม่โดยผู้พัฒนา ไม่ได้คัดลอกรูปจากหนังสือเรียน</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 3: SIMULATIONS (sec-simulations) — SIM01, SIM02 and the INFO01 infographic
+         ======================================================================== -->
+    <section id="sec-simulations" data-availability="available"
+      class="hidden space-y-6 animate-[fadeIn_0.3s_ease-out]">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <h2 tabindex="-1" class="text-2xl font-bold text-slate-800 focus:outline-none">
+            🔬 Simulations: แบบจำลองเชิงโต้ตอบ
+          </h2>
+          <p class="text-sm text-slate-600">
+            SIM01 เครื่องคำนวณพลังงานยึดเหนี่ยว · SIM02 สำรวจความสัมพันธ์ N–Z ·
+            <a href="#info01" class="text-cyan-700 underline hover:text-cyan-900">INFO01 พลังงานยึดเหนี่ยวต่อนิวคลีออน</a>
+          </p>
+        </div>
+        <button type="button" onclick="showSection('home')"
+          class="self-start sm:self-auto px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-sm font-semibold border border-slate-200 transition flex items-center gap-1.5 cursor-pointer">
+          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> กลับหน้าแรก
+        </button>
+      </div>
+
+      <!-- ======================================================================
+           SIM01 — Binding-energy calculator (wired by src/adapters/ui/binding-energy-explorer-ui.js)
+           ====================================================================== -->
+      <div id="sim01" data-sim="sim01"
+        class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-5">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-lg font-bold text-cyan-700 flex items-center gap-2">
+            <i class="fa-solid fa-calculator" aria-hidden="true"></i> SIM01 · เครื่องคำนวณพลังงานยึดเหนี่ยว
+          </h3>
+          <span class="text-xs text-slate-700 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">
+            \( E = (\Delta m)(931.5\ \text{MeV/u}) \)
+          </span>
+        </div>
+
+        <p class="text-sm text-slate-700 leading-relaxed">
+          เลือกนิวไคลด์และสมการ แล้วดูการคำนวณ<strong>ส่วนพร่องมวล พลังงานยึดเหนี่ยว และพลังงานยึดเหนี่ยวต่อนิวคลีออน</strong>ทีละขั้น
+          นิวไคลด์ทุกชนิดในรายการมีมวลอะตอมอยู่ในหนังสือเรียน
+        </p>
+
+        <!-- Controls -->
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
+          <div class="space-y-2">
+            <div id="sim01-nuclides-label" class="text-xs font-bold text-slate-700">เลือกนิวไคลด์ (เรียงตามเลขมวล)</div>
+            <div id="sim01-nuclides" role="radiogroup" aria-labelledby="sim01-nuclides-label" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div class="space-y-2">
+            <div id="sim01-equation-label" class="text-xs font-bold text-slate-700">เลือกสมการหาส่วนพร่องมวล</div>
+            <div role="radiogroup" aria-labelledby="sim01-equation-label" class="grid grid-cols-1 lg:grid-cols-2 gap-2">
+              <label
+                class="flex items-center gap-2 min-h-[44px] min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 cursor-pointer hover:bg-slate-50 has-[:checked]:border-cyan-600 has-[:checked]:bg-cyan-50">
+                <input type="radio" name="sim01-equation" value="20.2a" checked class="h-4 w-4 shrink-0 accent-cyan-600" />
+                <span class="min-w-0"><strong>(20.2a)</strong> ใช้ \(m_p\), \(m_n\) และ \(m_e\)</span>
+              </label>
+              <label
+                class="flex items-center gap-2 min-h-[44px] min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 cursor-pointer hover:bg-slate-50 has-[:checked]:border-cyan-600 has-[:checked]:bg-cyan-50">
+                <input type="radio" name="sim01-equation" value="20.2b" class="h-4 w-4 shrink-0 accent-cyan-600" />
+                <span class="min-w-0"><strong>(20.2b)</strong> ใช้ \(m_H\) และ \(m_n\)</span>
+              </label>
+            </div>
+          </div>
+          <button type="button" id="sim01-reset"
+            class="min-h-[44px] px-5 py-2 rounded-lg text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 cursor-pointer flex items-center gap-1.5">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> กลับไปที่คาร์บอน-12 (Reset)
+          </button>
+        </div>
+
+        <div class="bg-slate-950 rounded-xl overflow-hidden border border-slate-800">
+          <canvas id="sim01-canvas" role="img" aria-label="แผนภาพเปรียบเทียบมวลรวมขององค์ประกอบกับมวลอะตอม"
+            class="w-full h-[340px] md:h-[360px] block">
+            เบราว์เซอร์นี้ไม่รองรับภาพ canvas — ดูค่าที่คำนวณได้และการคำนวณทีละขั้นด้านล่างแทน
+          </canvas>
+        </div>
+        <p class="text-[11px] text-slate-500 leading-relaxed">
+          <i class="fa-solid fa-circle-info text-slate-400" aria-hidden="true"></i>
+          ภาพส่วนบนวาดตามสเกลจริง ส่วนพร่องมวลน้อยกว่า 1% ของมวลทั้งหมด แถบทั้งสองจึงยาวเกือบเท่ากัน
+          ภาพส่วนล่างขยายเฉพาะ 1.2% สุดท้ายของแถบเดียวกัน เพื่อให้เห็นส่วนที่ต่างกัน
+        </p>
+
+        <!-- Live readouts -->
+        <dl class="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div class="rounded-xl bg-white border border-slate-200 p-3 min-w-0">
+            <dt class="text-[11px] font-bold text-slate-500">มวลรวมขององค์ประกอบ</dt>
+            <dd class="mt-0.5 font-mono text-sm md:text-base font-bold text-slate-900 break-words">
+              <span data-sim01-value="totalMass">12.098940</span>
+              <span data-sim01-unit="totalMass" class="text-xs font-normal text-slate-600">u</span>
+            </dd>
+          </div>
+          <div class="rounded-xl bg-white border border-slate-200 p-3 min-w-0">
+            <dt class="text-[11px] font-bold text-slate-500">มวลอะตอม</dt>
+            <dd class="mt-0.5 font-mono text-sm md:text-base font-bold text-slate-900 break-words">
+              <span data-sim01-value="atomicMass">12.000000</span>
+              <span data-sim01-unit="atomicMass" class="text-xs font-normal text-slate-600">u</span>
+            </dd>
+          </div>
+          <div class="rounded-xl bg-pink-50 border border-pink-300 p-3 min-w-0">
+            <dt class="text-[11px] font-bold text-pink-800">ส่วนพร่องมวล (Δm)</dt>
+            <dd class="mt-0.5 font-mono text-sm md:text-base font-bold text-pink-950 break-words">
+              <span data-sim01-value="massDefect">0.098940</span>
+              <span data-sim01-unit="massDefect" class="text-xs font-normal text-pink-900">u</span>
+            </dd>
+          </div>
+          <div class="rounded-xl bg-amber-50 border border-amber-300 p-3 min-w-0">
+            <dt class="text-[11px] font-bold text-amber-800">พลังงานยึดเหนี่ยว (E)</dt>
+            <dd class="mt-0.5 font-mono text-sm md:text-base font-bold text-amber-950 break-words">
+              <span data-sim01-value="energy">92.16</span>
+              <span data-sim01-unit="energy" class="text-xs font-normal text-amber-900">MeV</span>
+            </dd>
+          </div>
+          <div class="rounded-xl bg-white border border-slate-200 p-3 min-w-0">
+            <dt class="text-[11px] font-bold text-slate-500">พลังงานยึดเหนี่ยว (E) ในหน่วยจูล</dt>
+            <dd class="mt-0.5 font-mono text-sm md:text-base font-bold text-slate-900 break-words">
+              <span data-sim01-value="energyJoules">1.48 × 10⁻¹¹</span>
+              <span data-sim01-unit="energyJoules" class="text-xs font-normal text-slate-600">J</span>
+            </dd>
+          </div>
+          <div class="rounded-xl bg-cyan-50 border border-cyan-300 p-3 min-w-0">
+            <dt class="text-[11px] font-bold text-cyan-800">พลังงานยึดเหนี่ยวต่อนิวคลีออน (E/A)</dt>
+            <dd class="mt-0.5 font-mono text-sm md:text-base font-bold text-cyan-950 break-words">
+              <span data-sim01-value="energyPerNucleon">7.68</span>
+              <span data-sim01-unit="energyPerNucleon" class="text-xs font-normal text-cyan-900">MeV/nucleon</span>
+            </dd>
+          </div>
+        </dl>
+
+        <div class="rounded-r-lg border-l-4 border-cyan-500 bg-slate-50 px-3 py-2">
+          <div class="text-[11px] font-bold text-slate-500">สรุปผลตอนนี้</div>
+          <p id="sim01-summary" role="status" class="text-sm text-slate-800 leading-relaxed"></p>
+          <p id="sim01-source" class="text-[11px] text-slate-500 leading-relaxed"></p>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="text-sm font-bold text-slate-800">การคำนวณทีละขั้น</h4>
+          <ol id="sim01-steps" class="space-y-2" aria-label="การคำนวณทีละขั้น"></ol>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 space-y-2">
+          <h4 class="font-bold text-slate-800">อ่านภาพนี้อย่างไร</h4>
+          <ul class="list-disc pl-5 space-y-1.5 leading-relaxed">
+            <li><strong>แถบบน:</strong> มวลรวมขององค์ประกอบที่แยกกันอยู่ <strong>แถบล่าง:</strong> มวลอะตอมที่นิวคลีออนรวมกันเป็นนิวเคลียสแล้ว</li>
+            <li><strong>ส่วนที่ต่างกัน:</strong> คือส่วนพร่องมวล ซึ่งเทียบเท่ากับพลังงานยึดเหนี่ยวของนิวเคลียส</li>
+            <li><strong>ลองเปลี่ยนสมการ:</strong> สมการ (20.2a) และ (20.2b) ให้คำตอบเท่ากัน เพราะมวลอะตอมของไฮโดรเจนเท่ากับมวลของโปรตอนรวมกับมวลของอิเล็กตรอน</li>
+            <li><strong>ลองเลือก ¹H:</strong> มีนิวคลีออนเพียง 1 นิวคลีออน จึงไม่มีพลังงานยึดเหนี่ยว</li>
+          </ul>
+        </div>
+
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
+          <summary class="cursor-pointer font-bold text-slate-800">แบบจำลองนี้ใช้อะไร และมีข้อจำกัดอะไร</summary>
+          <ul class="list-disc pl-5 mt-3 space-y-1.5 leading-relaxed">
+            <li><strong>สูตร:</strong> สมการ (20.2a) หรือ (20.2b) หาส่วนพร่องมวล จากนั้นใช้ \(E = (\Delta m)(931.5\ \text{MeV/u})\) และ \(E = (\Delta m)c^2\)</li>
+            <li><strong>ค่าคงตัว:</strong> \(m_p = 1.007276\ \text{u}\), \(m_n = 1.008665\ \text{u}\), \(m_e = 0.000549\ \text{u}\), \(m_H = 1.007825\ \text{u}\),
+              \(1\ \text{u} = 1.66 \times 10^{-27}\ \text{kg}\) และ \(c = 3.00 \times 10^{8}\ \text{m/s}\)</li>
+            <li><strong>ยูเรเนียม-238 มี 2 รายการ:</strong> หนังสือเรียนให้มวลอะตอม 238.050787 u ในตัวอย่าง 20.3 และ 238.050788 u ในแบบฝึกหัด 20.1 ต่างกันที่ทศนิยมตำแหน่งที่ 6</li>
+            <li><strong>ข้อจำกัด:</strong> เลือกได้เฉพาะนิวไคลด์ที่หนังสือเรียนให้มวลอะตอมไว้</li>
+          </ul>
+        </details>
+      </div>
+
+      <!-- ======================================================================
+           SIM02 — N–Z graph of stable nuclei (wired by src/adapters/ui/neutron-proton-explorer-ui.js)
+           ====================================================================== -->
+      <div id="sim02" data-sim="sim02"
+        class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-5">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-lg font-bold text-cyan-700 flex items-center gap-2">
+            <i class="fa-solid fa-chart-line" aria-hidden="true"></i> SIM02 · สำรวจความสัมพันธ์ N–Z
+          </h3>
+          <span class="text-xs text-slate-700 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">
+            \( N = A - Z \)
+          </span>
+        </div>
+
+        <p class="text-sm text-slate-700 leading-relaxed">
+          กิจกรรมลองทำดูในหนังสือเรียน (หน้า 117) แบบโต้ตอบ: จุดแต่ละจุดคือไอโซโทปที่เสถียรในตาราง 20.1
+          <strong>เลือกจุดบนกราฟหรือปุ่มด้านล่าง</strong> แล้วเปรียบเทียบจำนวนนิวตรอนกับจำนวนโปรตอนของแต่ละนิวเคลียส
+        </p>
+
+        <div class="bg-slate-950 rounded-xl overflow-hidden border border-slate-800">
+          <canvas id="sim02-canvas" role="img" aria-label="กราฟจำนวนนิวตรอนกับจำนวนโปรตอนของไอโซโทปเสถียร 16 ชนิด"
+            class="w-full h-[420px] md:h-[460px] block cursor-pointer">
+            เบราว์เซอร์นี้ไม่รองรับภาพ canvas — ดูค่าของไอโซโทปที่เลือกและตารางข้อมูลด้านล่างแทน
+          </canvas>
+        </div>
+
+        <!-- Controls -->
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
+          <div class="space-y-2">
+            <div id="sim02-points-label" class="text-xs font-bold text-slate-700">เลือกไอโซโทป</div>
+            <div id="sim02-points" role="radiogroup" aria-labelledby="sim02-points-label" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div class="flex flex-wrap gap-2" role="group" aria-label="ปุ่มควบคุมกราฟ">
+            <button type="button" id="sim02-line" aria-pressed="true"
+              class="min-h-[44px] px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 aria-pressed:bg-pink-50 aria-pressed:text-pink-900 aria-pressed:border-pink-400 cursor-pointer flex items-center gap-1.5">
+              <i class="fa-solid fa-slash" aria-hidden="true"></i> แสดงเส้น N = Z
+            </button>
+            <button type="button" data-sim02-view="all" aria-pressed="true"
+              class="min-h-[44px] px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 aria-pressed:bg-cyan-50 aria-pressed:text-cyan-900 aria-pressed:border-cyan-500 cursor-pointer flex items-center gap-1.5">
+              <i class="fa-solid fa-expand" aria-hidden="true"></i> ดูทั้งกราฟ
+            </button>
+            <button type="button" data-sim02-view="light" aria-pressed="false"
+              class="min-h-[44px] px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 aria-pressed:bg-cyan-50 aria-pressed:text-cyan-900 aria-pressed:border-cyan-500 cursor-pointer flex items-center gap-1.5">
+              <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i> ขยายช่วง Z &lt; 20
+            </button>
+            <button type="button" id="sim02-reset"
+              class="min-h-[44px] px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 cursor-pointer flex items-center gap-1.5">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> รีเซ็ต (Reset)
+            </button>
+          </div>
+        </div>
+
+        <!-- Live readouts -->
+        <dl class="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div class="rounded-xl bg-amber-50 border border-amber-300 p-3 min-w-0">
+            <dt class="text-[11px] font-bold text-amber-800">ไอโซโทปที่เลือก</dt>
+            <dd class="mt-0.5 text-sm md:text-base font-bold text-amber-950 break-words"><span data-sim02-value="name">คาร์บอน-12</span></dd>
+          </div>
+          <div class="rounded-xl bg-white border border-slate-200 p-3 min-w-0">
+            <dt class="text-[11px] font-bold text-slate-500">จำนวนโปรตอน (Z)</dt>
+            <dd class="mt-0.5 font-mono text-sm md:text-base font-bold text-slate-900"><span data-sim02-value="protons">6</span></dd>
+          </div>
+          <div class="rounded-xl bg-white border border-slate-200 p-3 min-w-0">
+            <dt class="text-[11px] font-bold text-slate-500">จำนวนนิวตรอน (N)</dt>
+            <dd class="mt-0.5 font-mono text-sm md:text-base font-bold text-slate-900"><span data-sim02-value="neutrons">6</span></dd>
+          </div>
+          <div class="rounded-xl bg-cyan-50 border border-cyan-300 p-3 min-w-0">
+            <dt class="text-[11px] font-bold text-cyan-800">อัตราส่วน N/Z</dt>
+            <dd class="mt-0.5 font-mono text-sm md:text-base font-bold text-cyan-950"><span data-sim02-value="ratio">1.00</span></dd>
+          </div>
+          <div class="rounded-xl bg-white border border-slate-200 p-3 min-w-0">
+            <dt class="text-[11px] font-bold text-slate-500">ช่วงของเลขอะตอม</dt>
+            <dd class="mt-0.5 font-mono text-sm md:text-base font-bold text-slate-900"><span data-sim02-value="region">Z &lt; 20</span></dd>
+          </div>
+        </dl>
+
+        <div class="rounded-r-lg border-l-4 border-cyan-500 bg-slate-50 px-3 py-2">
+          <div class="text-[11px] font-bold text-slate-500">ตอนนี้เห็นอะไร</div>
+          <p id="sim02-description" role="status" class="text-sm text-slate-800 leading-relaxed"></p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 space-y-2">
+          <h4 class="font-bold text-slate-800">อ่านภาพนี้อย่างไร</h4>
+          <ul class="list-disc pl-5 space-y-1.5 leading-relaxed">
+            <li><strong>ช่วง \(Z \lt 20\):</strong> จุดอยู่ใกล้เส้น \(N = Z\) นิวเคลียสที่เสถียรมีจำนวนนิวตรอนประมาณเท่ากับจำนวนโปรตอน</li>
+            <li><strong>ช่วง \(Z > 20\):</strong> จุดเบนขึ้นไปจากเส้น \(N = Z\) เพราะต้องมีนิวตรอนเพิ่มขึ้นอย่างเหมาะสม
+              ให้แรงนิวเคลียร์มากพอเมื่อแรงผลักทางไฟฟ้าระหว่างโปรตอนเพิ่มขึ้น</li>
+            <li><strong>ช่วง \(Z > 83\):</strong> ไม่มีนิวเคลียสที่มีเสถียรภาพ บิสมัท-209 (\(Z = 83\)) จึงเป็นจุดขวาสุดของกราฟนี้</li>
+          </ul>
+        </div>
+
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
+          <summary class="-my-3 py-3 cursor-pointer font-bold text-slate-800">ตารางข้อมูลของจุดบนกราฟ</summary>
+          <div class="overflow-x-auto rounded-xl border border-slate-200 mt-3">
+            <table class="w-full text-sm text-left border-collapse" data-table="sim02">
+              <caption class="sr-only">จำนวนโปรตอน จำนวนนิวตรอน และอัตราส่วน N/Z ของไอโซโทปเสถียร 16 ชนิดในตาราง 20.1</caption>
+              <thead>
+                <tr class="bg-slate-900 text-white">
+                  <th scope="col" class="p-3 font-bold">ไอโซโทป</th>
+                  <th scope="col" class="p-3 font-bold">Z</th>
+                  <th scope="col" class="p-3 font-bold">N</th>
+                  <th scope="col" class="p-3 font-bold">N/Z</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white">
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">ไฮโดรเจน-1</th><td class="p-3 font-mono">1</td><td class="p-3 font-mono">0</td><td class="p-3 font-mono">0.00</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">ไฮโดรเจน-2</th><td class="p-3 font-mono">1</td><td class="p-3 font-mono">1</td><td class="p-3 font-mono">1.00</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">คาร์บอน-12</th><td class="p-3 font-mono">6</td><td class="p-3 font-mono">6</td><td class="p-3 font-mono">1.00</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">คาร์บอน-13</th><td class="p-3 font-mono">6</td><td class="p-3 font-mono">7</td><td class="p-3 font-mono">1.17</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">ออกซิเจน-16</th><td class="p-3 font-mono">8</td><td class="p-3 font-mono">8</td><td class="p-3 font-mono">1.00</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">ออกซิเจน-17</th><td class="p-3 font-mono">8</td><td class="p-3 font-mono">9</td><td class="p-3 font-mono">1.13</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">อะลูมิเนียม-27</th><td class="p-3 font-mono">13</td><td class="p-3 font-mono">14</td><td class="p-3 font-mono">1.08</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">คลอรีน-35</th><td class="p-3 font-mono">17</td><td class="p-3 font-mono">18</td><td class="p-3 font-mono">1.06</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">แมงกานีส-55</th><td class="p-3 font-mono">25</td><td class="p-3 font-mono">30</td><td class="p-3 font-mono">1.20</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">คริปทอน-84</th><td class="p-3 font-mono">36</td><td class="p-3 font-mono">48</td><td class="p-3 font-mono">1.33</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">แคดเมียม-110</th><td class="p-3 font-mono">48</td><td class="p-3 font-mono">62</td><td class="p-3 font-mono">1.29</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">แบเรียม-138</th><td class="p-3 font-mono">56</td><td class="p-3 font-mono">82</td><td class="p-3 font-mono">1.46</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">ทังสเตน-182</th><td class="p-3 font-mono">74</td><td class="p-3 font-mono">108</td><td class="p-3 font-mono">1.46</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">ทองคำ-197</th><td class="p-3 font-mono">79</td><td class="p-3 font-mono">118</td><td class="p-3 font-mono">1.49</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">ตะกั่ว-208</th><td class="p-3 font-mono">82</td><td class="p-3 font-mono">126</td><td class="p-3 font-mono">1.54</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">บิสมัท-209</th><td class="p-3 font-mono">83</td><td class="p-3 font-mono">126</td><td class="p-3 font-mono">1.52</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
+          <summary class="cursor-pointer font-bold text-slate-800">แบบจำลองนี้ใช้อะไร และมีข้อจำกัดอะไร</summary>
+          <ul class="list-disc pl-5 mt-3 space-y-1.5 leading-relaxed">
+            <li><strong>ข้อมูล:</strong> ใช้ไอโซโทปตัวอย่าง 16 ชนิดในตาราง 20.1 เท่านั้น จากนิวเคลียสเสถียรทั้งหมดประมาณ 270 ชนิด</li>
+            <li><strong>ไม่ใช่รูป 20.2:</strong> กราฟนี้วาดขึ้นจากข้อมูลในตาราง ไม่ได้คัดลอกจุดจากรูปในหนังสือเรียน</li>
+            <li><strong>เส้นแบ่ง:</strong> หนังสือเรียนกล่าวถึงช่วง \(Z \lt 20\) และ \(Z > 20\) กราฟนี้จึงวาดเส้นแบ่งไว้ที่ \(Z = 20\)</li>
+          </ul>
+        </details>
+      </div>
+
+      <!-- ======================================================================
+           INFO01 — Binding energy per nucleon (wired by src/adapters/ui/binding-curve-ui.js)
+           ====================================================================== -->
+      <div id="info01" data-sim="info01"
+        class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-5">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-lg font-bold text-cyan-700 flex items-center gap-2">
+            <i class="fa-solid fa-chart-area" aria-hidden="true"></i> INFO01 · อินโฟกราฟิกพลังงานยึดเหนี่ยวต่อนิวคลีออน
+          </h3>
+          <span class="text-xs text-slate-700 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">
+            \( \dfrac{E}{A} = \dfrac{(\Delta m)(931.5\ \text{MeV/u})}{A} \)
+          </span>
+        </div>
+
+        <p class="text-sm text-slate-700 leading-relaxed">
+          กราฟแสดงพลังงานยึดเหนี่ยวต่อนิวคลีออนของนิวไคลด์ในหนังสือเรียน เทียบกับเลขมวล
+          <strong>เลื่อนแถบหรือเลือกจุดบนกราฟ</strong> เพื่อดูค่าของแต่ละนิวไคลด์ แล้วสังเกตว่าช่วงใดมีค่ามากที่สุด
+        </p>
+
+        <div class="bg-slate-950 rounded-xl overflow-hidden border border-slate-800">
+          <canvas id="info01-canvas" role="img" aria-label="กราฟพลังงานยึดเหนี่ยวต่อนิวคลีออนกับเลขมวล"
+            class="w-full h-[420px] md:h-[460px] block cursor-pointer">
+            เบราว์เซอร์นี้ไม่รองรับภาพ canvas — ดูค่าของนิวไคลด์ที่เลือกและตารางข้อมูลด้านล่างแทน
+          </canvas>
+        </div>
+        <ul class="text-[11px] text-slate-600 leading-relaxed space-y-1">
+          <li class="flex items-start gap-1.5">
+            <i class="fa-solid fa-circle-info text-slate-400 mt-0.5" aria-hidden="true"></i>
+            <span id="info01-caption">กราฟนี้สร้างจากข้อมูลในหนังสือเรียน ไม่ใช่รูป 20.4</span>
+          </li>
+          <li class="flex items-start gap-1.5">
+            <i class="fa-solid fa-circle-info text-slate-400 mt-0.5" aria-hidden="true"></i>
+            <span>นิกเกิล-62 มีค่ามากที่สุดตามหนังสือเรียน แต่ไม่มีจุดบนกราฟนี้ เพราะหนังสือเรียนไม่ได้ให้มวลอะตอมไว้</span>
+          </li>
+        </ul>
+
+        <!-- Controls -->
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
+          <div class="space-y-1.5">
+            <label for="info01-nuclide" class="block text-xs font-bold text-slate-700">
+              นิวไคลด์ที่เลือก (เรียงตามเลขมวล):
+              <span id="info01-nuclide-label" class="text-amber-700 font-mono">เหล็ก-56 (A = 56)</span>
+            </label>
+            <input type="range" id="info01-nuclide" min="0" max="21" step="1" value="12"
+              aria-describedby="info01-nuclide-hint" class="w-full h-8 accent-cyan-600 cursor-pointer" />
+            <p id="info01-nuclide-hint" class="text-[11px] text-slate-500 leading-relaxed">
+              เลื่อนไปทางขวาเพื่อดูนิวไคลด์ที่มีเลขมวลมากขึ้นทีละชนิด
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2" role="group" aria-label="ปุ่มควบคุมกราฟ">
+            <button type="button" id="info01-compare" aria-pressed="true"
+              class="min-h-[44px] px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 aria-pressed:bg-pink-50 aria-pressed:text-pink-900 aria-pressed:border-pink-400 cursor-pointer flex items-center gap-1.5">
+              <i class="fa-solid fa-code-compare" aria-hidden="true"></i> เทียบเหล็ก-56 กับยูเรเนียม-238
+            </button>
+            <button type="button" id="info01-reset"
+              class="min-h-[44px] px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 cursor-pointer flex items-center gap-1.5">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> กลับไปที่เหล็ก-56 (Reset)
+            </button>
+          </div>
+        </div>
+
+        <dl class="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="rounded-xl bg-amber-50 border border-amber-300 p-3 min-w-0">
+            <dt class="text-[11px] font-bold text-amber-800">นิวไคลด์</dt>
+            <dd class="mt-0.5 text-sm md:text-base font-bold text-amber-950 break-words"><span data-info01-value="name">เหล็ก-56</span></dd>
+          </div>
+          <div class="rounded-xl bg-white border border-slate-200 p-3 min-w-0">
+            <dt class="text-[11px] font-bold text-slate-500">เลขมวล (A)</dt>
+            <dd class="mt-0.5 font-mono text-sm md:text-base font-bold text-slate-900"><span data-info01-value="massNumber">56</span></dd>
+          </div>
+          <div class="rounded-xl bg-white border border-slate-200 p-3 min-w-0">
+            <dt class="text-[11px] font-bold text-slate-500">พลังงานยึดเหนี่ยวรวม (E)</dt>
+            <dd class="mt-0.5 font-mono text-sm md:text-base font-bold text-slate-900 break-words">
+              <span data-info01-value="energy">492.27</span>
+              <span data-info01-unit="energy" class="text-xs font-normal text-slate-600">MeV</span>
+            </dd>
+          </div>
+          <div class="rounded-xl bg-cyan-50 border border-cyan-300 p-3 min-w-0">
+            <dt class="text-[11px] font-bold text-cyan-800">พลังงานยึดเหนี่ยวต่อนิวคลีออน (E/A)</dt>
+            <dd class="mt-0.5 font-mono text-sm md:text-base font-bold text-cyan-950 break-words">
+              <span data-info01-value="energyPerNucleon">8.79</span>
+              <span data-info01-unit="energyPerNucleon" class="text-xs font-normal text-cyan-900">MeV/nucleon</span>
+            </dd>
+          </div>
+        </dl>
+
+        <div class="rounded-r-lg border-l-4 border-cyan-500 bg-slate-50 px-3 py-2 space-y-1">
+          <div class="text-[11px] font-bold text-slate-500">ตอนนี้เห็นอะไร</div>
+          <p id="info01-description" role="status" class="text-sm text-slate-800 leading-relaxed"></p>
+          <p id="info01-comparison" class="text-sm text-slate-800 leading-relaxed"></p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 space-y-2">
+          <h4 class="font-bold text-slate-800">อ่านภาพนี้อย่างไร</h4>
+          <ul class="list-disc pl-5 space-y-1.5 leading-relaxed">
+            <li><strong>แถบสีฟ้า:</strong> ช่วงเลขมวลประมาณ 55–70 ซึ่งมีพลังงานยึดเหนี่ยวต่อนิวคลีออนมากกว่าช่วงอื่น</li>
+            <li><strong>จุดกลม:</strong> ค่าที่คำนวณจากมวลอะตอม <strong>จุดรูปข้าวหลามตัด:</strong> ฮีเลียม-4 ซึ่งแบบฝึกหัด 20.1 กำหนดค่าไว้ให้</li>
+            <li><strong>เหล็ก-56 กับยูเรเนียม-238:</strong> ยูเรเนียม-238 มีพลังงานยึดเหนี่ยวรวมมากกว่า แต่มีค่าต่อนิวคลีออนน้อยกว่า</li>
+            <li><strong>ระวัง:</strong> นิวเคลียสที่มีค่า \(E/A\) มากอาจเสถียรหรือไม่เสถียรก็ได้ ขึ้นอยู่กับปัจจัยอื่น ๆ อีก</li>
+          </ul>
+        </div>
+
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
+          <summary class="-my-3 py-3 cursor-pointer font-bold text-slate-800">ตารางข้อมูลของจุดบนกราฟ</summary>
+          <div class="overflow-x-auto rounded-xl border border-slate-200 mt-3">
+            <table class="w-full text-sm text-left border-collapse" data-table="info01">
+              <caption class="sr-only">เลขมวล พลังงานยึดเหนี่ยว และพลังงานยึดเหนี่ยวต่อนิวคลีออนของนิวไคลด์บนกราฟ</caption>
+              <thead>
+                <tr class="bg-slate-900 text-white">
+                  <th scope="col" class="p-3 font-bold">นิวไคลด์</th>
+                  <th scope="col" class="p-3 font-bold">A</th>
+                  <th scope="col" class="p-3 font-bold">E (MeV)</th>
+                  <th scope="col" class="p-3 font-bold">E/A (MeV/nucleon)</th>
+                  <th scope="col" class="p-3 font-bold">ที่มา</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white">
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">ไฮโดรเจน-2</th><td class="p-3 font-mono">2</td><td class="p-3 font-mono">2.22</td><td class="p-3 font-mono">1.11</td><td class="p-3">คำนวณจากมวลอะตอมในหนังสือเรียน หน้า 116 (ตาราง 20.1)</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">ฮีเลียม-4</th><td class="p-3 font-mono">4</td><td class="p-3 font-mono">27.28</td><td class="p-3 font-mono">6.82</td><td class="p-3">ค่าที่โจทย์กำหนดในหนังสือเรียน หน้า 130 (แบบฝึกหัด 20.1 ข้อ 4)</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">ลิเทียม-7</th><td class="p-3 font-mono">7</td><td class="p-3 font-mono">39.24</td><td class="p-3 font-mono">5.61</td><td class="p-3">คำนวณจากมวลอะตอมในหนังสือเรียน หน้า 130 (แบบฝึกหัด 20.1 ข้อ 5)</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">คาร์บอน-12</th><td class="p-3 font-mono">12</td><td class="p-3 font-mono">92.16</td><td class="p-3 font-mono">7.68</td><td class="p-3">คำนวณจากมวลอะตอมในหนังสือเรียน หน้า 116 (ตาราง 20.1)</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">คาร์บอน-13</th><td class="p-3 font-mono">13</td><td class="p-3 font-mono">97.11</td><td class="p-3 font-mono">7.47</td><td class="p-3">คำนวณจากมวลอะตอมในหนังสือเรียน หน้า 116 (ตาราง 20.1)</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">ออกซิเจน-16</th><td class="p-3 font-mono">16</td><td class="p-3 font-mono">127.62</td><td class="p-3 font-mono">7.98</td><td class="p-3">คำนวณจากมวลอะตอมในหนังสือเรียน หน้า 116 (ตาราง 20.1)</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">ออกซิเจน-17</th><td class="p-3 font-mono">17</td><td class="p-3 font-mono">131.76</td><td class="p-3 font-mono">7.75</td><td class="p-3">คำนวณจากมวลอะตอมในหนังสือเรียน หน้า 116 (ตาราง 20.1)</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">อะลูมิเนียม-27</th><td class="p-3 font-mono">27</td><td class="p-3 font-mono">224.95</td><td class="p-3 font-mono">8.33</td><td class="p-3">คำนวณจากมวลอะตอมในหนังสือเรียน หน้า 116 (ตาราง 20.1)</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">คลอรีน-35</th><td class="p-3 font-mono">35</td><td class="p-3 font-mono">298.21</td><td class="p-3 font-mono">8.52</td><td class="p-3">คำนวณจากมวลอะตอมในหนังสือเรียน หน้า 116 (ตาราง 20.1)</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">โพแทสเซียม-39</th><td class="p-3 font-mono">39</td><td class="p-3 font-mono">333.72</td><td class="p-3 font-mono">8.56</td><td class="p-3">คำนวณจากมวลอะตอมในหนังสือเรียน หน้า 213 (ปัญหาท้ายบทที่ 20 ข้อ 1)</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">แคลเซียม-40</th><td class="p-3 font-mono">40</td><td class="p-3 font-mono">342.06</td><td class="p-3 font-mono">8.55</td><td class="p-3">คำนวณจากมวลอะตอมในหนังสือเรียน หน้า 130 (แบบฝึกหัด 20.1 ข้อ 2)</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">แมงกานีส-55</th><td class="p-3 font-mono">55</td><td class="p-3 font-mono">482.08</td><td class="p-3 font-mono">8.77</td><td class="p-3">คำนวณจากมวลอะตอมในหนังสือเรียน หน้า 116 (ตาราง 20.1)</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">เหล็ก-56</th><td class="p-3 font-mono">56</td><td class="p-3 font-mono">492.27</td><td class="p-3 font-mono">8.79</td><td class="p-3">คำนวณจากมวลอะตอมในหนังสือเรียน หน้า 128 (ตัวอย่าง 20.3)</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">คริปทอน-84</th><td class="p-3 font-mono">84</td><td class="p-3 font-mono">732.27</td><td class="p-3 font-mono">8.72</td><td class="p-3">คำนวณจากมวลอะตอมในหนังสือเรียน หน้า 116 (ตาราง 20.1)</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">แคดเมียม-110</th><td class="p-3 font-mono">110</td><td class="p-3 font-mono">940.65</td><td class="p-3 font-mono">8.55</td><td class="p-3">คำนวณจากมวลอะตอมในหนังสือเรียน หน้า 116 (ตาราง 20.1)</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">แคดเมียม-114</th><td class="p-3 font-mono">114</td><td class="p-3 font-mono">972.61</td><td class="p-3 font-mono">8.53</td><td class="p-3">คำนวณจากมวลอะตอมในหนังสือเรียน หน้า 213 (ปัญหาท้ายบทที่ 20 ข้อ 1)</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">แบเรียม-138</th><td class="p-3 font-mono">138</td><td class="p-3 font-mono">1158.30</td><td class="p-3 font-mono">8.39</td><td class="p-3">คำนวณจากมวลอะตอมในหนังสือเรียน หน้า 116 (ตาราง 20.1)</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">ทังสเตน-182</th><td class="p-3 font-mono">182</td><td class="p-3 font-mono">1459.35</td><td class="p-3 font-mono">8.02</td><td class="p-3">คำนวณจากมวลอะตอมในหนังสือเรียน หน้า 116 (ตาราง 20.1)</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">ทองคำ-197</th><td class="p-3 font-mono">197</td><td class="p-3 font-mono">1559.40</td><td class="p-3 font-mono">7.92</td><td class="p-3">คำนวณจากมวลอะตอมในหนังสือเรียน หน้า 116 (ตาราง 20.1)</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">ตะกั่ว-208</th><td class="p-3 font-mono">208</td><td class="p-3 font-mono">1636.45</td><td class="p-3 font-mono">7.87</td><td class="p-3">คำนวณจากมวลอะตอมในหนังสือเรียน หน้า 116 (ตาราง 20.1)</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">บิสมัท-209</th><td class="p-3 font-mono">209</td><td class="p-3 font-mono">1640.24</td><td class="p-3 font-mono">7.85</td><td class="p-3">คำนวณจากมวลอะตอมในหนังสือเรียน หน้า 116 (ตาราง 20.1)</td></tr>
+                <tr><th scope="row" class="p-3 font-semibold text-slate-900">ยูเรเนียม-238</th><td class="p-3 font-mono">238</td><td class="p-3 font-mono">1801.71</td><td class="p-3 font-mono">7.57</td><td class="p-3">คำนวณจากมวลอะตอมในหนังสือเรียน หน้า 128 (ตัวอย่าง 20.3)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
+          <summary class="cursor-pointer font-bold text-slate-800">แบบจำลองนี้ใช้อะไร และมีข้อจำกัดอะไร</summary>
+          <ul class="list-disc pl-5 mt-3 space-y-1.5 leading-relaxed">
+            <li><strong>สูตรที่ใช้:</strong> สมการ (20.2a) และ (20.3b) กับมวลอะตอมในหนังสือเรียน</li>
+            <li><strong>ไม่ลากเส้นเชื่อมจุด:</strong> มีข้อมูลเพียง 22 นิวไคลด์ เส้นระหว่างจุดจะดูเหมือนมีค่าที่ไม่ได้คำนวณจริง</li>
+            <li><strong>ฮีเลียม-4:</strong> ใช้ค่า 6.82 MeV/nucleon ตามที่แบบฝึกหัด 20.1 ข้อ 4 กำหนด ไม่ได้คำนวณจากมวลอะตอม</li>
+            <li><strong>ไม่มีไฮโดรเจน-1:</strong> มีนิวคลีออนเพียง 1 นิวคลีออน จึงไม่มีพลังงานยึดเหนี่ยว</li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <button type="button" onclick="openLearnPart('part-b')"
+          class="w-full sm:w-auto px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-xl transition shadow cursor-pointer flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-book-open" aria-hidden="true"></i> อ่านทฤษฎีที่ PART B
+        </button>
+        <button type="button" onclick="showSection('home')"
+          class="w-full sm:w-auto px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold rounded-xl transition cursor-pointer flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> กลับหน้าแรก
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 4: PRACTICE (sec-practice) — PRA01 · 20 questions, Standard and Random modes
+         ======================================================================== -->
+    <section id="sec-practice" data-availability="available"
+      class="hidden max-w-4xl mx-auto space-y-6 animate-[fadeIn_0.3s_ease-out]">
+      <div class="bg-white p-5 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+        <div class="flex items-start gap-3">
+          <div class="w-12 h-12 shrink-0 bg-blue-100 text-blue-700 rounded-xl flex items-center justify-center text-xl">
+            <i class="fa-solid fa-pencil" aria-hidden="true"></i>
+          </div>
+          <div class="space-y-1">
+            <h2 tabindex="-1" class="text-xl md:text-2xl font-extrabold text-slate-900 focus:outline-none">
+              ฝึกทำโจทย์ (PRA01)
+            </h2>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              โจทย์ 20 ข้อ ครอบคลุมเนื้อหา PART A–D ตรวจคำตอบให้ทันที พร้อมคำอธิบายและวิธีคิดหลังตอบ
+              ทำซ้ำได้ไม่จำกัดครั้งและไม่บันทึกคะแนน
+            </p>
+          </div>
+        </div>
+
+        <!-- Setup: choose the mode -->
+        <div id="practice-setup" class="space-y-5">
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2">
+            <div class="text-sm font-bold text-slate-800">โจทย์ 20 ข้อ แบ่งเป็น 3 หมวด</div>
+            <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1">
+              <li><strong>หมวด 1</strong> แนวคิดแรงนิวเคลียร์และเสถียรภาพของนิวเคลียส (ปรนัย 7 ข้อ)</li>
+              <li><strong>หมวด 2</strong> การคำนวณส่วนพร่องมวลและพลังงานยึดเหนี่ยว (ตัวเลข 8 ข้อ)</li>
+              <li><strong>หมวด 3</strong> การประยุกต์และการวิเคราะห์ (พลังงานที่ทำให้ดิวเทอรอนแยกออกจากกัน การเปรียบเทียบเสถียรภาพ ฯลฯ 5 ข้อ)</li>
+            </ul>
+            <p class="text-xs text-slate-700">
+              คำตอบที่เป็นตัวเลขตรวจด้วยความคลาดเคลื่อนที่ยอมรับได้ ±3% ใส่เฉพาะตัวเลข (หน่วยกำหนดไว้ข้างช่องตอบ)
+            </p>
+          </div>
+
+          <fieldset class="space-y-2">
+            <legend class="text-sm font-bold text-slate-800 mb-1">เลือกโหมด</legend>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label
+                class="flex items-start gap-3 rounded-2xl border-2 border-slate-300 bg-white p-4 cursor-pointer min-h-[44px] has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue-600">
+                <input type="radio" name="practice-mode" value="standard" checked class="mt-1 w-5 h-5 accent-blue-600" />
+                <span class="space-y-1">
+                  <span class="block text-sm font-bold text-slate-900">โหมดมาตรฐาน</span>
+                  <span class="block text-xs text-slate-700">ใช้ตัวเลขเดียวกับตัวอย่างในตำราและบทเรียน</span>
+                </span>
+              </label>
+              <label
+                class="flex items-start gap-3 rounded-2xl border-2 border-slate-300 bg-white p-4 cursor-pointer min-h-[44px] has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue-600">
+                <input type="radio" name="practice-mode" value="random" class="mt-1 w-5 h-5 accent-blue-600" />
+                <span class="space-y-1">
+                  <span class="block text-sm font-bold text-slate-900">โหมดสุ่มตัวเลข</span>
+                  <span class="block text-xs text-slate-700">เปลี่ยนตัวเลขตามเลขที่ของผู้เรียน คำตอบและวิธีคิดคำนวณใหม่ให้ถูกต้องเสมอ</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div id="practice-number-field" class="hidden space-y-1 max-w-xs">
+            <label for="practice-number" class="block text-sm font-bold text-slate-800">เลขที่ (1–40)</label>
+            <input id="practice-number" type="text" inputmode="numeric" autocomplete="off" maxlength="3"
+              aria-describedby="practice-number-error"
+              class="w-full min-h-[44px] rounded-lg border-2 border-slate-300 px-3 py-2 text-base text-slate-900 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200" />
+            <p id="practice-number-error" role="alert" class="hidden text-sm font-semibold text-rose-800"></p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button type="button" id="practice-start"
+              class="min-h-[44px] px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow cursor-pointer flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-play" aria-hidden="true"></i> เริ่มทำโจทย์
+            </button>
+            <button type="button" onclick="showSection('learn')"
+              class="min-h-[44px] px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold cursor-pointer flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-book-open" aria-hidden="true"></i> ทบทวนบทเรียน
+            </button>
+            <button type="button" onclick="showSection('home')"
+              class="min-h-[44px] px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold cursor-pointer flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> กลับหน้าแรก
+            </button>
+          </div>
+        </div>
+
+        <!-- Workspace: the 15 questions -->
+        <div id="practice-workspace" class="hidden space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 rounded-2xl bg-slate-50 border border-slate-200 p-4">
+            <div class="space-y-1">
+              <div id="practice-score" class="text-base font-extrabold text-slate-900"></div>
+              <div id="practice-mode-label" class="text-xs text-slate-700"></div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="practice-new-set"
+                class="hidden min-h-[44px] px-4 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-sm font-bold cursor-pointer flex items-center gap-1.5">
+                <i class="fa-solid fa-shuffle" aria-hidden="true"></i> สุ่มชุดใหม่
+              </button>
+              <button type="button" id="practice-change"
+                class="min-h-[44px] px-4 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-sm font-bold cursor-pointer flex items-center gap-1.5">
+                <i class="fa-solid fa-sliders" aria-hidden="true"></i> เปลี่ยนโหมด
+              </button>
+            </div>
+          </div>
+          <div id="practice-navigator" class="space-y-3"></div>
+          <div id="practice-question"></div>
+          <div id="practice-status" role="status" aria-live="polite" class="sr-only"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 5: EXAM (sec-exam) — EXAM01 · 5 questions, 10 points, 15 minutes, pass 60%
+         ======================================================================== -->
+    <section id="sec-exam" data-availability="available"
+      class="hidden max-w-4xl mx-auto space-y-6 animate-[fadeIn_0.3s_ease-out]">
+      <div class="bg-white p-5 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+        <div class="flex items-start gap-3">
+          <div class="w-12 h-12 shrink-0 bg-indigo-100 text-indigo-700 rounded-xl flex items-center justify-center text-xl">
+            <i class="fa-solid fa-stopwatch" aria-hidden="true"></i>
+          </div>
+          <div class="space-y-1">
+            <h2 tabindex="-1" class="text-xl md:text-2xl font-extrabold text-slate-900 focus:outline-none">
+              สอบเก็บคะแนน (EXAM01)
+            </h2>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              ข้อสอบจับเวลาหัวข้อ 20.1 เสถียรภาพของนิวเคลียส ตรวจและตัดคะแนนอัตโนมัติเมื่อส่ง
+            </p>
+          </div>
+        </div>
+
+        <!-- START VIEW: warning panel, identity details, back and start buttons -->
+        <div id="exam-start-view" class="space-y-5">
+          <div id="exam-storage-warning" role="alert"
+            class="hidden rounded-xl bg-amber-50 border border-amber-400 p-3 text-sm text-amber-950">
+            <i class="fa-solid fa-triangle-exclamation mr-1" aria-hidden="true"></i>
+            เบราว์เซอร์นี้ไม่อนุญาตให้บันทึกข้อมูล (เช่น โหมดส่วนตัวหรือพื้นที่เต็ม) ข้อสอบยังทำได้
+            แต่จะกลับมาทำต่อหลังรีเฟรชหรือเก็บผลไว้ไม่ได้
+          </div>
+
+          <div id="exam-recovery" class="hidden rounded-2xl bg-blue-50 border-2 border-blue-500 p-4 space-y-3">
+            <div class="font-bold text-blue-950 flex items-center gap-2">
+              <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> มีข้อสอบที่ทำค้างไว้
+            </div>
+            <p id="exam-recovery-text" class="text-sm text-blue-950"></p>
+            <button type="button" id="exam-resume"
+              class="min-h-[44px] px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold cursor-pointer flex items-center gap-1.5">
+              <i class="fa-solid fa-play" aria-hidden="true"></i> ทำข้อสอบต่อ
+            </button>
+          </div>
+
+          <!-- Warning panel (shown before the identity form) -->
+          <div class="rounded-2xl bg-amber-50 border-2 border-amber-400 p-4 md:p-5 space-y-3">
+            <div class="font-extrabold text-amber-950 flex items-center gap-2">
+              <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> อ่านก่อนเริ่มสอบ
+            </div>
+            <ul class="list-disc pl-5 text-sm text-amber-950 space-y-1.5">
+              <li>
+                ข้อสอบ <strong data-exam-rule="questionCount"></strong> ข้อ ข้อละ <strong data-exam-rule="pointsPerQuestion"></strong>
+                คะแนน รวม <strong data-exam-rule="totalScore"></strong> คะแนน
+                (แนวคิด <strong data-exam-rule="conceptQuestions"></strong> ข้อ = <strong data-exam-rule="conceptPercent"></strong>%
+                · การคำนวณ <strong data-exam-rule="calculationQuestions"></strong> ข้อ = <strong data-exam-rule="calculationPercent"></strong>%)
+              </li>
+              <li>
+                เวลา <strong data-exam-rule="durationMinutes"></strong> นาที เริ่มนับเมื่อกด “เริ่มสอบ” เท่านั้น
+                เวลาเดินต่อแม้รีเฟรชหรือปิดหน้านี้ และจะไม่ได้เวลาเพิ่ม หมดเวลาแล้วระบบส่งให้อัตโนมัติ
+              </li>
+              <li>
+                เกณฑ์ผ่าน <strong data-exam-rule="passingScore"></strong> คะแนน (<strong data-exam-rule="passingPercent"></strong>%)
+                ข้อละ 2 คะแนน ไม่มีคะแนนบางส่วน ข้อที่ไม่ได้ตอบได้ 0 คะแนน
+              </li>
+              <li>
+                คำตอบตัวเลขตรวจด้วยความคลาดเคลื่อนที่ยอมรับได้ ±<strong data-exam-rule="tolerancePercent"></strong>%
+                ใส่เฉพาะตัวเลข (หน่วยกำหนดไว้ข้างช่องตอบ) ส่งแล้วแก้ไขไม่ได้
+              </li>
+              <li>
+                ชื่อ ชั้น เลขที่ และผลคะแนนเก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น (Local Storage) ไม่ส่งออกจากเครื่อง
+                ผลนี้ใช้ฝึกซ้อม จึงไม่ใช่คะแนนทางการ และผู้ที่แก้ข้อมูลในเบราว์เซอร์ได้อาจเปลี่ยนผลได้
+              </li>
+            </ul>
+          </div>
+
+          <!-- Identity details (plain fields; no form element) -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="space-y-1 md:col-span-3">
+              <label for="exam-name" class="block text-sm font-bold text-slate-800">ชื่อ-นามสกุล</label>
+              <input id="exam-name" type="text" autocomplete="off" maxlength="60" aria-describedby="exam-name-error"
+                aria-invalid="false"
+                class="w-full min-h-[44px] rounded-lg border-2 border-slate-300 px-3 py-2 text-base text-slate-900 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200 aria-[invalid=true]:border-rose-600" />
+              <p id="exam-name-error" role="alert" class="hidden text-sm font-semibold text-rose-800"></p>
+            </div>
+            <div class="space-y-1 md:col-span-2">
+              <label for="exam-class" class="block text-sm font-bold text-slate-800">ชั้น/ห้อง (เช่น ม.6/1)</label>
+              <input id="exam-class" type="text" autocomplete="off" maxlength="20" aria-describedby="exam-class-error"
+                aria-invalid="false"
+                class="w-full min-h-[44px] rounded-lg border-2 border-slate-300 px-3 py-2 text-base text-slate-900 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200 aria-[invalid=true]:border-rose-600" />
+              <p id="exam-class-error" role="alert" class="hidden text-sm font-semibold text-rose-800"></p>
+            </div>
+            <div class="space-y-1">
+              <label for="exam-number" class="block text-sm font-bold text-slate-800">เลขที่ (1–40)</label>
+              <input id="exam-number" type="text" inputmode="numeric" autocomplete="off" maxlength="3"
+                aria-describedby="exam-number-error" aria-invalid="false"
+                class="w-full min-h-[44px] rounded-lg border-2 border-slate-300 px-3 py-2 text-base text-slate-900 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200 aria-[invalid=true]:border-rose-600" />
+              <p id="exam-number-error" role="alert" class="hidden text-sm font-semibold text-rose-800"></p>
+            </div>
+          </div>
+          <p id="exam-start-error" role="alert" class="hidden text-sm font-semibold text-rose-800"></p>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button type="button" onclick="showSection('home')"
+              class="min-h-[44px] px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold cursor-pointer flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> กลับหน้าแรก
+            </button>
+            <button type="button" id="exam-start"
+              class="min-h-[44px] px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow cursor-pointer flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-play" aria-hidden="true"></i> เริ่มสอบ
+            </button>
+          </div>
+
+          <div id="exam-last-result" class="hidden rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2">
+            <p id="exam-last-result-text" class="text-sm text-slate-800"></p>
+            <button type="button" id="exam-clear-result"
+              class="min-h-[44px] px-4 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-sm font-bold cursor-pointer flex items-center gap-1.5">
+              <i class="fa-solid fa-trash-can" aria-hidden="true"></i> ลบผลที่บันทึกไว้
+            </button>
+          </div>
+        </div>
+
+        <!-- RUNNING VIEW -->
+        <div id="exam-running-view" class="hidden space-y-4">
+          <div class="sticky top-0 z-20 -mx-1 px-1 py-2 bg-white/95 backdrop-blur space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div id="exam-timer-box"
+                class="flex items-center gap-2 rounded-xl border-2 border-slate-300 bg-slate-50 px-4 py-2">
+                <i class="fa-solid fa-stopwatch text-slate-700" aria-hidden="true"></i>
+                <span class="text-xs font-bold text-slate-700">เวลาที่เหลือ</span>
+                <span id="exam-timer" role="timer" class="text-2xl font-extrabold font-mono text-slate-900">15:00</span>
+              </div>
+              <div class="text-right space-y-0.5">
+                <div id="exam-progress" class="text-sm font-bold text-slate-900"></div>
+                <div id="exam-code" class="text-xs text-slate-700"></div>
+              </div>
+            </div>
+            <p id="exam-timer-urgent" class="hidden text-sm font-extrabold text-rose-800">
+              <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> เหลือเวลาไม่ถึง 1 นาที
+              หมดเวลาแล้วระบบจะส่งข้อสอบให้อัตโนมัติ
+            </p>
+          </div>
+          <div id="exam-running-storage-warning" role="alert"
+            class="hidden rounded-xl bg-amber-50 border border-amber-400 p-3 text-sm text-amber-950">
+            <i class="fa-solid fa-triangle-exclamation mr-1" aria-hidden="true"></i>
+            บันทึกคำตอบในเบราว์เซอร์ไม่สำเร็จ คำตอบที่ทำอยู่ยังไม่หาย แต่หากรีเฟรชหน้านี้ คำตอบอาจสูญหาย
+          </div>
+          <div id="exam-navigator" class="flex flex-wrap gap-2"></div>
+          <div id="exam-question"></div>
+
+          <div class="border-t border-slate-200 pt-4 space-y-3">
+            <button type="button" id="exam-submit"
+              class="min-h-[44px] px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow cursor-pointer flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> ส่งข้อสอบ
+            </button>
+            <div id="exam-confirm" class="hidden rounded-2xl bg-amber-50 border-2 border-amber-400 p-4 space-y-3">
+              <p id="exam-confirm-text" class="text-sm font-bold text-amber-950"></p>
+              <div class="flex flex-col sm:flex-row gap-3">
+                <button type="button" id="exam-confirm-yes"
+                  class="min-h-[44px] px-5 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold cursor-pointer">
+                  ยืนยันส่งข้อสอบ
+                </button>
+                <button type="button" id="exam-confirm-no"
+                  class="min-h-[44px] px-5 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-sm font-bold cursor-pointer">
+                  กลับไปทำต่อ
+                </button>
+              </div>
+            </div>
+          </div>
+          <div id="exam-status" role="status" aria-live="polite" class="sr-only"></div>
+        </div>
+
+        <!-- RESULT VIEW -->
+        <div id="exam-result-view" class="hidden space-y-5">
+          <h3 id="exam-result-heading" tabindex="-1" class="text-lg font-extrabold text-slate-900 focus:outline-none">
+            ผลการสอบ
+          </h3>
+          <p id="exam-result-notice" role="status"
+            class="hidden rounded-xl bg-amber-50 border border-amber-400 p-3 text-sm font-semibold text-amber-950"></p>
+          <div id="exam-result-summary"></div>
+          <div class="space-y-2">
+            <h4 class="text-base font-extrabold text-slate-900">เฉลยและวิธีคิดรายข้อ</h4>
+            <ol id="exam-result-review" class="space-y-4"></ol>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button type="button" id="exam-again"
+              class="min-h-[44px] px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow cursor-pointer flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> กลับไปหน้าเริ่มสอบ
+            </button>
+            <button type="button" onclick="showSection('practice')"
+              class="min-h-[44px] px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold cursor-pointer flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-pencil" aria-hidden="true"></i> ฝึกทำโจทย์เพิ่ม
+            </button>
+            <button type="button" onclick="showSection('home')"
+              class="min-h-[44px] px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold cursor-pointer flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> กลับหน้าแรก
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="bg-[#070b14] text-slate-400 py-10 border-t border-slate-800/80 mt-12 text-center">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col items-center space-y-2">
+      <div class="font-bold text-slate-100 text-xs sm:text-sm md:text-base tracking-wide">
+        รายวิชา ฟิสิกส์ 6 รหัสวิชา ว33206 โรงเรียนห้องสอนศึกษา ในพระอุปถัมภ์ฯ
+      </div>
+      <p class="text-[11px] sm:text-xs md:text-sm text-slate-400">
+        บทที่ 20 ฟิสิกส์นิวเคลียร์และฟิสิกส์อนุภาค (20.1 เสถียรภาพของนิวเคลียส) ตามหลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน
+        (ฉบับปรับปรุง พ.ศ. 2560) สสวท.
+      </p>
+      <div class="flex items-center justify-center flex-wrap gap-2 text-xs text-slate-400 pt-1">
+        <span class="text-cyan-400 font-mono font-bold">&lt;/&gt;</span>
+        <span class="font-mono text-slate-300">DEV: Nopphorn Somboonchai</span>
+        <span class="text-slate-600">·</span>
+        <span class="inline-flex items-center gap-1.5 text-cyan-400">
+          <svg class="w-4 h-4 inline-block text-cyan-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 2L3.5 6.87v9.74L12 21.5l8.5-4.89V6.87L12 2zm0 2.24l6.5 3.73v7.46L12 19.16l-6.5-3.73V7.97L12 4.24z" />
+          </svg>
+          <span class="text-slate-300 font-sans">Physics Standard v1.13.0</span>
+        </span>
+      </div>
+      <p class="text-[10px] sm:text-[11px] text-slate-500 pt-0.5">
+        © 2026 Interactive Physics Learning Portal. สงวนลิขสิทธิ์เพื่อการศึกษา
+      </p>
+    </div>
+  </footer>
+
+  <!-- Production esbuild Bundle -->
+  <script src="./dist/bundle.js"></script>
+</body>
+
+</html>
