@@ -3,14 +3,14 @@
 > **รายวิชา ฟิสิกส์ 6 (ว33206) | บทที่ 20 ฟิสิกส์นิวเคลียร์ — หัวข้อ 20.1 เสถียรภาพของนิวเคลียส (Nuclear Stability)**
 
 [![Standard](https://img.shields.io/badge/Physics_Learning_Standard-v1.13.0-orange.svg)](.agents/skills/physics-learning-standard/SKILL.md)
-[![Status](https://img.shields.io/badge/Status-R1_pending_owner_review-yellow.svg)](#1-ข้อมูลและอัตลักษณ์ของโครงการ-project-identity)
-[![Tests](https://img.shields.io/badge/Tests-219_Node_%2B_79_E2E-success.svg)](#8-การทดสอบและการตรวจสอบความถูกต้อง-validation-and-testing)
+[![Status](https://img.shields.io/badge/Status-R1--POLISH_local_only-blue.svg)](#1-ข้อมูลและอัตลักษณ์ของโครงการ-project-identity)
+[![Tests](https://img.shields.io/badge/Tests-224_Node_%2B_79_E2E-success.svg)](#8-การทดสอบและการตรวจสอบความถูกต้อง-validation-and-testing)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 > [!IMPORTANT]
-> **สถานะโครงการ `R1 CLOSURE COMPLETE — READY FOR G2 (INITIAL COMMIT) APPROVAL`**
+> **สถานะโครงการ `R1-POLISH · LOCAL ONLY`**
 > พัฒนาครบ 4 ส่วนแล้ว ได้แก่ บทเรียน PART A–D, Simulations (SIM01, SIM02, INFO01), ฝึกทำโจทย์ 20 ข้อ และสอบเก็บคะแนน 5 ข้อ
-> โฟลเดอร์นี้ยัง **ไม่มี commit ไม่มี remote และยังไม่ได้ deploy** ขั้นตอนเหล่านี้รอเจ้าของโครงการอนุมัติ (ดู [HANDOFF.md](HANDOFF.md))
+> งาน R1-POLISH ส่งมอบเป็น local commit บน main การ push รอบนี้ต้องได้รับอนุญาตจากเจ้าของโครงการ (ดู [HANDOFF.md](HANDOFF.md))
 
 ---
 
@@ -38,7 +38,7 @@
 | Compliance status | `Conditionally compliant` (ประเมินตนเอง มีรายการ NOT RUN ใน [PROJECT_STATE.md](PROJECT_STATE.md#7-ผลการตรวจสอบ)) |
 | Standard reference | [physics-learning-standard](.agents/skills/physics-learning-standard/SKILL.md) |
 | Maintainer | Nopphorn Somboonchai |
-| Project status | `R1 CLOSURE COMPLETE — READY FOR G2 (INITIAL COMMIT) APPROVAL` |
+| Project status | `R1-POLISH · LOCAL ONLY` |
 | Package / version | `unit-20-nuclear-physics-20.1` / `0.1.0` |
 | Target GitHub repository | ยังไม่ได้สร้าง (ชื่อที่วางแผนไว้ `Unit-20-Nuclear-Physics-20.1`) |
 | Out of scope | หัวข้อ 20.2–20.5, Authentication, Admin, Firebase, backend และการเชื่อม Physics-Score-System |
@@ -59,10 +59,10 @@
 | :--- | :--- |
 | **PART A** | นิวเคลียสและสัญลักษณ์นิวเคลียร์ — นิวคลีออน, $^A_Z X$, ไอโซโทป, หน่วย u, ตาราง 20.1 และ 20.2 |
 | **PART B** | 20.1.1 แรงนิวเคลียร์ — ความเป็นมา, สมบัติ, นิวเคลียสเสถียร, ความสัมพันธ์ N–Z, ความเข้าใจคลาดเคลื่อน 6 ข้อ |
-| **PART C** | 20.1.2 พลังงานยึดเหนี่ยว — ดิวเทอรอน, ส่วนพร่องมวล, 931.5 MeV/u, ตัวอย่าง 20.1 และ 20.2, ความเข้าใจคลาดเคลื่อน 3 ข้อ |
+| **PART C** | 20.1.2 พลังงานยึดเหนี่ยว — ดิวเทอรอน, ส่วนพร่องมวล, 931.494 MeV/u, ตัวอย่าง 20.1 และ 20.2, ความเข้าใจคลาดเคลื่อน 3 ข้อ |
 | **PART D** | พลังงานยึดเหนี่ยวต่อนิวคลีออนกับเสถียรภาพ — $E/A$, ช่วงเลขมวล 55–70, ชวนคิด, ตัวอย่าง 20.3, คำถามตรวจสอบความเข้าใจ 5 ข้อ |
 
-เนื้อหามาจากหนังสือเรียนและคู่มือครูของ สสวท. เท่านั้น ตรวจที่มาของแต่ละย่อหน้าได้ใน [CONTENT_TRACEABILITY.md](CONTENT_TRACEABILITY.md)
+เนื้อหาอ้างอิงหนังสือเรียนและคู่มือครูของ สสวท. รวมข้อมูลมาตรฐานและหลักฐานประวัติวิทยาศาสตร์ ตรวจที่มาของแต่ละย่อหน้าได้ใน [CONTENT_TRACEABILITY.md](CONTENT_TRACEABILITY.md)
 
 ---
 
@@ -80,7 +80,7 @@
 
 # 4. ขอบเขตฟิสิกส์ สูตร และข้อจำกัด (Physics Scope)
 
-## 4.1 ค่าคงที่ (เจ้าของโครงการอนุมัติ D-03 และ D-03b)
+## 4.1 ค่าคงที่ (เจ้าของโครงการอนุมัติ R1-D04 และ R1-D05)
 
 | ค่าคงที่ | สัญลักษณ์ | ค่า |
 | :--- | :--- | :--- |
@@ -88,12 +88,12 @@
 | มวลนิวตรอน | $m_n$ | $1.008665\ \text{u}$ |
 | มวลอิเล็กตรอน | $m_e$ | $0.000549\ \text{u}$ |
 | มวลอะตอมของไฮโดรเจน-1 | $m_H$ | $1.007825\ \text{u}$ |
-| พลังงานที่เทียบเท่ามวล 1 u | — | $931.5\ \text{MeV/u}$ |
-| หน่วย u | $1\ \text{u}$ | $1.66 \times 10^{-27}\ \text{kg}$ |
-| อัตราเร็วแสง | $c$ | $3.00 \times 10^{8}\ \text{m/s}$ |
+| พลังงานที่เทียบเท่ามวล 1 u | — | $931.494\ \text{MeV/u}$ |
+| หน่วย u | $1\ \text{u}$ | $1.660539 \times 10^{-27}\ \text{kg}$ |
+| อัตราเร็วแสง | $c$ | $2.998 \times 10^{8}\ \text{m/s}$ |
 | ประจุมูลฐาน | $e$ | $1.602 \times 10^{-19}\ \text{C}$ |
 
-ถ้าโจทย์กำหนดค่าคงที่มาเอง ให้ใช้ค่าของโจทย์นั้น
+ค่าคงตัวทั้งเว็บใช้ความละเอียดตาม R1-D05 จาก CODATA 2022 และ NIST
 
 ## 4.2 สมการหลัก
 
@@ -102,14 +102,14 @@
 | $\Delta m = [Zm_p + (A-Z)m_n + Zm_e] - m_x$ | ส่วนพร่องมวลจากมวลขององค์ประกอบอะตอม | 20.2a |
 | $\Delta m = [Zm_H + (A-Z)m_n] - m_x$ | ส่วนพร่องมวลจากมวลอะตอมของไฮโดรเจน | 20.2b |
 | $E = (\Delta m)c^2$ | พลังงานยึดเหนี่ยว หน่วย J ($\Delta m$ หน่วย kg) | 20.1a |
-| $E = (\Delta m)(931.5\ \text{MeV/u})$ | พลังงานยึดเหนี่ยว หน่วย MeV ($\Delta m$ หน่วย u) | 20.1b |
+| $E = (\Delta m)(931.494\ \text{MeV/u})$ | พลังงานยึดเหนี่ยว หน่วย MeV ($\Delta m$ หน่วย u) | 20.1b |
 | $E/A$ | พลังงานยึดเหนี่ยวต่อนิวคลีออน | 20.3a, 20.3b |
 
 ## 4.3 สมมติฐานและข้อจำกัด
 
 - ใช้มวลอะตอมแทนมวลนิวเคลียสได้ เพราะมวลของอิเล็กตรอนหักล้างกัน
-- ใช้เฉพาะนิวไคลด์ที่แหล่งข้อมูลให้มวลอะตอมไว้ จึงไม่มีจุดของ Ni-62, Na-23 และ Li-6
-- He-4 ใช้ค่า 6.82 MeV/nucleon ที่แบบฝึกหัด 20.1 ข้อ 4 กำหนด และแสดงด้วยสัญลักษณ์ต่างจากจุดที่คำนวณ
+- ตัวสำรวจใช้มวลอะตอมจาก NIST ของนิวไคลด์ที่เลือกในบทนี้
+- He-4 ใช้มวลอะตอม 4.002603 u และได้ 7.07 MeV/nucleon
 - หนังสือเรียนไม่ได้จัด $Z = 20$ ไว้ในช่วงใด เว็บจึงแสดงเป็นเส้นแบ่ง
 - กราฟใน SIM02 และ INFO01 สร้างจากตารางและมวลอะตอม ไม่ใช่การคัดลอกรูป 20.2 หรือ 20.4
 - ค่า $E/A$ มากไม่ได้แปลว่านิวเคลียสเสถียรเสมอ
@@ -141,7 +141,7 @@
 
 ## 5.3 INFO01 — อินโฟกราฟิกพลังงานยึดเหนี่ยวต่อนิวคลีออน
 
-กราฟ $E/A$ กับเลขมวล 22 จุด (คำนวณ 21 จุด และ He-4 จากค่าที่โจทย์กำหนด) เน้นช่วงเลขมวล 55–70 และเทียบ Fe-56 กับ U-238
+กราฟ $E/A$ กับเลขมวล 23 จุดที่คำนวณจากมวลอะตอมของ NIST เน้นช่วงเลขมวล 55–70 และเทียบ Fe-56 กับ U-238
 
 โค้ด: `src/application/binding-curve-explorer.js`, `src/adapters/canvas/binding-curve-plotter.js`, `src/adapters/ui/binding-curve-ui.js`
 
@@ -150,9 +150,9 @@
 | หัวข้อ | รายละเอียด |
 | :--- | :--- |
 | โจทย์ | 20 ข้อ: แนวคิด 7 · การคำนวณ 8 · การประยุกต์ 5 |
-| โหมดมาตรฐาน | ใช้ตัวเลขจากหนังสือเรียน |
+| โหมดมาตรฐาน | ใช้โจทย์จากหนังสือเรียนและตัวเลขมาตรฐาน |
 | โหมดสุ่มตัวเลข | กรอกเลขที่ 1–40 ระบบเลือกนิวไคลด์อื่นจาก `nuclide-data.js` แล้วคำนวณคำตอบใหม่จากสูตร ไม่สร้างมวลอะตอมหรือ $E/A$ ขึ้นเอง |
-| การตรวจคำตอบ | ปรนัยต้องตรงตัวเลือก ตัวเลขยอมรับได้ ±3% |
+| การตรวจคำตอบ | ปรนัยต้องตรงตัวเลือก ข้อที่คำนวณจากมวลอะตอมยอมรับ ±1% ข้อคำนวณอื่น ±3% |
 | หลังตอบ | แสดงผล คำตอบ คำอธิบาย และวิธีคิดพร้อมหน่วย |
 | ข้อมูล | ไม่บันทึก |
 
@@ -202,7 +202,7 @@
 ```bash
 npm ci               # ติดตั้ง dependency ตาม package-lock.json
 npm run build        # สร้าง assets/styles/style.css และ dist/bundle.js
-npm test             # Node tests 7 ไฟล์ (219 checks)
+npm test             # Node tests 8 ไฟล์ (224 checks)
 npm run test:e2e     # E2E บน Chromium 6 ไฟล์ (79 tests) ต้องไม่มีโปรแกรมอื่นใช้พอร์ต 8080
 npm run serve        # เปิดเว็บที่ http://localhost:8080
 ```
@@ -232,6 +232,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .agents/skills/physics-learn
 | [`tests/explorer.test.js`](tests/explorer.test.js) | การคำนวณและการเลือกจุดของ SIM01, SIM02, INFO01 | 24 |
 | [`tests/assessment.test.js`](tests/assessment.test.js) | คลังโจทย์ 7/8/5, โหมดสุ่ม, การตรวจคำตอบ, EXAM01 และ schema | 71 |
 | [`tests/integration.test.js`](tests/integration.test.js) | ชั้นสถาปัตยกรรม, ไม่มีเศษของ 19.3, ตัวเลขบนหน้าเว็บตรงกับโมดูลฟิสิกส์ | 59 |
+| [`tests/r1-polish.test.js`](tests/r1-polish.test.js) | ชุดข้อมูลมาตรฐาน เกณฑ์รายข้อ และคำตอบตรงทุกหลัก | 5 |
 | [`tests/e2e/`](tests/e2e) | smoke, scroll-regions, SIM01, SIM02, INFO01, practice-assessment ที่ 320/390/768/1280 px | 79 |
 
 ผลการรันและรายการที่ NOT RUN อยู่ใน [PROJECT_STATE.md](PROJECT_STATE.md#7-ผลการตรวจสอบ)

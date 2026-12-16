@@ -49,15 +49,15 @@ function solve(id, equation = '20.2a') {
   return { massDefect, energy, perNucleon: bindingEnergyPerNucleon(energy, A) };
 }
 
-await run('Constants — the Owner-approved values (D-03, D-03b)', {
+await run('Constants — the Owner-approved values (R1-D05)', {
   'every constant has the approved value'() {
     assert.equal(constants.PROTON_MASS_U, 1.007276);
     assert.equal(constants.NEUTRON_MASS_U, 1.008665);
     assert.equal(constants.ELECTRON_MASS_U, 0.000549);
     assert.equal(constants.HYDROGEN_ATOM_MASS_U, 1.007825);
-    assert.equal(constants.U_TO_MEV, 931.5);
-    assert.equal(constants.U_TO_KG, 1.66e-27);
-    assert.equal(constants.SPEED_OF_LIGHT, 3.0e8);
+    assert.equal(constants.U_TO_MEV, 931.494);
+    assert.equal(constants.U_TO_KG, 1.660539e-27);
+    assert.equal(constants.SPEED_OF_LIGHT, 2.998e8);
     assert.equal(constants.ELEMENTARY_CHARGE, 1.602e-19);
     assertClose(constants.MEV_TO_JOULES, 1.602e-13, 1e-12);
     assert.ok(Object.isFrozen(constants.CONSTITUENT_MASSES_U) && Object.isFrozen(constants.HYDROGEN_MASSES_U));
@@ -89,67 +89,68 @@ await run('Oracles — textbook examples 20.1–20.3 and the deuteron', {
     const c12 = solve('C-12');
     near(c12.massDefect, 0.098940, 1e-6, 'Δm');
     near(c12.energy, 92.16, 0.01, 'E in MeV');
-    near(bindingEnergyJoules(c12.massDefect), 1.48e-11, 0.005e-11, 'E in J with 1.66e-27 kg and 3e8 m/s');
+    near(bindingEnergyJoules(c12.massDefect), 1.48e-11, 0.005e-11, 'E in J using R1-D05');
   },
   'example 20.2 chlorine-35 and manganese-55 (p.125)'() {
     near(solve('Cl-35').massDefect, 0.320142, 1e-6, 'Cl Δm');
     near(solve('Cl-35').energy, 298.21227, 0.01, 'Cl E');
-    near(solve('Mn-55').massDefect, 0.517527, 1e-6, 'Mn Δm');
-    near(solve('Mn-55').energy, 482.0764, 0.01, 'Mn E');
+    near(solve('Mn-55').massDefect, 0.517531, 1e-6, 'Mn Δm');
+    near(solve('Mn-55').energy, 482.0770, 0.01, 'Mn E');
   },
   'example 20.3 iron-56 and uranium-238 with equation 20.2b (pp.128–129)'() {
-    near(hydrogenConstituentMass(26, 56) - 55.934935, 0.528465, 1e-6, 'Fe parts');
-    near(solve('Fe-56', '20.2b').massDefect, 0.528465, 1e-6, 'Fe Δm');
+    near(hydrogenConstituentMass(26, 56) - 55.934936, 0.528464, 1e-6, 'Fe parts');
+    near(solve('Fe-56', '20.2b').massDefect, 0.528464, 1e-6, 'Fe Δm');
     near(solve('Fe-56', '20.2b').perNucleon, 8.79, 0.005, 'Fe E/A');
-    near(solve('U-238', '20.2b').massDefect, 1.934203, 1e-6, 'U Δm');
+    near(solve('U-238', '20.2b').massDefect, 1.934202, 1e-6, 'U Δm');
     near(solve('U-238', '20.2b').perNucleon, 7.57, 0.005, 'U E/A');
   }
 });
 
 await run('Oracles — exercise 20.1 and end-of-chapter problems 1–3', {
   'exercise 20.1 item 1: uranium-238 (238.050788 u)'() {
-    const u = solve('U-238-EX');
+    const u = solve('U-238');
     near(u.massDefect, 1.934202, 1e-6, 'Δm');
-    near(u.energy, 1801.709, 0.001, 'E');
-    near(u.perNucleon, 7.570206, 0.000002, 'E/A');
+    near(u.energy, 1801.698, 0.001, 'E');
+    near(u.perNucleon, 7.570158, 0.000002, 'E/A');
   },
   'exercise 20.1 item 2: calcium-40 (the manual misprints "10.367209 u"; the value used is 0.367209 u)'() {
     const ca = solve('Ca-40');
     near(ca.massDefect, 0.367209, 1e-6, 'Δm');
-    near(ca.energy, 342.0552, 0.0001, 'E');
-    near(ca.perNucleon, 8.551380, 0.000001, 'E/A');
+    near(ca.energy, 342.0530, 0.0001, 'E');
+    near(ca.perNucleon, 8.551325, 0.000001, 'E/A');
   },
   'exercise 20.1 item 3: calcium-40 has the larger E/A although uranium-238 has the larger E'() {
-    assert.ok(solve('Ca-40').perNucleon > solve('U-238-EX').perNucleon);
-    assert.ok(solve('Ca-40').energy < solve('U-238-EX').energy);
+    assert.ok(solve('Ca-40').perNucleon > solve('U-238').perNucleon);
+    assert.ok(solve('Ca-40').energy < solve('U-238').energy);
   },
-  'exercise 20.1 item 4: helium with 6.82 MeV/nucleon → Δm 0.029 u'() {
-    const he = GIVEN_BINDING_DATA['He-4'];
-    near(massDefectFromBindingEnergyPerNucleon(he.energyPerNucleonMeV, he.A), 0.029286, 1e-6, 'Δm');
+  'exercise 20.1 item 4: helium-4 gives 7.07 MeV/nucleon from its atomic mass'() {
+    const he = solve('He-4');
+    near(he.massDefect, 0.030377, 1e-9, 'Δm');
+    assert.equal(he.perNucleon.toFixed(2), '7.07');
   },
   'exercise 20.1 item 5 and problem 1 ก: lithium-7'() {
     const li = solve('Li-7');
-    near(li.massDefect, 0.042130, 1e-6, 'Δm');
-    near(li.energy, 39.244, 0.001, 'E');
+    near(li.massDefect, 0.042132, 1e-6, 'Δm');
+    near(li.energy, 39.246, 0.001, 'E');
     near(li.perNucleon, 5.606, 0.001, 'E/A');
   },
   'problem 1 ข: potassium-39 (Owner decision R1-D01: equation 20.2a with the electron masses included)'() {
     const k = solve('K-39');
-    near(k.massDefect, 0.358265, 1e-6, 'Δm');
-    near(k.energy, 333.72, 0.01, 'E');
+    near(k.massDefect, 0.358269, 1e-6, 'Δm');
+    near(k.energy, 333.73, 0.01, 'E');
     near(k.perNucleon, 8.56, 0.005, 'E/A');
     // The printed manual answer (0.347834 u) is the same sum with 19 electron masses left out.
     near(nucleonMass(19, 39) - 38.963710, 0.347834, 1e-6, 'cause of the manual value');
   },
   'problem 1 ค: cadmium-114'() {
     const cd = solve('Cd-114');
-    near(cd.massDefect, 1.044129, 1e-6, 'Δm');
-    near(cd.energy, 972.61, 0.01, 'E');
+    near(cd.massDefect, 1.044125, 1e-6, 'Δm');
+    near(cd.energy, 972.60, 0.01, 'E');
     near(cd.perNucleon, 8.53, 0.005, 'E/A');
   },
-  'problem 2: nickel-60 with E = 526.80 MeV → atomic mass 59.930841 u'() {
+  'problem 2: nickel-60 with E = 526.85 MeV → atomic mass 59.930783 u'() {
     const ni = GIVEN_BINDING_DATA['Ni-60'];
-    near(atomicMassFromBindingEnergy(ni.Z, ni.A, ni.energyMeV), 59.930841, 1e-6, 'atomic mass');
+    near(atomicMassFromBindingEnergy(ni.Z, ni.A, ni.energyMeV), 59.930783, 1e-6, 'atomic mass');
   },
   'problem 3: magnesium-24 with 8.26 MeV/nucleon → Δm 0.213 u'() {
     const mg = GIVEN_BINDING_DATA['Mg-24'];

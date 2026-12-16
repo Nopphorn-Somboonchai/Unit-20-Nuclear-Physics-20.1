@@ -5,7 +5,7 @@
  *  - worked examples: the six examples of the lesson give the answers of the textbook;
  *  - SIM01: snapshots for every nuclide and both equations, steps, reset, unknown ids;
  *  - SIM02: the 16 points of table 20.1, regions, views, line toggle;
- *  - INFO01: the 22 points, the comparison of example 20.3, no invented nuclide;
+ *  - INFO01: the 23 points, the comparison of example 20.3, no invented nuclide;
  *  - plotters: coordinate mapping and hit testing.
  * Run with: node tests/explorer.test.js
  */
@@ -60,9 +60,9 @@ await run('Worked examples — answers of the textbook', {
     for (const text of ['2.013553', '2.015941', '0.002388']) assert.ok(latexOf('deuteron').includes(text), text);
     for (const text of ['12.098940', '0.098940']) assert.ok(latexOf('carbon-12').includes(text), text);
     assert.ok(latexOf('chlorine-35').includes('0.320142'));
-    assert.ok(latexOf('manganese-55').includes('0.517527'));
-    assert.ok(latexOf('iron-56').includes('0.528465'));
-    assert.ok(latexOf('uranium-238').includes('1.934203'));
+    assert.ok(latexOf('manganese-55').includes('0.517531'));
+    assert.ok(latexOf('iron-56').includes('0.528464'));
+    assert.ok(latexOf('uranium-238').includes('1.934202'));
   }
 });
 
@@ -73,7 +73,7 @@ await run('SIM01 — binding-energy calculator', {
     const s = explorer.getSnapshot();
     assert.deepEqual([s.nuclide.id, s.equationId], [DEFAULT_NUCLIDE_ID, DEFAULT_EQUATION_ID]);
     assertClose(s.values.massDefect, 0.09894, 1e-9);
-    assertClose(s.values.energy, 92.16261, 1e-8);
+    assertClose(s.values.energy, 92.16201636, 1e-8);
     assertClose(s.values.energyJoules, 1.478e-11, 1e-3);
     assert.deepEqual(s.text, {
       totalMass: '12.098940', atomicMass: '12.000000', massDefect: '0.098940', energy: '92.16', energyJoules: '1.48 × 10⁻¹¹', energyPerNucleon: '7.68'
@@ -81,11 +81,11 @@ await run('SIM01 — binding-energy calculator', {
     assert.equal(drawn.length, 1);
     assert.equal(updates[0], s, 'plotter and page get the same snapshot');
   },
-  'offers every nuclide with a mass, by mass number, and tells the two uranium-238 masses apart'() {
+  'offers every nuclide with a mass, by mass number, with a single uranium-238 choice'() {
     assert.deepEqual(NUCLIDE_CHOICES.map((c) => c.id), ALL_NUCLIDES.map((n) => n.id));
     for (let i = 1; i < NUCLIDE_CHOICES.length; i += 1) assert.ok(NUCLIDE_CHOICES[i].A >= NUCLIDE_CHOICES[i - 1].A);
     const uranium = NUCLIDE_CHOICES.filter((c) => c.element === 'U');
-    assert.deepEqual(uranium.map((c) => c.captionTh), ['238.050787 u', '238.050788 u']);
+    assert.deepEqual(uranium.map((c) => c.id), ['U-238']);
     assert.equal(new Set(NUCLIDE_CHOICES.map((c) => c.nameTh)).size, NUCLIDE_CHOICES.length, 'accessible names are unique');
   },
   'both equations agree for every nuclide, with positive binding energy except for hydrogen-1'() {
@@ -95,7 +95,7 @@ await run('SIM01 — binding-energy calculator', {
       assert.equal(a.text.energy, b.text.energy, id);
       if (id === 'H-1') continue;
       assert.ok(a.values.energy > 0, id);
-      assertClose(a.values.energy, a.values.massDefect * 931.5, 1e-12, id);
+      assertClose(a.values.energy, a.values.massDefect * 931.494, 1e-12, id);
       assertClose(a.values.energyPerNucleon * a.nuclide.A, a.values.energy, 1e-12, id);
     }
   },
@@ -186,12 +186,12 @@ await run('SIM02 — N–Z explorer', {
 });
 
 await run('INFO01 — binding energy per nucleon', {
-  '22 points by mass number: 21 calculated from masses and helium-4 given; nothing else'() {
-    assert.equal(CURVE_POINTS.length, 22);
-    assert.deepEqual(CURVE_POINTS.filter((p) => p.kind === 'given').map((p) => [p.id, p.energyPerNucleon]), [['He-4', 6.82]]);
+  '23 points by mass number: all calculated from masses'() {
+    assert.equal(CURVE_POINTS.length, 23);
+    assert.equal(CURVE_POINTS.find((p) => p.id === 'He-4').energyPerNucleon.toFixed(2), '7.07');
     for (const p of CURVE_POINTS.filter((x) => x.kind === 'calculated')) {
       const { Z, A, atomicMassU } = getNuclide(p.id);
-      const oracle = ((Z * 1.007276 + (A - Z) * 1.008665 + Z * 0.000549 - atomicMassU) * 931.5) / A;
+      const oracle = ((Z * 1.007276 + (A - Z) * 1.008665 + Z * 0.000549 - atomicMassU) * 931.494) / A;
       assertClose(p.energyPerNucleon, oracle, 1e-9, p.id);
     }
     for (const id of ['H-1', 'Ni-62', 'U-238-EX']) assert.ok(!CURVE_POINTS.some((p) => p.id === id), `${id} is not plotted`);
@@ -207,11 +207,11 @@ await run('INFO01 — binding energy per nucleon', {
     assert.equal(s.selected.id, 'Fe-56');
     assert.deepEqual([...COMPARISON_IDS], ['Fe-56', 'U-238']);
     assert.equal(s.text.energyPerNucleon, '8.79');
-    assert.match(s.comparisonTh, /8\.79.*7\.57.*1801\.71.*492\.27/);
+    assert.match(s.comparisonTh, /8\.79.*7\.57.*1801\.70.*492\.26/);
   },
-  'potassium-39 uses the Owner-approved value (8.56 MeV/nucleon, decision R1-D01)'() {
+  'potassium-39 uses the Owner-approved value (8.56 MeV/nucleon, decision R1-D05)'() {
     const k = CURVE_POINTS.find((p) => p.id === 'K-39');
-    assert.deepEqual([k.energy.toFixed(2), k.energyPerNucleon.toFixed(2)], ['333.72', '8.56']);
+    assert.deepEqual([k.energy.toFixed(2), k.energyPerNucleon.toFixed(2)], ['333.73', '8.56']);
   },
   'selecting, toggling the comparison and reset; a bad index throws and changes nothing'() {
     const { drawn, options } = recorder();
@@ -221,7 +221,7 @@ await run('INFO01 — binding energy per nucleon', {
     assert.match(explorer.getSnapshot().summaryTh, /น้อยกว่าช่วง 55–70/);
     explorer.toggleComparison();
     assert.equal(explorer.getSnapshot().showComparison, false);
-    for (const bad of [-1, 22, 1.5, NaN, '3']) assertThrows(() => explorer.selectIndex(bad), RangeError, String(bad));
+    for (const bad of [-1, CURVE_POINTS.length, 1.5, NaN, '3']) assertThrows(() => explorer.selectIndex(bad), RangeError, String(bad));
     assert.equal(explorer.getSnapshot().selected.id, 'H-2');
     explorer.reset();
     assert.deepEqual([explorer.getSnapshot().selected.id, explorer.getSnapshot().showComparison], ['Fe-56', true]);

@@ -209,23 +209,23 @@ describe('Unit 20.1 PRA01 — practice (P03)', () => {
     await expect(browser.locator('#practice-score')).toContainText('ตอบถูก 1 จาก 20 ข้อ');
   });
 
-  test('a numeric answer is accepted inside ±3% and rejected outside; the method (วิธีคิด) is shown', async ({ browser }) => {
+  test('a numeric answer is accepted inside ±1% and rejected outside; the method (วิธีคิด) is shown', async ({ browser }) => {
     await startPractice(browser);
     await gotoQuestion(browser, 'N1');
     await expect(browser.locator('#practice-question')).toContainText('คาร์บอน-12');
     await expect(browser.locator('#practice-q-unit')).toHaveText('MeV');
 
-    // 92.16 is the textbook answer; 95.2 is +3.3%, 94 is +2.0%.
-    await browser.locator('#practice-q-answer').fill('95.2');
+    // 92.16 MeV is the answer; 94 is outside ±1% and 93 is inside.
+    await browser.locator('#practice-q-answer').fill('94');
     await browser.locator('#practice-check').click();
     await expect(browser.locator('#practice-question [data-feedback="incorrect"]')).toBeVisible();
     await expect(browser.locator('#practice-question [data-feedback]')).toContainText('คำตอบที่ถูกต้อง');
     await expect(browser.locator('#practice-question [data-feedback]')).toContainText('วิธีคิด');
     await expect(browser.locator('#practice-question [data-feedback] .katex').first()).toBeAttached();
-    await expect(browser.locator('#practice-question [data-feedback]')).toContainText('931.5');
+    await expect(browser.locator('#practice-question [data-feedback]')).toContainText('931.494');
 
     await browser.locator('#practice-retry').click();
-    await browser.locator('#practice-q-answer').fill('94');
+    await browser.locator('#practice-q-answer').fill('93');
     await browser.locator('#practice-check').click();
     await expect(browser.locator('#practice-question [data-feedback="correct"]')).toBeVisible();
     await expect(browser.locator('#practice-navigator [data-question-id="N1"]')).toHaveAttribute('data-state', 'correct');
@@ -249,12 +249,12 @@ describe('Unit 20.1 PRA01 — practice (P03)', () => {
     await startPractice(browser);
     await gotoQuestion(browser, 'N8');
     await expect(browser.locator('#practice-question')).toContainText('นิกเกิล-60');
-    await expect(browser.locator('#practice-question')).toContainText('526.80 MeV');
+    await expect(browser.locator('#practice-question')).toContainText('526.85 MeV');
     await expect(browser.locator('#practice-question')).toContainText('ปัญหาท้ายบทที่ 20 ข้อ 2');
     await browser.locator('#practice-q-answer').fill('0.0692');
     await browser.locator('#practice-check').click();
     await expect(browser.locator('#practice-question [data-feedback="correct"]')).toBeVisible();
-    await expect(browser.locator('#practice-question [data-feedback]')).toContainText('59.930841');
+    await expect(browser.locator('#practice-question [data-feedback]')).toContainText('59.930783');
     const rendering = await browser.evaluate(() => {
       const root = document.querySelector('#practice-question') as HTMLElement;
       return { errors: root.querySelectorAll('.katex-error').length, raw: /\\\(|\\\[/.test(root.textContent || '') };
@@ -407,6 +407,7 @@ describe('Unit 20.1 EXAM01 — timed practice exam (P03)', () => {
     expect(await rule('conceptPercent')).toBe('60');
     expect(await rule('calculationPercent')).toBe('40');
     expect(await rule('tolerancePercent')).toBe('3');
+    expect(await rule('atomicMassTolerancePercent')).toBe('1');
     await expect(browser.locator('#exam-start-view')).toContainText('Local Storage');
     await expect(browser.locator('label[for="exam-name"]')).toContainText('ชื่อ-นามสกุล');
     await expect(browser.locator('label[for="exam-class"]')).toContainText('ชั้น/ห้อง');

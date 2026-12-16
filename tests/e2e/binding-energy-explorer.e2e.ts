@@ -4,7 +4,7 @@ import { expect } from 'e2e';
 /**
  * Unit 20.1 — SIM01 "binding-energy calculator" E2E.
  * Covers carbon-12 on load, choosing nuclides (mouse and keyboard), the two equations, hydrogen-1,
- * the two uranium-238 masses, the steps, the canvas responding, Reset, accessibility basics, console
+ * the uranium-238 mass, the steps, the canvas responding, Reset, accessibility basics, console
  * errors and the phone / tablet / desktop layouts.
  *
  * Displayed numbers use no-break spaces, so text is matched with `\s`.
@@ -65,15 +65,15 @@ describe('Unit 20.1 SIM01 — binding-energy calculator', () => {
     expect(math.errors).toBe(0);
   });
 
-  test('all 23 nuclides can be chosen; choosing one changes the numbers, the steps, the source and the picture', async ({ browser }) => {
+  test('all 24 nuclides can be chosen; choosing one changes the numbers, the steps, the source and the picture', async ({ browser }) => {
     await openSimulations(browser);
-    await expect(browser.locator('#sim01-nuclides input[type="radio"]')).toHaveCount(23);
+    await expect(browser.locator('#sim01-nuclides input[type="radio"]')).toHaveCount(24);
     const carbon = await canvasFingerprint(browser);
     await browser.locator(nuclide('Fe-56')).click();
     await expect(browser.locator(value('energyPerNucleon'))).toHaveText('8.79');
     await expect(browser.locator('#sim01-summary')).toContainText('เหล็ก-56');
     await expect(browser.locator('#sim01-source')).toContainText('หน้า 128');
-    await expect(browser.locator('#sim01-steps')).toContainText('55.934935');
+    await expect(browser.locator('#sim01-steps')).toContainText('55.934936');
     expect(await canvasFingerprint(browser)).not.toBe(carbon);
     await browser.locator(nuclide('Cl-35')).click();
     await expect(browser.locator(value('energy'))).toHaveText('298.21');
@@ -98,15 +98,15 @@ describe('Unit 20.1 SIM01 — binding-energy calculator', () => {
     await expect(browser.locator('#sim01-summary')).toContainText('มีนิวคลีออนเพียง 1 นิวคลีออน');
   });
 
-  test('the two uranium-238 masses are two labelled choices with their own sources', async ({ browser }) => {
+  test('uranium-238 has one mass and its NIST source', async ({ browser }) => {
     await openSimulations(browser);
     await browser.locator(nuclide('U-238')).click();
-    await expect(browser.locator(value('atomicMass'))).toHaveText('238.050787');
+    await expect(browser.locator(value('atomicMass'))).toHaveText('238.050788');
     await expect(browser.locator(value('energyPerNucleon'))).toHaveText('7.57');
     await expect(browser.locator('#sim01-source')).toContainText('หน้า 128');
-    await browser.locator(nuclide('U-238-EX')).click();
-    await expect(browser.locator(value('atomicMass'))).toHaveText('238.050788');
-    await expect(browser.locator('#sim01-source')).toContainText('หน้า 130');
+    await expect(browser.locator(nuclide('U-238-EX'))).toHaveCount(0);
+    await expect(browser.locator('#sim01-source')).toContainText('NIST');
+    await expect(browser.locator('#sim01-source')).toContainText('130');
   });
 
   test('keyboard: arrow keys move through the nuclides; Reset returns to carbon-12 and (20.2a)', async ({ browser }) => {

@@ -87,14 +87,14 @@ const BOUNDARY_SLACK = 1e-9;
 /**
  * Is `actual` within a relative tolerance of `expected`? The limit itself is accepted.
  * @param {number} actual
- * @param {number} expected - Non-zero finite number.
+ * @param {number} expected - Finite number (zero requires an exact match).
  * @param {number} tolerance - Relative tolerance, for example 0.03 for ±3%.
  * @returns {boolean}
- * @throws {RangeError} When `expected` is zero / not finite or `tolerance` is negative / not finite.
+ * @throws {RangeError} When the expected value is non-finite or `tolerance` is negative / not finite.
  */
 export function isWithinRelativeTolerance(actual, expected, tolerance) {
-  if (!Number.isFinite(expected) || expected === 0) {
-    throw new RangeError(`expected must be a non-zero finite number (received: ${String(expected)})`);
+  if (!Number.isFinite(expected)) {
+    throw new RangeError(`expected must be a finite number (received: ${String(expected)})`);
   }
   if (!Number.isFinite(tolerance) || tolerance < 0) {
     throw new RangeError(`tolerance must be a non-negative number (received: ${String(tolerance)})`);

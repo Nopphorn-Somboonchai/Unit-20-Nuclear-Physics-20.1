@@ -75,8 +75,8 @@ const wrongAnswer = (question) => {
 const oracle = (id) => {
   const { Z, A, atomicMassU } = getNuclide(id);
   const massDefect = Z * 1.007276 + (A - Z) * 1.008665 + Z * 0.000549 - atomicMassU;
-  const energy = massDefect * 931.5;
-  return { Z, A, atomicMassU, massDefect, energy, perNucleon: energy / A, joules: massDefect * 1.66e-27 * 3.0e8 ** 2 };
+  const energy = massDefect * 931.494;
+  return { Z, A, atomicMassU, massDefect, energy, perNucleon: energy / A, joules: massDefect * 1.660539e-27 * 2.998e8 ** 2 };
 };
 const round2 = (value) => Number(value.toFixed(2));
 
@@ -180,8 +180,7 @@ await run('Numeric answers — parsing and the ±3% tolerance', {
     assert.ok(!isWithinRelativeTolerance(7.5e-15, 7.94e-15, 0.03));
     assert.ok(isWithinRelativeTolerance(-103, -100, 0.03), 'negative expected values use the magnitude');
   },
-  'a zero or non-finite expected value, or a bad tolerance, throws instead of passing silently'() {
-    assertThrows(() => isWithinRelativeTolerance(1, 0, 0.03), RangeError, 'zero expected');
+  'a non-finite expected value, or a bad tolerance, throws instead of passing silently'() {
     assertThrows(() => isWithinRelativeTolerance(1, Infinity, 0.03), RangeError, 'infinite expected');
     assertThrows(() => isWithinRelativeTolerance(1, NaN, 0.03), RangeError, 'NaN expected');
     assertThrows(() => isWithinRelativeTolerance(1, 1, -0.1), RangeError, 'negative tolerance');
@@ -264,7 +263,7 @@ await run('Question bank — 20 questions, 3 categories, PART A–D (PRA01)', {
         assert.ok(question.explanationTh.length > 20, `${question.id} explains why`);
       } else {
         assert.ok(Number.isFinite(question.expected) && question.expected > 0, question.id);
-        assert.equal(question.tolerance, APP_CONFIG.numericAnswerTolerance);
+        assert.equal(question.tolerance, ['N1', 'N2', 'N3', 'N4', 'N5', 'N7', 'A5'].includes(question.id) ? 0.01 : 0.03);
         assert.ok(question.unitLabel.length > 0, `${question.id} fixes its unit`);
         assert.ok(question.solution.steps.length >= 2, `${question.id} shows its method`);
         assert.ok(question.solution.given.length >= 1, `${question.id} lists the given values`);
@@ -283,28 +282,30 @@ await run('Question bank — 20 questions, 3 categories, PART A–D (PRA01)', {
       const limits = question.acceptedRangeText.split(' – ')
         .map((text) => text.match(/^([\d.]+)(?: × 10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+))?/))
         .map(([, mantissa, exponent]) => ({ mantissa, scale: exponent ? 10 ** Number(superscript(exponent)) : 1 }));
-      [0.97, 1.03].forEach((factor, i) => {
+      const { tolerance } = question;
+      [1 - tolerance, 1 + tolerance].forEach((factor, i) => {
         const { mantissa, scale } = limits[i];
         const lastPlace = 10 ** -(mantissa.split('.')[1] ?? '').length;
         const error = Math.abs(Number(mantissa) - (question.expected * factor) / scale);
-        assert.ok(error <= lastPlace / 2 + 1e-9, `${question.id}: ${question.acceptedRangeText} for ${question.expected}`);
+        assert.equal(gradeAnswer(question, String(Number(mantissa) * scale)).status, 'correct');
+        assert.ok(error <= lastPlace + 1e-9, `${question.id}: ${question.acceptedRangeText} for ${question.expected}`);
       });
     }
-    assert.equal(papers[0].find((q) => q.id === 'N4').acceptedRangeText, '1748 – 1856 MeV');
-    assert.equal(papers[0].find((q) => q.id === 'N1').acceptedRangeText, '89.4 – 94.9 MeV');
+    assert.equal(papers[0].find((q) => q.id === 'N4').acceptedRangeText, '1783.7 – 1819.7 MeV');
+    assert.equal(papers[0].find((q) => q.id === 'N1').acceptedRangeText, '91.241 – 93.083 MeV');
   },
-  'standard answers match the textbook and the teacher manual'() {
+  'standard answers match the approved datasets and printed inputs'() {
     const standard = Object.fromEntries(buildPracticePaper({ mode: 'standard' }).map((q) => [q.id, q]));
     assertClose(standard.N1.expected, 92.16, 1e-4, 'N1 carbon-12 (example 20.1)');
     assertClose(standard.N2.expected, 298.2, 1e-4, 'N2 chlorine-35 (example 20.2)');
     assertClose(standard.N3.expected, 8.79, 1e-3, 'N3 iron-56 per nucleon (example 20.3)');
-    assertClose(standard.N4.expected, 1801.71, 1e-4, 'N4 uranium-238 (example 20.3)');
+    assertClose(standard.N4.expected, 1801.698, 1e-4, 'N4 uranium-238 (example 20.3)');
     assertClose(standard.N5.expected, 0.367209, 1e-6, 'N5 calcium-40 mass defect (exercise 20.1)');
-    assertClose(standard.N6.expected, 0.0293, 0.002, 'N6 helium-4 from 6.82 MeV/nucleon (exercise 20.1)');
+    assertClose(standard.N6.expected, 0.030359831, 1e-6, 'N6 helium-4 from 7.07 MeV/nucleon (exercise 20.1)');
     assertClose(standard.N7.expected, 5.61, 0.002, 'N7 lithium-7 per nucleon (exercise 20.1)');
-    assertClose(60 - standard.N8.expected, 59.930841, 1e-8, 'N8 nickel-60 atomic mass (end-of-chapter problem 2)');
+    assertClose(60 - standard.N8.expected, 59.930783, 1e-8, 'N8 nickel-60 atomic mass (end-of-chapter problem 2)');
     assertClose(standard.A1.expected, 2.22, 0.003, 'A1 deuteron');
-    assertClose(standard.A3.expected, 1.48e-11, 0.002, 'A3 carbon-12 in joules (example 20.1)');
+    assertClose(standard.A3.expected, 1.4766726904e-11, 1e-8, 'A3 carbon-12 in joules (example 20.1)');
     assertClose(standard.A5.expected, oracle('Cd-114').energy / oracle('K-39').energy, 1e-12, 'A5 cadmium-114 against potassium-39');
   },
   'the correct options of the multiple-choice questions are the intended ones'() {
@@ -391,10 +392,10 @@ await run('Question bank — Random Mode: P = f(R, B), recomputed from the formu
         assertClose(q.N4.expected, of('N4').energy, 1e-9, 'N4');
         assertClose(q.N5.expected, of('N5').massDefect, 1e-9, 'N5');
         // N6 and N8 start from the energy as the stem prints it (two decimals).
-        assertClose(q.N6.expected, (round2(of('N6').perNucleon) * of('N6').A) / 931.5, 1e-9, 'N6');
+        assertClose(q.N6.expected, (round2(of('N6').perNucleon) * of('N6').A) / 931.494, 1e-9, 'N6');
         assertClose(q.N7.expected, of('N7').perNucleon, 1e-9, 'N7');
         const n8 = of('N8');
-        assertClose(q.N8.expected, n8.A - (n8.massDefect + n8.atomicMassU - round2(n8.energy) / 931.5), 1e-9, 'N8');
+        assertClose(q.N8.expected, n8.A - (n8.massDefect + n8.atomicMassU - round2(n8.energy) / 931.494), 1e-9, 'N8');
         assertClose(q.A1.expected, of('A1').energy, 1e-9, 'A1');
         assertClose(q.A3.expected, of('A3').joules, 1e-9, 'A3');
         assertClose(q.A5.expected, oracle(q.A5.params.heavy).energy / oracle(q.A5.params.light).energy, 1e-9, 'A5');
@@ -420,11 +421,11 @@ await run('Question bank — Random Mode: P = f(R, B), recomputed from the formu
     for (const r of STUDENT_NUMBERS) {
       const n6 = buildQuestion('N6', { mode: 'random', studentNumber: r, seed: 5 });
       const printed = Number(n6.stemTh.match(/เท่ากับ ([\d.]+) MeV/)[1]);
-      assert.equal(gradeAnswer(n6, String((printed * getNuclide(n6.params.nuclide).A) / 931.5)).status, 'correct', 'N6');
+      assert.equal(gradeAnswer(n6, String((printed * getNuclide(n6.params.nuclide).A) / 931.494)).status, 'correct', 'N6');
       const n8 = buildQuestion('N8', { mode: 'random', studentNumber: r, seed: 5 });
       const energy = Number(n8.stemTh.match(/ ([\d.]+) MeV/)[1]);
       const { Z, A } = getNuclide(n8.params.nuclide);
-      const mass = Z * 1.007276 + (A - Z) * 1.008665 + Z * 0.000549 - energy / 931.5;
+      const mass = Z * 1.007276 + (A - Z) * 1.008665 + Z * 0.000549 - energy / 931.494;
       assert.equal(gradeAnswer(n8, (A - mass).toFixed(5)).status, 'correct', 'N8');
       assert.equal(gradeAnswer(n8, String(A)).status, 'incorrect', 'N8: the mass number is not an answer');
     }
@@ -764,7 +765,7 @@ await run('Exam — recovery after refresh, close or time out', {
       'null record': null,
       'array': [],
       'a string': 'x',
-      'wrong version': { ...good, version: 2 },
+      'previous question dataset': { ...good, version: 1 },
       'wrong exam': { ...good, examId: 'EXAM02' },
       'edited seed': { ...good, seed: good.seed + 1 },
       'fractional seed': { ...good, seed: 1.5 },
@@ -821,7 +822,7 @@ await run('Exam — saved result follows assessment-session.schema.json (local o
     assert.equal(record.exam.id, 'EXAM01');
     assert.equal(record.exam.questionCount, 5);
     assert.equal(record.exam.timeLimitSeconds, 900);
-    assert.deepEqual(record.exam.numericalAnswerRule, { tolerance: 0.03, unitRequired: false });
+    assert.deepEqual(record.exam.numericalAnswerRule, { unitRequired: false });
     assert.deepEqual(record.learner, { fullName: 'สมชาย ใจดี', classroom: 'ม.6/1', studentNumber: 7 });
     assert.equal(record.startedAt, new Date(T0).toISOString());
     assert.equal(record.submittedAt, new Date(T0 + 9 * MINUTE).toISOString());

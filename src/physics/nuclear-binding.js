@@ -11,7 +11,7 @@
  *   Δm = [Z·m_p + (A − Z)·m_n + Z·m_e] − m_x                               (20.2a)
  *   Δm = [Z·m_H + (A − Z)·m_n] − m_x                                       (20.2b)
  *   E  = (Δm)c²                                                            (20.1a)
- *   E  = (Δm)(931.5 MeV/u)                                                 (20.1b)
+ *   E  = (Δm)(931.494 MeV/u)                                                 (20.1b)
  *   E/A                                                                    (20.3a, 20.3b)
  *
  * Units: masses in u, energies in MeV (20.1b) or J (20.1a), E/A in MeV/nucleon.
@@ -149,7 +149,7 @@ export function nucleonMass(Z, A, { mp, mn } = CONSTITUENT_MASSES_U) {
 /**
  * Binding energy in MeV — equation 20.1b.
  * @param {number} massDefectU - Δm in u, zero or positive.
- * @param {number} [uToMeV=931.5]
+ * @param {number} [uToMeV=931.494]
  * @returns {number} E in MeV.
  */
 export function bindingEnergyMeV(massDefectU, uToMeV = U_TO_MEV) {
@@ -187,7 +187,7 @@ export function bindingEnergyPerNucleon(bindingEnergy, A) {
 /**
  * Mass defect from the binding energy (equation 20.1b solved for Δm).
  * @param {number} energyMeV - E in MeV, zero or positive.
- * @param {number} [uToMeV=931.5]
+ * @param {number} [uToMeV=931.494]
  * @returns {number} Δm in u.
  */
 export function massDefectFromBindingEnergy(energyMeV, uToMeV = U_TO_MEV) {
@@ -197,10 +197,10 @@ export function massDefectFromBindingEnergy(energyMeV, uToMeV = U_TO_MEV) {
 }
 
 /**
- * Mass defect from the binding energy per nucleon: Δm = (E/A)·A / 931.5.
+ * Mass defect from the binding energy per nucleon: Δm = (E/A)·A / 931.494.
  * @param {number} energyPerNucleonMeV - E/A in MeV/nucleon, zero or positive.
  * @param {number} A - Mass number, at least 1.
- * @param {number} [uToMeV=931.5]
+ * @param {number} [uToMeV=931.494]
  * @returns {number} Δm in u.
  */
 export function massDefectFromBindingEnergyPerNucleon(energyPerNucleonMeV, A, uToMeV = U_TO_MEV) {
@@ -211,7 +211,7 @@ export function massDefectFromBindingEnergyPerNucleon(energyPerNucleonMeV, A, uT
 }
 
 /**
- * Atomic mass from the binding energy: m_x = [Z·m_p + (A − Z)·m_n + Z·m_e] − E/931.5.
+ * Atomic mass from the binding energy: m_x = [Z·m_p + (A − Z)·m_n + Z·m_e] − E/931.494.
  * @param {number} Z
  * @param {number} A
  * @param {number} energyMeV - E in MeV, zero or positive.

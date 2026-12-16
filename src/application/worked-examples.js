@@ -128,8 +128,8 @@ function buildCarbon() {
       {
         labelTh: 'พลังงานยึดเหนี่ยวในหน่วยจูล ตามสมการ (20.1a)',
         latex:
-          `E = (\\Delta m)c^2 = (${formatMassU(massDefect)} \\times ${formatLatexSignificant(U_TO_KG, 3)}\\ \\text{kg})` +
-          `(${formatLatexSignificant(SPEED_OF_LIGHT, 1)}\\ \\text{m/s})^2 = ${scientificLatex(energyJ, 3, '\\text{J}')}`
+          `E = (\\Delta m)c^2 = (${formatMassU(massDefect)} \\times ${formatLatexSignificant(U_TO_KG, 7)}\\ \\text{kg})` +
+          `(${formatLatexSignificant(SPEED_OF_LIGHT, 4)}\\ \\text{m/s})^2 = ${scientificLatex(energyJ, 3, '\\text{J}')}`
       },
       {
         labelTh: 'หรือในหน่วย MeV ตามสมการ (20.1b)',
@@ -142,18 +142,13 @@ function buildCarbon() {
       energyJ,
       latex: `E = ${scientificLatex(energyJ, 3, '\\text{J}')}\\quad\\text{หรือ}\\quad ${energyLatex(energyMeV)}`
     },
-    notes: [
-      {
-        kind: 'info',
-        textTh:
-          'หนังสือเรียนระบุว่า 1 u = 1.660540 × 10⁻²⁷ kg แต่แทนค่าในตัวอย่างนี้ด้วย 1.66 × 10⁻²⁷ kg ' +
-          'ซึ่งให้คำตอบเท่ากันที่เลขนัยสำคัญ 3 ตัว'
-      }
-    ]
+    notes: []
   };
 }
 
 /** Example 20.2: binding energy with equation 20.2a and 20.1b. */
+const STANDARD_DATA_NOTE = Object.freeze({ kind: 'info', textTh: 'ค่านี้ใช้ข้อมูลมาตรฐาน (NIST/CODATA) จึงต่างจากหนังสือเรียนเล็กน้อย' });
+
 function buildEnergyExample(nuclideId) {
   const item = getNuclide(nuclideId);
   const { Z, A, atomicMassU } = item;
@@ -178,12 +173,12 @@ function buildEnergyExample(nuclideId) {
       {
         labelTh: 'หาพลังงานยึดเหนี่ยว ตามสมการ (20.1b)',
         latex:
-          `E = (\\Delta m)(${U_TO_MEV}\\ \\text{MeV/u}) = (${formatMassU(massDefect)}\\ \\text{u})(${U_TO_MEV}\\ \\text{MeV/u}) = ` +
+          `E = (${formatMassU(massDefect)}\\ \\text{u})(${U_TO_MEV}\\ \\text{MeV/u}) = ` +
           energyLatex(energyMeV, 4)
       }
     ],
     answer: { massDefect, energyMeV, latex: `E = ${energyLatex(energyMeV, 1)}` },
-    notes: []
+    notes: [STANDARD_DATA_NOTE]
   };
 }
 
@@ -229,7 +224,7 @@ function buildPerNucleonExample(nuclideId, notes) {
       energyPerNucleonMeV,
       latex: `\\dfrac{E}{A} = ${perNucleonLatex(energyPerNucleonMeV)}`
     },
-    notes
+    notes: [...notes, STANDARD_DATA_NOTE]
   };
 }
 

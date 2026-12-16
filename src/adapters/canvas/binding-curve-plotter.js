@@ -9,7 +9,7 @@
  * and starting at zero.
  *
  * The points are NOT joined: the textbook's data are 22 separate nuclei, and a line between them
- * would suggest values that nobody has calculated. Calculated points are circles, the value given by
+ * would suggest values that nobody has calculated. Points are drawn as circles.
  * the textbook (helium-4) is a diamond, and the selected point is larger, ringed and labelled, so
  * nothing depends on colour alone.
  */
@@ -205,21 +205,11 @@ export class BindingCurvePlotter {
     }
   }
 
-  /** Circle for a calculated value, diamond for the value given by the textbook. */
-  #marker(x, y, radius, kind, color) {
+  #marker(x, y, radius, color) {
     const ctx = this.ctx;
     ctx.save();
     ctx.beginPath();
-    if (kind === 'given') {
-      const r = radius * 1.35;
-      ctx.moveTo(x, y - r);
-      ctx.lineTo(x + r, y);
-      ctx.lineTo(x, y + r);
-      ctx.lineTo(x - r, y);
-      ctx.closePath();
-    } else {
-      ctx.arc(x, y, radius, 0, Math.PI * 2);
-    }
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
     ctx.fillStyle = color;
     ctx.fill();
     ctx.strokeStyle = COLORS.panel;
@@ -232,12 +222,12 @@ export class BindingCurvePlotter {
     for (const point of points) {
       if (point.id === selected.id) continue;
       const { x, y } = pointToCanvas(point, area);
-      this.#marker(x, y, compact ? 4 : 4.5, point.kind, COLORS.point);
+      this.#marker(x, y, compact ? 4 : 4.5, COLORS.point);
     }
 
     const { x, y } = pointToCanvas(selected, area);
     this.r.drawLine(x, y, x, area.bottom, COLORS.selected, 1, [2, 3]);
-    this.#marker(x, y, 6, selected.kind, COLORS.selected);
+    this.#marker(x, y, 6, COLORS.selected);
     this.ctx.save();
     this.ctx.beginPath();
     this.ctx.arc(x, y, 11, 0, Math.PI * 2);
@@ -268,10 +258,7 @@ export class BindingCurvePlotter {
     const y = area.bottom + 49;
     const font = `${compact ? 9.5 : 11}px ${FONT_UI}`;
     const first = compact ? 22 : area.left + 4;
-    this.#marker(first, y, 4, 'calculated', COLORS.point);
+    this.#marker(first, y, 4, COLORS.point);
     this.r.drawLabel('คำนวณจากมวลอะตอม', first + 10, y, { font, color: COLORS.axis, align: 'left' });
-    const second = first + (compact ? 116 : 156);
-    this.#marker(second, y, 4, 'given', COLORS.point);
-    this.r.drawLabel('ค่าที่โจทย์กำหนด', second + 10, y, { font, color: COLORS.axis, align: 'left' });
   }
 }

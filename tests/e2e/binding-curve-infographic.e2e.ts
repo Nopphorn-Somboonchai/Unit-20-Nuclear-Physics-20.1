@@ -4,7 +4,7 @@ import { expect } from 'e2e';
 /**
  * Unit 20.1 — INFO01 "binding energy per nucleon" E2E.
  * Covers iron-56 on load, the slider (keyboard), clicking a point, the comparison of example 20.3,
- * the given value of helium-4, the caption and the nickel-62 note, Reset, the way in from the
+ * the calculated value of helium-4, the caption and the nickel-62 note, Reset, the way in from the
  * Simulations page, accessibility basics and the layouts.
  */
 
@@ -62,7 +62,7 @@ describe('Unit 20.1 INFO01 — binding energy per nucleon', () => {
 
   test('the caption names the data source and nickel-62 is explained as missing from the graph', async ({ browser }) => {
     await openInfographic(browser);
-    await expect(browser.locator('#info01-caption')).toHaveText('กราฟนี้สร้างจากข้อมูลในหนังสือเรียน ไม่ใช่รูป 20.4');
+    await expect(browser.locator('#info01-caption')).toHaveText('กราฟนี้คำนวณจากมวลอะตอมของ NIST');
     await expect(browser.locator('#info01')).toContainText('นิกเกิล-62 มีค่ามากที่สุดตามหนังสือเรียน แต่ไม่มีจุดบนกราฟนี้');
     await expect(browser.locator('#info01 table[data-table="info01"]')).not.toContainText('นิกเกิล');
   });
@@ -77,7 +77,7 @@ describe('Unit 20.1 INFO01 — binding energy per nucleon', () => {
     expect(await canvasFingerprint(browser)).not.toBe(iron);
     await browser.locator(SLIDER).press('ArrowRight');
     await expect(browser.locator(value('name'))).toHaveText('ฮีเลียม-4');
-    await expect(browser.locator('#info01-description')).toContainText('ค่าที่โจทย์กำหนด');
+    await expect(browser.locator('#info01-description')).toContainText('NIST');
     await expect(browser.locator(SLIDER)).toHaveAttribute('aria-valuetext', 'ฮีเลียม-4 เลขมวล 4');
     await browser.locator(SLIDER).press('End');
     await expect(browser.locator(value('name'))).toHaveText('ยูเรเนียม-238');
@@ -89,7 +89,7 @@ describe('Unit 20.1 INFO01 — binding energy per nucleon', () => {
     await openInfographic(browser);
     await clickPoint(browser, 'Kr-84');
     await expect(browser.locator(value('name'))).toHaveText('คริปทอน-84');
-    await expect(browser.locator(SLIDER)).toHaveValue('13');
+    await expect(browser.locator(SLIDER)).toHaveValue('14');
   });
 
   test('the comparison can be hidden; Reset restores iron-56, the comparison and the first picture', async ({ browser }) => {
@@ -126,7 +126,7 @@ describe('Unit 20.1 INFO01 — binding energy per nucleon', () => {
     await expect(browser.locator('#info01-canvas')).toHaveAttribute('aria-label', /เหล็ก-56.*8\.79/);
     await browser.locator('#info01 details summary').first().click();
     await expect(browser.locator('#info01 table[data-table="info01"]')).toBeVisible();
-    await expect(browser.locator('#info01 table[data-table="info01"] tbody tr')).toHaveCount(22);
+    await expect(browser.locator('#info01 table[data-table="info01"] tbody tr')).toHaveCount(23);
   });
 
   for (const [width, height] of [[320, 844], [390, 844], [768, 1024], [1280, 800]]) {

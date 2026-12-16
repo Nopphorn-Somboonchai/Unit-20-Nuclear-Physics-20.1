@@ -8,8 +8,7 @@
  * Rules (also shown to the learner before the exam)
  * -------------------------------------------------
  *  - Multiple choice: exact match with the correct option; 2 points or 0.
- *  - Numeric: the typed number must be within ±3% (relative) of the value calculated from the
- *    formulas (`APP_CONFIG.numericAnswerTolerance`); 2 points or 0. There is no partial credit.
+ *  - Numeric: use the tolerance set by each question; 2 points or 0.
  *  - Units are fixed by each question and printed beside the answer box; only the number is typed.
  *  - A blank or unreadable answer scores 0. In the practice it is not counted as an attempt.
  *  - Bad identity input (student number, name, class) is REJECTED with a message, never clamped

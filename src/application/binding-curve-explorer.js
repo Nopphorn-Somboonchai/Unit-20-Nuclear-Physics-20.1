@@ -1,25 +1,22 @@
 /**
  * @file binding-curve-explorer.js
  * @description Application Service for INFO01 — binding energy per nucleon against mass number. Every
- * point is CALCULATED from an atomic mass printed in the textbook, except helium-4, whose value the
- * textbook gives directly (6.82 MeV/nucleon, exercise 20.1 item 4) and which is therefore marked as
- * "given". No DOM, Canvas, storage or rendering-engine code lives here.
+ * point is calculated from a NIST atomic mass.
  *
  * Limits (stated on the page as well)
- *  - The graph is built from the textbook's data; it is not figure 20.4, which the sources contain
+ *  - The graph uses standard atomic masses; it is not figure 20.4, which the sources contain
  *    as a picture only. No value is read from that picture.
  *  - Nickel-62 (the maximum, textbook p.127) has no mass in the sources, so it appears in the text
  *    and not as a point.
  *  - Hydrogen-1 is left out: it has a single nucleon and no binding energy.
- *  - Uranium-238 is plotted once, with the mass of example 20.3.
- */
+ * */
 
 import {
   bindingEnergyMeV,
   bindingEnergyPerNucleon,
   massDefectFromConstituents
 } from '../physics/nuclear-binding.js';
-import { ALL_NUCLIDES, GIVEN_BINDING_DATA } from '../physics/nuclide-data.js';
+import { ALL_NUCLIDES } from '../physics/nuclide-data.js';
 import { formatMeV, shortSymbol } from './nuclide-format.js';
 
 /** Mass numbers with the largest E/A according to the textbook (p.127): about 55–70. */
@@ -29,8 +26,6 @@ export const MOST_BOUND_BAND = Object.freeze({ from: 55, to: 70 });
 export const COMPARISON_IDS = Object.freeze(['Fe-56', 'U-238']);
 
 export const DEFAULT_CURVE_POINT_ID = 'Fe-56';
-
-const LEFT_OUT = Object.freeze(['H-1', 'U-238-EX']);
 
 function calculatedPoint(item) {
   const energy = bindingEnergyMeV(massDefectFromConstituents(item.Z, item.A, item.atomicMassU));
@@ -42,29 +37,13 @@ function calculatedPoint(item) {
     kind: 'calculated',
     energy,
     energyPerNucleon: bindingEnergyPerNucleon(energy, item.A),
-    sourceTh: `คำนวณจากมวลอะตอมใน${item.source}`
-  });
-}
-
-function givenPoint(item) {
-  return Object.freeze({
-    id: item.id,
-    symbol: shortSymbol(item),
-    nameTh: item.nameTh,
-    A: item.A,
-    kind: 'given',
-    energy: item.energyPerNucleonMeV * item.A,
-    energyPerNucleon: item.energyPerNucleonMeV,
-    sourceTh: `ค่าที่โจทย์กำหนดใน${item.source}`
+    sourceTh: 'คำนวณจากมวลอะตอมของ NIST'
   });
 }
 
 /** The plotted points ordered by mass number. */
 export const CURVE_POINTS = Object.freeze(
-  [
-    ...ALL_NUCLIDES.filter((item) => !LEFT_OUT.includes(item.id)).map(calculatedPoint),
-    givenPoint(GIVEN_BINDING_DATA['He-4'])
-  ].sort((a, b) => a.A - b.A)
+  ALL_NUCLIDES.filter((item) => item.id !== 'H-1').map(calculatedPoint)
 );
 
 const DEFAULT_STATE = Object.freeze({

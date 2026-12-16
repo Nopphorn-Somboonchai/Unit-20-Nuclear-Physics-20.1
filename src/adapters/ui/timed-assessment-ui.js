@@ -549,7 +549,8 @@ function fillRuleSlots(host) {
     calculationQuestions: EXAM_RULES.calculationQuestions,
     conceptPercent: EXAM_RULES.conceptPercent,
     calculationPercent: EXAM_RULES.calculationPercent,
-    tolerancePercent: EXAM_RULES.tolerancePercent
+    tolerancePercent: EXAM_RULES.tolerancePercent,
+    atomicMassTolerancePercent: EXAM_RULES.atomicMassTolerancePercent
   };
   host.querySelectorAll('[data-exam-rule]').forEach((node) => {
     const key = node.dataset.examRule;

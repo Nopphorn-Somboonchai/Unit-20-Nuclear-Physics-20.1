@@ -10,7 +10,7 @@
  * ------------------------------------------------------------------------------
  *  - 5 questions × 2 points = 10 points; 3 concept (multiple choice) + 2 calculation (numeric),
  *    i.e. 60% / 40%. Pass mark: 6 of 10 (60%). Time limit: 15 minutes.
- *  - Numeric answers: ±3% of the value calculated from the formulas; the unit is printed beside
+ *  - Numeric answers: ±1% for calculations from atomic masses, ±3% otherwise; the unit is printed beside
  *    the box and only the number is typed. Multiple choice is exact. No partial credit.
  *  - The questions are generated for one attempt from the student number R and an attempt seed B
  *    (see assessment-bank.js) and never change during that attempt.
@@ -43,7 +43,7 @@ import { formatAttemptCode, scorePaper, validateLearner } from './assessment-rul
 
 const EXAM = APP_CONFIG.exam;
 const SECONDS = 1000;
-const SESSION_VERSION = 1;
+const SESSION_VERSION = 2;
 const MAX_DATE_MS = 8.64e15;
 
 /** Everything the start screen and the result screen state about the exam, derived from the config. */
@@ -57,7 +57,7 @@ export const EXAM_RULES = Object.freeze({
   contentScopeTh: Object.freeze([
     'นิวคลีออนและสัญลักษณ์นิวเคลียร์ A = Z + N',
     'แรงนิวเคลียร์ และความสัมพันธ์ของ N กับ Z',
-    'ส่วนพร่องมวลและพลังงานยึดเหนี่ยว E = (Δm)(931.5 MeV/u)',
+    'ส่วนพร่องมวลและพลังงานยึดเหนี่ยว E = (Δm)(931.494 MeV/u)',
     'พลังงานยึดเหนี่ยวต่อนิวคลีออนกับเสถียรภาพของนิวเคลียส'
   ]),
   questionCount: EXAM.totalQuestions,
@@ -71,7 +71,8 @@ export const EXAM_RULES = Object.freeze({
   calculationQuestions: ASSESSMENT_SETTINGS.examCalculationQuestions,
   conceptPercent: (ASSESSMENT_SETTINGS.examConceptQuestions / EXAM.totalQuestions) * 100,
   calculationPercent: (ASSESSMENT_SETTINGS.examCalculationQuestions / EXAM.totalQuestions) * 100,
-  tolerancePercent: EXAM.tolerancePercent
+  tolerancePercent: EXAM.tolerancePercent,
+  atomicMassTolerancePercent: APP_CONFIG.atomicMassAnswerTolerance * 100
 });
 
 /** Assessment statuses of the Physics Learning Standard that this exam can reach. */
@@ -355,7 +356,7 @@ export class TimedAssessment {
         pointsPerQuestion: EXAM_RULES.pointsPerQuestion,
         totalScore: EXAM_RULES.totalScore,
         timeLimitSeconds: EXAM_RULES.timeLimitSeconds,
-        numericalAnswerRule: { tolerance: APP_CONFIG.numericAnswerTolerance, unitRequired: false }
+        numericalAnswerRule: { unitRequired: false }
       },
       learner: {
         fullName: this.learner.fullName,

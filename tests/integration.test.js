@@ -407,7 +407,7 @@ await run('index.html — learning content (PART A–D)', {
   },
   'PART A covers nucleons, nuclear symbols, isotopes, the unit u and the bridge to PART B'() {
     const a = panelMarkup('learn-tab-part-a');
-    for (const text of ['นิวคลีออน (nucleon)', 'เลขอะตอม', 'เลขมวล', 'A = Z + N', 'ไอโซโทป', '1.660540', 'โปรเทียม', 'ดิวเทอรอน', 'ทริทอน', 'IUPAC']) {
+    for (const text of ['นิวคลีออน (nucleon)', 'เลขอะตอม', 'เลขมวล', 'A = Z + N', 'ไอโซโทป', '1.660539', 'โปรเทียม', 'ดิวเทอรอน', 'ทริทอน', 'IUPAC']) {
       assert.ok(a.includes(text), `PART A should mention "${text}"`);
     }
     assert.match(a, /openLearnPart\('part-b'\)/);
@@ -421,10 +421,10 @@ await run('index.html — learning content (PART A–D)', {
     assert.equal((b.match(/ความเข้าใจคลาดเคลื่อน<\/div>/g) ?? []).length, 6, 'six misconception pairs from the teacher manual');
     assert.equal((b.match(/แนวคิดที่ถูกต้อง<\/div>/g) ?? []).length, 6, 'each with its correction');
   },
-  'PART C covers the definition, mass defect, equations 20.1a–20.2b, the origin of 931.5 MeV and three misconceptions'() {
+  'PART C covers the definition, mass defect, equations 20.1a–20.2b, the origin of 931.494 MeV and three misconceptions'() {
     const c = panelMarkup('learn-tab-part-c');
     for (const text of ['binding energy', '13.6 eV', '2.22 MeV', 'mass defect', '(20.1a)', '(20.1b)', '(20.2a)', '(20.2b)',
-      '1.492419', '931.4945', '[Zm_p + (A - Z)m_n + Zm_e] - m_x', '[Zm_H + (A - Z)m_n] - m_x']) {
+      '1.492493', '931.644', '[Zm_p + (A - Z)m_n + Zm_e] - m_x', '[Zm_H + (A - Z)m_n] - m_x']) {
       assert.ok(c.includes(text), `PART C should contain "${text}"`);
     }
     assert.equal((c.match(/ความเข้าใจคลาดเคลื่อน<\/div>/g) ?? []).length, 3, 'three misconception pairs from the teacher manual');
@@ -432,7 +432,7 @@ await run('index.html — learning content (PART A–D)', {
   },
   'PART D covers E/A, the 55–70 range, nickel-62, the limit of E/A and the five check questions with answers'() {
     const d = panelMarkup('learn-tab-part-d');
-    for (const text of ['(20.3a)', '(20.3b)', '55–70', '{}^{62}_{28}\\text{Ni}', 'ชวนคิด', 'อาจเสถียรหรือไม่เสถียรก็ได้', '6.82', '7.47', 'คำถามตรวจสอบความเข้าใจ 20.1']) {
+    for (const text of ['(20.3a)', '(20.3b)', '55–70', '{}^{62}_{28}\\text{Ni}', 'ชวนคิด', 'อาจเสถียรหรือไม่เสถียรก็ได้', '7.07', '7.48', 'คำถามตรวจสอบความเข้าใจ 20.1']) {
       assert.ok(d.includes(text), `PART D should contain "${text}"`);
     }
     const questions = d.slice(d.indexOf('คำถามตรวจสอบความเข้าใจ 20.1'));
@@ -667,17 +667,15 @@ await run('index.html and adapters — SIM02 N–Z explorer', {
 });
 
 await run('index.html and adapters — INFO01 E/A infographic', {
-  'the caption says the graph is built from textbook data and is not figure 20.4'() {
-    assert.match(simMarkup('info01'), /<span id="info01-caption">กราฟนี้สร้างจากข้อมูลในหนังสือเรียน ไม่ใช่รูป 20\.4<\/span>/);
+  'the caption identifies the standard masses'() {
+    assert.match(simMarkup('info01'), /<span id="info01-caption">กราฟนี้คำนวณจากมวลอะตอมของ NIST<\/span>/);
   },
   'nickel-62 is mentioned in text only and is never a data point'() {
     assert.match(simMarkup('info01'), /นิกเกิล-62 มีค่ามากที่สุดตามหนังสือเรียน แต่ไม่มีจุดบนกราฟนี้/);
     assert.ok(!CURVE_POINTS.some((p) => p.id === 'Ni-62' || p.A === 62));
   },
-  'helium-4 is described as a given value, without claiming that the textbook has no helium-4 mass'() {
-    // The textbook prints the mass of helium-4 in section 20.3 (4.002602 u), see I-10 in PROJECT_STATE.md.
-    assert.match(simMarkup('info01'), /<strong>ฮีเลียม-4:<\/strong> ใช้ค่า 6\.82 MeV\/nucleon ตามที่แบบฝึกหัด 20\.1 ข้อ 4 กำหนด ไม่ได้คำนวณจากมวลอะตอม/);
-    assert.doesNotMatch(html, /ฮีเลียม-4:<\/strong> หนังสือเรียนไม่ได้ให้มวลอะตอม/);
+  'helium-4 is calculated from the approved mass'() {
+    assert.match(simMarkup('info01'), /ฮีเลียม-4:<\/strong> ใช้มวลอะตอม 4\.002603 u คำนวณได้ 7\.07 MeV\/nucleon/);
   },
   'the slider covers every point and starts at iron-56'() {
     const slider = html.match(/<input type="range" id="info01-nuclide"[^>]*>/)[0];

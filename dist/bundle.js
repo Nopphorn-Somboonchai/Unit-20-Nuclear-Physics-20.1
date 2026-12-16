@@ -29,7 +29,7 @@
     minRollNumber: 1,
     maxRollNumber: 40,
     numericAnswerTolerance: 0.03,
-    // ±3% tolerance
+    atomicMassAnswerTolerance: 0.01,
     exam: {
       durationMinutes: 15,
       totalQuestions: 5,
@@ -66,9 +66,9 @@
   var NEUTRON_MASS_U = 1.008665;
   var ELECTRON_MASS_U = 549e-6;
   var HYDROGEN_ATOM_MASS_U = 1.007825;
-  var U_TO_MEV = 931.5;
-  var U_TO_KG = 166e-29;
-  var SPEED_OF_LIGHT = 3e8;
+  var U_TO_MEV = 931.494;
+  var U_TO_KG = 1660539e-33;
+  var SPEED_OF_LIGHT = 2998e5;
   var ELEMENTARY_CHARGE = 1602e-22;
   var MEV_TO_JOULES = ELEMENTARY_CHARGE * 1e6;
   var CONSTITUENT_MASSES_U = Object.freeze({
@@ -390,49 +390,44 @@
   }
 
   // src/physics/nuclide-data.js
+  var NIST = "NIST Atomic Weights and Isotopic Compositions";
   var TABLE_20_1 = "\u0E2B\u0E19\u0E31\u0E07\u0E2A\u0E37\u0E2D\u0E40\u0E23\u0E35\u0E22\u0E19 \u0E2B\u0E19\u0E49\u0E32 116 (\u0E15\u0E32\u0E23\u0E32\u0E07 20.1)";
-  var nuclide = (id, symbol, elementTh, nameTh, Z, A, atomicMassU, naturalPercent, source) => Object.freeze({ id, symbol, elementTh, nameTh, Z, A, atomicMassU, naturalPercent, source });
+  var nuclide = (id, symbol, elementTh, nameTh, Z, A, atomicMassU, naturalPercent, source) => Object.freeze({ id, symbol, elementTh, nameTh, Z, A, atomicMassU, naturalPercent, source: source ? NIST + " \xB7 " + source : NIST });
   var STABLE_NUCLIDES = Object.freeze([
-    nuclide("H-1", "H", "\u0E44\u0E2E\u0E42\u0E14\u0E23\u0E40\u0E08\u0E19", "\u0E44\u0E2E\u0E42\u0E14\u0E23\u0E40\u0E08\u0E19-1", 1, 1, 1.007825, 99.98, TABLE_20_1),
+    nuclide("H-1", "H", "\u0E44\u0E2E\u0E42\u0E14\u0E23\u0E40\u0E08\u0E19", "\u0E44\u0E2E\u0E42\u0E14\u0E23\u0E40\u0E08\u0E19-1", 1, 1, HYDROGEN_ATOM_MASS_U, 99.98, TABLE_20_1),
     nuclide("H-2", "H", "\u0E44\u0E2E\u0E42\u0E14\u0E23\u0E40\u0E08\u0E19", "\u0E44\u0E2E\u0E42\u0E14\u0E23\u0E40\u0E08\u0E19-2", 1, 2, 2.014102, 0.02, TABLE_20_1),
     nuclide("C-12", "C", "\u0E04\u0E32\u0E23\u0E4C\u0E1A\u0E2D\u0E19", "\u0E04\u0E32\u0E23\u0E4C\u0E1A\u0E2D\u0E19-12", 6, 12, 12, 98.9, TABLE_20_1),
-    nuclide("C-13", "C", "\u0E04\u0E32\u0E23\u0E4C\u0E1A\u0E2D\u0E19", "\u0E04\u0E32\u0E23\u0E4C\u0E1A\u0E2D\u0E19-13", 6, 13, 13.003354, 1.1, TABLE_20_1),
+    nuclide("C-13", "C", "\u0E04\u0E32\u0E23\u0E4C\u0E1A\u0E2D\u0E19", "\u0E04\u0E32\u0E23\u0E4C\u0E1A\u0E2D\u0E19-13", 6, 13, 13.003355, 1.1, TABLE_20_1),
     nuclide("O-16", "O", "\u0E2D\u0E2D\u0E01\u0E0B\u0E34\u0E40\u0E08\u0E19", "\u0E2D\u0E2D\u0E01\u0E0B\u0E34\u0E40\u0E08\u0E19-16", 8, 16, 15.994915, 99.76, TABLE_20_1),
-    nuclide("O-17", "O", "\u0E2D\u0E2D\u0E01\u0E0B\u0E34\u0E40\u0E08\u0E19", "\u0E2D\u0E2D\u0E01\u0E0B\u0E34\u0E40\u0E08\u0E19-17", 8, 17, 16.999134, 0.04, TABLE_20_1),
-    nuclide("Al-27", "Al", "\u0E2D\u0E30\u0E25\u0E39\u0E21\u0E34\u0E40\u0E19\u0E35\u0E22\u0E21", "\u0E2D\u0E30\u0E25\u0E39\u0E21\u0E34\u0E40\u0E19\u0E35\u0E22\u0E21-27", 13, 27, 26.981538, 100, TABLE_20_1),
+    nuclide("O-17", "O", "\u0E2D\u0E2D\u0E01\u0E0B\u0E34\u0E40\u0E08\u0E19", "\u0E2D\u0E2D\u0E01\u0E0B\u0E34\u0E40\u0E08\u0E19-17", 8, 17, 16.999132, 0.04, TABLE_20_1),
+    nuclide("Al-27", "Al", "\u0E2D\u0E30\u0E25\u0E39\u0E21\u0E34\u0E40\u0E19\u0E35\u0E22\u0E21", "\u0E2D\u0E30\u0E25\u0E39\u0E21\u0E34\u0E40\u0E19\u0E35\u0E22\u0E21-27", 13, 27, 26.981539, 100, TABLE_20_1),
     nuclide("Cl-35", "Cl", "\u0E04\u0E25\u0E2D\u0E23\u0E35\u0E19", "\u0E04\u0E25\u0E2D\u0E23\u0E35\u0E19-35", 17, 35, 34.968853, 75.78, TABLE_20_1),
-    nuclide("Mn-55", "Mn", "\u0E41\u0E21\u0E07\u0E01\u0E32\u0E19\u0E35\u0E2A", "\u0E41\u0E21\u0E07\u0E01\u0E32\u0E19\u0E35\u0E2A-55", 25, 55, 54.938048, 100, TABLE_20_1),
-    nuclide("Kr-84", "Kr", "\u0E04\u0E23\u0E34\u0E1B\u0E17\u0E2D\u0E19", "\u0E04\u0E23\u0E34\u0E1B\u0E17\u0E2D\u0E19-84", 36, 84, 83.911497, 56.99, TABLE_20_1),
-    nuclide("Cd-110", "Cd", "\u0E41\u0E04\u0E14\u0E40\u0E21\u0E35\u0E22\u0E21", "\u0E41\u0E04\u0E14\u0E40\u0E21\u0E35\u0E22\u0E21-110", 48, 110, 109.903008, 12.49, TABLE_20_1),
+    nuclide("Mn-55", "Mn", "\u0E41\u0E21\u0E07\u0E01\u0E32\u0E19\u0E35\u0E2A", "\u0E41\u0E21\u0E07\u0E01\u0E32\u0E19\u0E35\u0E2A-55", 25, 55, 54.938044, 100, TABLE_20_1),
+    nuclide("Kr-84", "Kr", "\u0E04\u0E23\u0E34\u0E1B\u0E17\u0E2D\u0E19", "\u0E04\u0E23\u0E34\u0E1B\u0E17\u0E2D\u0E19-84", 36, 84, 83.911498, 56.99, TABLE_20_1),
+    nuclide("Cd-110", "Cd", "\u0E41\u0E04\u0E14\u0E40\u0E21\u0E35\u0E22\u0E21", "\u0E41\u0E04\u0E14\u0E40\u0E21\u0E35\u0E22\u0E21-110", 48, 110, 109.903007, 12.49, TABLE_20_1),
     nuclide("Ba-138", "Ba", "\u0E41\u0E1A\u0E40\u0E23\u0E35\u0E22\u0E21", "\u0E41\u0E1A\u0E40\u0E23\u0E35\u0E22\u0E21-138", 56, 138, 137.905247, 71.7, TABLE_20_1),
-    nuclide("W-182", "W", "\u0E17\u0E31\u0E07\u0E2A\u0E40\u0E15\u0E19", "\u0E17\u0E31\u0E07\u0E2A\u0E40\u0E15\u0E19-182", 74, 182, 181.948206, 26.5, TABLE_20_1),
-    nuclide("Au-197", "Au", "\u0E17\u0E2D\u0E07\u0E04\u0E33", "\u0E17\u0E2D\u0E07\u0E04\u0E33-197", 79, 197, 196.96657, 100, TABLE_20_1),
+    nuclide("W-182", "W", "\u0E17\u0E31\u0E07\u0E2A\u0E40\u0E15\u0E19", "\u0E17\u0E31\u0E07\u0E2A\u0E40\u0E15\u0E19-182", 74, 182, 181.948204, 26.5, TABLE_20_1),
+    nuclide("Au-197", "Au", "\u0E17\u0E2D\u0E07\u0E04\u0E33", "\u0E17\u0E2D\u0E07\u0E04\u0E33-197", 79, 197, 196.966569, 100, TABLE_20_1),
     nuclide("Pb-208", "Pb", "\u0E15\u0E30\u0E01\u0E31\u0E48\u0E27", "\u0E15\u0E30\u0E01\u0E31\u0E48\u0E27-208", 82, 208, 207.976652, 52.3, TABLE_20_1),
-    nuclide("Bi-209", "Bi", "\u0E1A\u0E34\u0E2A\u0E21\u0E31\u0E17", "\u0E1A\u0E34\u0E2A\u0E21\u0E31\u0E17-209", 83, 209, 208.980401, 100, TABLE_20_1)
+    nuclide("Bi-209", "Bi", "\u0E1A\u0E34\u0E2A\u0E21\u0E31\u0E17", "\u0E1A\u0E34\u0E2A\u0E21\u0E31\u0E17-209", 83, 209, 208.980399, 100, TABLE_20_1)
   ]);
   var PROBLEM_NUCLIDES = Object.freeze([
-    nuclide("Li-7", "Li", "\u0E25\u0E34\u0E40\u0E17\u0E35\u0E22\u0E21", "\u0E25\u0E34\u0E40\u0E17\u0E35\u0E22\u0E21-7", 3, 7, 7.016005, null, "\u0E2B\u0E19\u0E31\u0E07\u0E2A\u0E37\u0E2D\u0E40\u0E23\u0E35\u0E22\u0E19 \u0E2B\u0E19\u0E49\u0E32 130 (\u0E41\u0E1A\u0E1A\u0E1D\u0E36\u0E01\u0E2B\u0E31\u0E14 20.1 \u0E02\u0E49\u0E2D 5)"),
-    nuclide("K-39", "K", "\u0E42\u0E1E\u0E41\u0E17\u0E2A\u0E40\u0E0B\u0E35\u0E22\u0E21", "\u0E42\u0E1E\u0E41\u0E17\u0E2A\u0E40\u0E0B\u0E35\u0E22\u0E21-39", 19, 39, 38.96371, null, "\u0E2B\u0E19\u0E31\u0E07\u0E2A\u0E37\u0E2D\u0E40\u0E23\u0E35\u0E22\u0E19 \u0E2B\u0E19\u0E49\u0E32 213 (\u0E1B\u0E31\u0E0D\u0E2B\u0E32\u0E17\u0E49\u0E32\u0E22\u0E1A\u0E17\u0E17\u0E35\u0E48 20 \u0E02\u0E49\u0E2D 1)"),
+    nuclide("He-4", "He", "\u0E2E\u0E35\u0E40\u0E25\u0E35\u0E22\u0E21", "\u0E2E\u0E35\u0E40\u0E25\u0E35\u0E22\u0E21-4", 2, 4, 4.002603, null, "\u0E2B\u0E19\u0E31\u0E07\u0E2A\u0E37\u0E2D\u0E40\u0E23\u0E35\u0E22\u0E19 \u0E2B\u0E19\u0E49\u0E32 175"),
+    nuclide("Li-7", "Li", "\u0E25\u0E34\u0E40\u0E17\u0E35\u0E22\u0E21", "\u0E25\u0E34\u0E40\u0E17\u0E35\u0E22\u0E21-7", 3, 7, 7.016003, null, "\u0E2B\u0E19\u0E31\u0E07\u0E2A\u0E37\u0E2D\u0E40\u0E23\u0E35\u0E22\u0E19 \u0E2B\u0E19\u0E49\u0E32 130 (\u0E41\u0E1A\u0E1A\u0E1D\u0E36\u0E01\u0E2B\u0E31\u0E14 20.1 \u0E02\u0E49\u0E2D 5)"),
+    nuclide("K-39", "K", "\u0E42\u0E1E\u0E41\u0E17\u0E2A\u0E40\u0E0B\u0E35\u0E22\u0E21", "\u0E42\u0E1E\u0E41\u0E17\u0E2A\u0E40\u0E0B\u0E35\u0E22\u0E21-39", 19, 39, 38.963706, null, "\u0E2B\u0E19\u0E31\u0E07\u0E2A\u0E37\u0E2D\u0E40\u0E23\u0E35\u0E22\u0E19 \u0E2B\u0E19\u0E49\u0E32 213 (\u0E1B\u0E31\u0E0D\u0E2B\u0E32\u0E17\u0E49\u0E32\u0E22\u0E1A\u0E17\u0E17\u0E35\u0E48 20 \u0E02\u0E49\u0E2D 1)"),
     nuclide("Ca-40", "Ca", "\u0E41\u0E04\u0E25\u0E40\u0E0B\u0E35\u0E22\u0E21", "\u0E41\u0E04\u0E25\u0E40\u0E0B\u0E35\u0E22\u0E21-40", 20, 40, 39.962591, null, "\u0E2B\u0E19\u0E31\u0E07\u0E2A\u0E37\u0E2D\u0E40\u0E23\u0E35\u0E22\u0E19 \u0E2B\u0E19\u0E49\u0E32 130 (\u0E41\u0E1A\u0E1A\u0E1D\u0E36\u0E01\u0E2B\u0E31\u0E14 20.1 \u0E02\u0E49\u0E2D 2)"),
-    nuclide("Fe-56", "Fe", "\u0E40\u0E2B\u0E25\u0E47\u0E01", "\u0E40\u0E2B\u0E25\u0E47\u0E01-56", 26, 56, 55.934935, null, "\u0E2B\u0E19\u0E31\u0E07\u0E2A\u0E37\u0E2D\u0E40\u0E23\u0E35\u0E22\u0E19 \u0E2B\u0E19\u0E49\u0E32 128 (\u0E15\u0E31\u0E27\u0E2D\u0E22\u0E48\u0E32\u0E07 20.3)"),
-    nuclide("Cd-114", "Cd", "\u0E41\u0E04\u0E14\u0E40\u0E21\u0E35\u0E22\u0E21", "\u0E41\u0E04\u0E14\u0E40\u0E21\u0E35\u0E22\u0E21-114", 48, 114, 113.903361, null, "\u0E2B\u0E19\u0E31\u0E07\u0E2A\u0E37\u0E2D\u0E40\u0E23\u0E35\u0E22\u0E19 \u0E2B\u0E19\u0E49\u0E32 213 (\u0E1B\u0E31\u0E0D\u0E2B\u0E32\u0E17\u0E49\u0E32\u0E22\u0E1A\u0E17\u0E17\u0E35\u0E48 20 \u0E02\u0E49\u0E2D 1)"),
-    nuclide("U-238", "U", "\u0E22\u0E39\u0E40\u0E23\u0E40\u0E19\u0E35\u0E22\u0E21", "\u0E22\u0E39\u0E40\u0E23\u0E40\u0E19\u0E35\u0E22\u0E21-238", 92, 238, 238.050787, null, "\u0E2B\u0E19\u0E31\u0E07\u0E2A\u0E37\u0E2D\u0E40\u0E23\u0E35\u0E22\u0E19 \u0E2B\u0E19\u0E49\u0E32 128 (\u0E15\u0E31\u0E27\u0E2D\u0E22\u0E48\u0E32\u0E07 20.3)"),
-    nuclide("U-238-EX", "U", "\u0E22\u0E39\u0E40\u0E23\u0E40\u0E19\u0E35\u0E22\u0E21", "\u0E22\u0E39\u0E40\u0E23\u0E40\u0E19\u0E35\u0E22\u0E21-238", 92, 238, 238.050788, null, "\u0E2B\u0E19\u0E31\u0E07\u0E2A\u0E37\u0E2D\u0E40\u0E23\u0E35\u0E22\u0E19 \u0E2B\u0E19\u0E49\u0E32 130 (\u0E41\u0E1A\u0E1A\u0E1D\u0E36\u0E01\u0E2B\u0E31\u0E14 20.1 \u0E02\u0E49\u0E2D 1)")
+    nuclide("Fe-56", "Fe", "\u0E40\u0E2B\u0E25\u0E47\u0E01", "\u0E40\u0E2B\u0E25\u0E47\u0E01-56", 26, 56, 55.934936, null, "\u0E2B\u0E19\u0E31\u0E07\u0E2A\u0E37\u0E2D\u0E40\u0E23\u0E35\u0E22\u0E19 \u0E2B\u0E19\u0E49\u0E32 128 (\u0E15\u0E31\u0E27\u0E2D\u0E22\u0E48\u0E32\u0E07 20.3)"),
+    nuclide("Ni-60", "Ni", "\u0E19\u0E34\u0E01\u0E40\u0E01\u0E34\u0E25", "\u0E19\u0E34\u0E01\u0E40\u0E01\u0E34\u0E25-60", 28, 60, 59.930786, null, "\u0E2B\u0E19\u0E31\u0E07\u0E2A\u0E37\u0E2D\u0E40\u0E23\u0E35\u0E22\u0E19 \u0E2B\u0E19\u0E49\u0E32 213 (\u0E1B\u0E31\u0E0D\u0E2B\u0E32\u0E17\u0E49\u0E32\u0E22\u0E1A\u0E17\u0E17\u0E35\u0E48 20 \u0E02\u0E49\u0E2D 2)"),
+    nuclide("Cd-114", "Cd", "\u0E41\u0E04\u0E14\u0E40\u0E21\u0E35\u0E22\u0E21", "\u0E41\u0E04\u0E14\u0E40\u0E21\u0E35\u0E22\u0E21-114", 48, 114, 113.903365, null, "\u0E2B\u0E19\u0E31\u0E07\u0E2A\u0E37\u0E2D\u0E40\u0E23\u0E35\u0E22\u0E19 \u0E2B\u0E19\u0E49\u0E32 213 (\u0E1B\u0E31\u0E0D\u0E2B\u0E32\u0E17\u0E49\u0E32\u0E22\u0E1A\u0E17\u0E17\u0E35\u0E48 20 \u0E02\u0E49\u0E2D 1)"),
+    nuclide("U-238", "U", "\u0E22\u0E39\u0E40\u0E23\u0E40\u0E19\u0E35\u0E22\u0E21", "\u0E22\u0E39\u0E40\u0E23\u0E40\u0E19\u0E35\u0E22\u0E21-238", 92, 238, 238.050788, null, "\u0E2B\u0E19\u0E31\u0E07\u0E2A\u0E37\u0E2D\u0E40\u0E23\u0E35\u0E22\u0E19 \u0E2B\u0E19\u0E49\u0E32 128 \u0E41\u0E25\u0E30 130 (\u0E15\u0E31\u0E27\u0E2D\u0E22\u0E48\u0E32\u0E07 20.3 \u0E41\u0E25\u0E30\u0E41\u0E1A\u0E1A\u0E1D\u0E36\u0E01\u0E2B\u0E31\u0E14 20.1 \u0E02\u0E49\u0E2D 1)")
   ]);
   var ALL_NUCLIDES = Object.freeze(
     [...STABLE_NUCLIDES, ...PROBLEM_NUCLIDES].sort((a, b) => a.A - b.A || a.Z - b.Z)
   );
+  var NITROGEN_14 = nuclide("N-14", "N", "\u0E44\u0E19\u0E42\u0E15\u0E23\u0E40\u0E08\u0E19", "\u0E44\u0E19\u0E42\u0E15\u0E23\u0E40\u0E08\u0E19-14", 7, 14, 14.003074, null, "\u0E2B\u0E19\u0E31\u0E07\u0E2A\u0E37\u0E2D\u0E40\u0E23\u0E35\u0E22\u0E19 \u0E2B\u0E19\u0E49\u0E32 175");
+  var BY_ID = new Map([...ALL_NUCLIDES, NITROGEN_14].map((item) => [item.id, item]));
+  var nickel = getNuclide("Ni-60");
   var GIVEN_BINDING_DATA = Object.freeze({
-    "He-4": Object.freeze({
-      id: "He-4",
-      symbol: "He",
-      elementTh: "\u0E2E\u0E35\u0E40\u0E25\u0E35\u0E22\u0E21",
-      nameTh: "\u0E2E\u0E35\u0E40\u0E25\u0E35\u0E22\u0E21-4",
-      Z: 2,
-      A: 4,
-      energyPerNucleonMeV: 6.82,
-      source: "\u0E2B\u0E19\u0E31\u0E07\u0E2A\u0E37\u0E2D\u0E40\u0E23\u0E35\u0E22\u0E19 \u0E2B\u0E19\u0E49\u0E32 130 (\u0E41\u0E1A\u0E1A\u0E1D\u0E36\u0E01\u0E2B\u0E31\u0E14 20.1 \u0E02\u0E49\u0E2D 4)"
-    }),
     "Mg-24": Object.freeze({
       id: "Mg-24",
       symbol: "Mg",
@@ -444,17 +439,10 @@
       source: "\u0E2B\u0E19\u0E31\u0E07\u0E2A\u0E37\u0E2D\u0E40\u0E23\u0E35\u0E22\u0E19 \u0E2B\u0E19\u0E49\u0E32 213 (\u0E1B\u0E31\u0E0D\u0E2B\u0E32\u0E17\u0E49\u0E32\u0E22\u0E1A\u0E17\u0E17\u0E35\u0E48 20 \u0E02\u0E49\u0E2D 3)"
     }),
     "Ni-60": Object.freeze({
-      id: "Ni-60",
-      symbol: "Ni",
-      elementTh: "\u0E19\u0E34\u0E01\u0E40\u0E01\u0E34\u0E25",
-      nameTh: "\u0E19\u0E34\u0E01\u0E40\u0E01\u0E34\u0E25-60",
-      Z: 28,
-      A: 60,
-      energyMeV: 526.8,
-      source: "\u0E2B\u0E19\u0E31\u0E07\u0E2A\u0E37\u0E2D\u0E40\u0E23\u0E35\u0E22\u0E19 \u0E2B\u0E19\u0E49\u0E32 213 (\u0E1B\u0E31\u0E0D\u0E2B\u0E32\u0E17\u0E49\u0E32\u0E22\u0E1A\u0E17\u0E17\u0E35\u0E48 20 \u0E02\u0E49\u0E2D 2)"
+      ...nickel,
+      energyMeV: Number(bindingEnergyMeV(massDefectFromHydrogen(nickel.Z, nickel.A, nickel.atomicMassU)).toFixed(2))
     })
   });
-  var BY_ID = new Map(ALL_NUCLIDES.map((item) => [item.id, item]));
   function getNuclide(id) {
     const found = BY_ID.get(id);
     if (!found) throw new RangeError(`No atomic mass in the sources for nuclide "${String(id)}"`);
@@ -607,7 +595,7 @@
         },
         {
           labelTh: "\u0E1E\u0E25\u0E31\u0E07\u0E07\u0E32\u0E19\u0E22\u0E36\u0E14\u0E40\u0E2B\u0E19\u0E35\u0E48\u0E22\u0E27\u0E43\u0E19\u0E2B\u0E19\u0E48\u0E27\u0E22\u0E08\u0E39\u0E25 \u0E15\u0E32\u0E21\u0E2A\u0E21\u0E01\u0E32\u0E23 (20.1a)",
-          latex: `E = (\\Delta m)c^2 = (${formatMassU(massDefect)} \\times ${formatLatexSignificant(U_TO_KG, 3)}\\ \\text{kg})(${formatLatexSignificant(SPEED_OF_LIGHT, 1)}\\ \\text{m/s})^2 = ${scientificLatex(energyJ, 3, "\\text{J}")}`
+          latex: `E = (\\Delta m)c^2 = (${formatMassU(massDefect)} \\times ${formatLatexSignificant(U_TO_KG, 7)}\\ \\text{kg})(${formatLatexSignificant(SPEED_OF_LIGHT, 4)}\\ \\text{m/s})^2 = ${scientificLatex(energyJ, 3, "\\text{J}")}`
         },
         {
           labelTh: "\u0E2B\u0E23\u0E37\u0E2D\u0E43\u0E19\u0E2B\u0E19\u0E48\u0E27\u0E22 MeV \u0E15\u0E32\u0E21\u0E2A\u0E21\u0E01\u0E32\u0E23 (20.1b)",
@@ -620,14 +608,10 @@
         energyJ,
         latex: `E = ${scientificLatex(energyJ, 3, "\\text{J}")}\\quad\\text{\u0E2B\u0E23\u0E37\u0E2D}\\quad ${energyLatex(energyMeV)}`
       },
-      notes: [
-        {
-          kind: "info",
-          textTh: "\u0E2B\u0E19\u0E31\u0E07\u0E2A\u0E37\u0E2D\u0E40\u0E23\u0E35\u0E22\u0E19\u0E23\u0E30\u0E1A\u0E38\u0E27\u0E48\u0E32 1 u = 1.660540 \xD7 10\u207B\xB2\u2077 kg \u0E41\u0E15\u0E48\u0E41\u0E17\u0E19\u0E04\u0E48\u0E32\u0E43\u0E19\u0E15\u0E31\u0E27\u0E2D\u0E22\u0E48\u0E32\u0E07\u0E19\u0E35\u0E49\u0E14\u0E49\u0E27\u0E22 1.66 \xD7 10\u207B\xB2\u2077 kg \u0E0B\u0E36\u0E48\u0E07\u0E43\u0E2B\u0E49\u0E04\u0E33\u0E15\u0E2D\u0E1A\u0E40\u0E17\u0E48\u0E32\u0E01\u0E31\u0E19\u0E17\u0E35\u0E48\u0E40\u0E25\u0E02\u0E19\u0E31\u0E22\u0E2A\u0E33\u0E04\u0E31\u0E0D 3 \u0E15\u0E31\u0E27"
-        }
-      ]
+      notes: []
     };
   }
+  var STANDARD_DATA_NOTE = Object.freeze({ kind: "info", textTh: "\u0E04\u0E48\u0E32\u0E19\u0E35\u0E49\u0E43\u0E0A\u0E49\u0E02\u0E49\u0E2D\u0E21\u0E39\u0E25\u0E21\u0E32\u0E15\u0E23\u0E10\u0E32\u0E19 (NIST/CODATA) \u0E08\u0E36\u0E07\u0E15\u0E48\u0E32\u0E07\u0E08\u0E32\u0E01\u0E2B\u0E19\u0E31\u0E07\u0E2A\u0E37\u0E2D\u0E40\u0E23\u0E35\u0E22\u0E19\u0E40\u0E25\u0E47\u0E01\u0E19\u0E49\u0E2D\u0E22" });
   function buildEnergyExample(nuclideId) {
     const item = getNuclide(nuclideId);
     const { Z, A, atomicMassU } = item;
@@ -647,11 +631,11 @@
         },
         {
           labelTh: "\u0E2B\u0E32\u0E1E\u0E25\u0E31\u0E07\u0E07\u0E32\u0E19\u0E22\u0E36\u0E14\u0E40\u0E2B\u0E19\u0E35\u0E48\u0E22\u0E27 \u0E15\u0E32\u0E21\u0E2A\u0E21\u0E01\u0E32\u0E23 (20.1b)",
-          latex: `E = (\\Delta m)(${U_TO_MEV}\\ \\text{MeV/u}) = (${formatMassU(massDefect)}\\ \\text{u})(${U_TO_MEV}\\ \\text{MeV/u}) = ` + energyLatex(energyMeV, 4)
+          latex: `E = (${formatMassU(massDefect)}\\ \\text{u})(${U_TO_MEV}\\ \\text{MeV/u}) = ` + energyLatex(energyMeV, 4)
         }
       ],
       answer: { massDefect, energyMeV, latex: `E = ${energyLatex(energyMeV, 1)}` },
-      notes: []
+      notes: [STANDARD_DATA_NOTE]
     };
   }
   function buildPerNucleonExample(nuclideId, notes) {
@@ -691,7 +675,7 @@
         energyPerNucleonMeV,
         latex: `\\dfrac{E}{A} = ${perNucleonLatex(energyPerNucleonMeV)}`
       },
-      notes
+      notes: [...notes, STANDARD_DATA_NOTE]
     };
   }
   var EXAMPLES = /* @__PURE__ */ new Map([
@@ -1279,7 +1263,7 @@
       {
         id: "energy",
         labelTh: "\u0E1E\u0E25\u0E31\u0E07\u0E07\u0E32\u0E19\u0E22\u0E36\u0E14\u0E40\u0E2B\u0E19\u0E35\u0E48\u0E22\u0E27 \u0E15\u0E32\u0E21\u0E2A\u0E21\u0E01\u0E32\u0E23 (20.1b) \u0E41\u0E25\u0E30 (20.1a)",
-        latex: isBound2 ? `\\begin{aligned} E &= (${formatMassU(values.massDefect)}\\ \\text{u})(${U_TO_MEV}\\ \\text{MeV/u}) = ${energyLatex(values.energy)} \\\\ E &= (${formatLatexSignificant(massKg, 3)}\\ \\text{kg})(${formatLatexSignificant(SPEED_OF_LIGHT, 3)}\\ \\text{m/s})^2 = ${scientificLatex(values.energyJoules, 3, "\\text{J}")} \\end{aligned}` : `E = (0\\ \\text{u})(${U_TO_MEV}\\ \\text{MeV/u}) = 0\\ \\text{MeV}`
+        latex: isBound2 ? `\\begin{aligned} E &= (${formatMassU(values.massDefect)}\\ \\text{u})(${U_TO_MEV}\\ \\text{MeV/u}) = ${energyLatex(values.energy)} \\\\ E &= (${formatLatexSignificant(massKg, 3)}\\ \\text{kg})(${formatLatexSignificant(SPEED_OF_LIGHT, 4)}\\ \\text{m/s})^2 = ${scientificLatex(values.energyJoules, 3, "\\text{J}")} \\end{aligned}` : `E = (0\\ \\text{u})(${U_TO_MEV}\\ \\text{MeV/u}) = 0\\ \\text{MeV}`
       },
       {
         id: "per-nucleon",
@@ -2022,21 +2006,11 @@
         );
       }
     }
-    /** Circle for a calculated value, diamond for the value given by the textbook. */
-    #marker(x, y, radius, kind, color) {
+    #marker(x, y, radius, color) {
       const ctx = this.ctx;
       ctx.save();
       ctx.beginPath();
-      if (kind === "given") {
-        const r = radius * 1.35;
-        ctx.moveTo(x, y - r);
-        ctx.lineTo(x + r, y);
-        ctx.lineTo(x, y + r);
-        ctx.lineTo(x - r, y);
-        ctx.closePath();
-      } else {
-        ctx.arc(x, y, radius, 0, Math.PI * 2);
-      }
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
       ctx.fillStyle = color;
       ctx.fill();
       ctx.strokeStyle = COLORS3.panel;
@@ -2048,11 +2022,11 @@
       for (const point of points) {
         if (point.id === selected.id) continue;
         const { x: x2, y: y2 } = pointToCanvas2(point, area);
-        this.#marker(x2, y2, compact ? 4 : 4.5, point.kind, COLORS3.point);
+        this.#marker(x2, y2, compact ? 4 : 4.5, COLORS3.point);
       }
       const { x, y } = pointToCanvas2(selected, area);
       this.r.drawLine(x, y, x, area.bottom, COLORS3.selected, 1, [2, 3]);
-      this.#marker(x, y, 6, selected.kind, COLORS3.selected);
+      this.#marker(x, y, 6, COLORS3.selected);
       this.ctx.save();
       this.ctx.beginPath();
       this.ctx.arc(x, y, 11, 0, Math.PI * 2);
@@ -2078,11 +2052,8 @@
       const y = area.bottom + 49;
       const font = `${compact ? 9.5 : 11}px ${FONT_UI3}`;
       const first = compact ? 22 : area.left + 4;
-      this.#marker(first, y, 4, "calculated", COLORS3.point);
+      this.#marker(first, y, 4, COLORS3.point);
       this.r.drawLabel("\u0E04\u0E33\u0E19\u0E27\u0E13\u0E08\u0E32\u0E01\u0E21\u0E27\u0E25\u0E2D\u0E30\u0E15\u0E2D\u0E21", first + 10, y, { font, color: COLORS3.axis, align: "left" });
-      const second = first + (compact ? 116 : 156);
-      this.#marker(second, y, 4, "given", COLORS3.point);
-      this.r.drawLabel("\u0E04\u0E48\u0E32\u0E17\u0E35\u0E48\u0E42\u0E08\u0E17\u0E22\u0E4C\u0E01\u0E33\u0E2B\u0E19\u0E14", second + 10, y, { font, color: COLORS3.axis, align: "left" });
     }
   };
 
@@ -2090,7 +2061,6 @@
   var MOST_BOUND_BAND = Object.freeze({ from: 55, to: 70 });
   var COMPARISON_IDS = Object.freeze(["Fe-56", "U-238"]);
   var DEFAULT_CURVE_POINT_ID = "Fe-56";
-  var LEFT_OUT = Object.freeze(["H-1", "U-238-EX"]);
   function calculatedPoint(item) {
     const energy = bindingEnergyMeV(massDefectFromConstituents(item.Z, item.A, item.atomicMassU));
     return Object.freeze({
@@ -2101,26 +2071,11 @@
       kind: "calculated",
       energy,
       energyPerNucleon: bindingEnergyPerNucleon(energy, item.A),
-      sourceTh: `\u0E04\u0E33\u0E19\u0E27\u0E13\u0E08\u0E32\u0E01\u0E21\u0E27\u0E25\u0E2D\u0E30\u0E15\u0E2D\u0E21\u0E43\u0E19${item.source}`
-    });
-  }
-  function givenPoint(item) {
-    return Object.freeze({
-      id: item.id,
-      symbol: shortSymbol(item),
-      nameTh: item.nameTh,
-      A: item.A,
-      kind: "given",
-      energy: item.energyPerNucleonMeV * item.A,
-      energyPerNucleon: item.energyPerNucleonMeV,
-      sourceTh: `\u0E04\u0E48\u0E32\u0E17\u0E35\u0E48\u0E42\u0E08\u0E17\u0E22\u0E4C\u0E01\u0E33\u0E2B\u0E19\u0E14\u0E43\u0E19${item.source}`
+      sourceTh: "\u0E04\u0E33\u0E19\u0E27\u0E13\u0E08\u0E32\u0E01\u0E21\u0E27\u0E25\u0E2D\u0E30\u0E15\u0E2D\u0E21\u0E02\u0E2D\u0E07 NIST"
     });
   }
   var CURVE_POINTS = Object.freeze(
-    [
-      ...ALL_NUCLIDES.filter((item) => !LEFT_OUT.includes(item.id)).map(calculatedPoint),
-      givenPoint(GIVEN_BINDING_DATA["He-4"])
-    ].sort((a, b) => a.A - b.A)
+    ALL_NUCLIDES.filter((item) => item.id !== "H-1").map(calculatedPoint)
   );
   var DEFAULT_STATE2 = Object.freeze({
     index: CURVE_POINTS.findIndex((point) => point.id === DEFAULT_CURVE_POINT_ID),
@@ -2325,8 +2280,8 @@
   }
   var BOUNDARY_SLACK = 1e-9;
   function isWithinRelativeTolerance(actual, expected, tolerance) {
-    if (!Number.isFinite(expected) || expected === 0) {
-      throw new RangeError(`expected must be a non-zero finite number (received: ${String(expected)})`);
+    if (!Number.isFinite(expected)) {
+      throw new RangeError(`expected must be a finite number (received: ${String(expected)})`);
     }
     if (!Number.isFinite(tolerance) || tolerance < 0) {
       throw new RangeError(`tolerance must be a non-negative number (received: ${String(tolerance)})`);
@@ -2449,15 +2404,17 @@
     return Object.freeze({ type: "choice", kind: "concept", ...def });
   }
   function numericTemplate(def) {
-    return Object.freeze({ type: "numeric", kind: "calculation", ...def });
+    return Object.freeze({ type: "numeric", kind: "calculation", tolerance: APP_CONFIG.numericAnswerTolerance, ...def });
   }
+  var STANDARD_DATA_NOTE2 = Object.freeze({ kind: "info", textTh: "\u0E04\u0E48\u0E32\u0E19\u0E35\u0E49\u0E43\u0E0A\u0E49\u0E02\u0E49\u0E2D\u0E21\u0E39\u0E25\u0E21\u0E32\u0E15\u0E23\u0E10\u0E32\u0E19 (NIST/CODATA) \u0E08\u0E36\u0E07\u0E15\u0E48\u0E32\u0E07\u0E08\u0E32\u0E01\u0E2B\u0E19\u0E31\u0E07\u0E2A\u0E37\u0E2D\u0E40\u0E23\u0E35\u0E22\u0E19\u0E40\u0E25\u0E47\u0E01\u0E19\u0E49\u0E2D\u0E22" });
   var BOOK = "\u0E2B\u0E19\u0E31\u0E07\u0E2A\u0E37\u0E2D\u0E40\u0E23\u0E35\u0E22\u0E19 \u0E2A\u0E2A\u0E27\u0E17. \u0E1F\u0E34\u0E2A\u0E34\u0E01\u0E2A\u0E4C \u0E40\u0E25\u0E48\u0E21 6";
-  var provenance = (sourceTh) => ({ mode }) => mode === "standard" ? `${BOOK} \xB7 ${sourceTh}` : `\u0E14\u0E31\u0E14\u0E41\u0E1B\u0E25\u0E07\u0E08\u0E32\u0E01${BOOK} \xB7 ${sourceTh} \u0E42\u0E14\u0E22\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19\u0E19\u0E34\u0E27\u0E40\u0E04\u0E25\u0E35\u0E22\u0E2A (\u0E21\u0E27\u0E25\u0E2D\u0E30\u0E15\u0E2D\u0E21\u0E08\u0E32\u0E01\u0E2B\u0E19\u0E31\u0E07\u0E2A\u0E37\u0E2D\u0E40\u0E23\u0E35\u0E22\u0E19)`;
-  function bindingEnergyTemplate({ id, standardNuclide, pool, sourceTh, decimals }) {
+  var provenance = (sourceTh) => ({ mode }) => mode === "standard" ? `${BOOK} \xB7 ${sourceTh}` : `\u0E14\u0E31\u0E14\u0E41\u0E1B\u0E25\u0E07\u0E08\u0E32\u0E01${BOOK} \xB7 ${sourceTh} \u0E42\u0E14\u0E22\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19\u0E19\u0E34\u0E27\u0E40\u0E04\u0E25\u0E35\u0E22\u0E2A (\u0E21\u0E27\u0E25\u0E2D\u0E30\u0E15\u0E2D\u0E21\u0E08\u0E32\u0E01 NIST)`;
+  function bindingEnergyTemplate({ id, standardNuclide, pool, sourceTh, decimals, standardDataChanged = false }) {
     return numericTemplate({
       id,
       category: "calculation",
       part: "C",
+      tolerance: APP_CONFIG.atomicMassAnswerTolerance,
       standard: Object.freeze({ nuclide: standardNuclide }),
       grid: Object.freeze({ nuclide: pool }),
       check: ({ nuclide: nuclide2 }) => isBound(nuclide2),
@@ -2473,17 +2430,18 @@
             given,
             steps: [...steps, energyStep(massDefect, energy)],
             answerLatex: `E = ${energyLatex(energy, decimals)}`,
-            notes: []
+            notes: standardDataChanged && nuclide2 === standardNuclide ? [STANDARD_DATA_NOTE2] : []
           }
         };
       }
     });
   }
-  function perNucleonTemplate({ id, standardNuclide, pool, sourceTh, equationId, stemOf, decimals }) {
+  function perNucleonTemplate({ id, standardNuclide, pool, sourceTh, equationId, stemOf, decimals, standardDataChanged = false }) {
     return numericTemplate({
       id,
       category: "calculation",
       part: "D",
+      tolerance: APP_CONFIG.atomicMassAnswerTolerance,
       standard: Object.freeze({ nuclide: standardNuclide }),
       grid: Object.freeze({ nuclide: pool }),
       check: ({ nuclide: nuclide2 }) => isBound(nuclide2),
@@ -2499,13 +2457,13 @@
             given,
             steps: [...steps, energyStep(massDefect, energy), perNucleonStep(energy, item.A, energyPerNucleon)],
             answerLatex: `\\dfrac{E}{A} = ${perNucleonLatex(energyPerNucleon, decimals)}`,
-            notes: []
+            notes: standardDataChanged && nuclide2 === standardNuclide ? [STANDARD_DATA_NOTE2] : []
           }
         };
       }
     });
   }
-  var URANIUM = analyseNuclide("U-238-EX");
+  var URANIUM = analyseNuclide("U-238");
   var CALCIUM = analyseNuclide("Ca-40");
   var TEMPLATES = Object.freeze([
     // ============================== Category 1 — concept ==============================
@@ -2567,7 +2525,7 @@
         { id: "d", textTh: "\u0E04\u0E37\u0E2D\u0E1C\u0E25\u0E15\u0E48\u0E32\u0E07\u0E23\u0E30\u0E2B\u0E27\u0E48\u0E32\u0E07\u0E21\u0E27\u0E25\u0E23\u0E27\u0E21\u0E02\u0E2D\u0E07\u0E19\u0E34\u0E27\u0E04\u0E25\u0E35\u0E2D\u0E2D\u0E19\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14\u0E01\u0E31\u0E1A\u0E21\u0E27\u0E25\u0E02\u0E2D\u0E07\u0E19\u0E34\u0E27\u0E40\u0E04\u0E25\u0E35\u0E22\u0E2A \u0E0B\u0E36\u0E48\u0E07\u0E40\u0E17\u0E35\u0E22\u0E1A\u0E40\u0E17\u0E48\u0E32\u0E01\u0E31\u0E1A\u0E1E\u0E25\u0E31\u0E07\u0E07\u0E32\u0E19\u0E22\u0E36\u0E14\u0E40\u0E2B\u0E19\u0E35\u0E48\u0E22\u0E27" }
       ],
       correctOptionId: "d",
-      explanationTh: `\u0E21\u0E27\u0E25\u0E02\u0E2D\u0E07\u0E19\u0E34\u0E27\u0E40\u0E04\u0E25\u0E35\u0E22\u0E2A\u0E19\u0E49\u0E2D\u0E22\u0E01\u0E27\u0E48\u0E32\u0E21\u0E27\u0E25\u0E23\u0E27\u0E21\u0E02\u0E2D\u0E07\u0E19\u0E34\u0E27\u0E04\u0E25\u0E35\u0E2D\u0E2D\u0E19 \u0E40\u0E1E\u0E23\u0E32\u0E30\u0E01\u0E32\u0E23\u0E17\u0E35\u0E48\u0E19\u0E34\u0E27\u0E04\u0E25\u0E35\u0E2D\u0E2D\u0E19\u0E21\u0E32\u0E23\u0E27\u0E21\u0E01\u0E31\u0E19\u0E43\u0E19\u0E19\u0E34\u0E27\u0E40\u0E04\u0E25\u0E35\u0E22\u0E2A\u0E15\u0E49\u0E2D\u0E07\u0E21\u0E35\u0E01\u0E32\u0E23\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19\u0E21\u0E27\u0E25\u0E1A\u0E32\u0E07\u0E2A\u0E48\u0E27\u0E19\u0E40\u0E1B\u0E47\u0E19\u0E1E\u0E25\u0E31\u0E07\u0E07\u0E32\u0E19\u0E2A\u0E33\u0E2B\u0E23\u0E31\u0E1A\u0E22\u0E36\u0E14\u0E40\u0E2B\u0E19\u0E35\u0E48\u0E22\u0E27 \u0E2A\u0E48\u0E27\u0E19\u0E02\u0E2D\u0E07\u0E21\u0E27\u0E25\u0E17\u0E35\u0E48\u0E41\u0E15\u0E01\u0E15\u0E48\u0E32\u0E07\u0E01\u0E31\u0E19\u0E19\u0E35\u0E49\u0E04\u0E37\u0E2D\u0E2A\u0E48\u0E27\u0E19\u0E1E\u0E23\u0E48\u0E2D\u0E07\u0E21\u0E27\u0E25 \u0E2A\u0E31\u0E21\u0E1E\u0E31\u0E19\u0E18\u0E4C\u0E01\u0E31\u0E1A\u0E1E\u0E25\u0E31\u0E07\u0E07\u0E32\u0E19\u0E22\u0E36\u0E14\u0E40\u0E2B\u0E19\u0E35\u0E48\u0E22\u0E27\u0E15\u0E32\u0E21\u0E2A\u0E21\u0E01\u0E32\u0E23 ${math("E = (\\Delta m)c^2")}`
+      explanationTh: `\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E19\u0E34\u0E27\u0E04\u0E25\u0E35\u0E2D\u0E2D\u0E19\u0E23\u0E27\u0E21\u0E15\u0E31\u0E27\u0E40\u0E1B\u0E47\u0E19\u0E19\u0E34\u0E27\u0E40\u0E04\u0E25\u0E35\u0E22\u0E2A \u0E08\u0E30\u0E1B\u0E25\u0E48\u0E2D\u0E22\u0E1E\u0E25\u0E31\u0E07\u0E07\u0E32\u0E19\u0E2D\u0E2D\u0E01\u0E21\u0E32\u0E40\u0E17\u0E48\u0E32\u0E01\u0E31\u0E1A\u0E1E\u0E25\u0E31\u0E07\u0E07\u0E32\u0E19\u0E17\u0E35\u0E48\u0E15\u0E49\u0E2D\u0E07\u0E43\u0E2B\u0E49\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E41\u0E22\u0E01\u0E19\u0E34\u0E27\u0E04\u0E25\u0E35\u0E2D\u0E2D\u0E19\u0E2D\u0E2D\u0E01\u0E08\u0E32\u0E01\u0E01\u0E31\u0E19 \u0E2A\u0E48\u0E27\u0E19\u0E02\u0E2D\u0E07\u0E21\u0E27\u0E25\u0E17\u0E35\u0E48\u0E41\u0E15\u0E01\u0E15\u0E48\u0E32\u0E07\u0E01\u0E31\u0E19\u0E19\u0E35\u0E49\u0E04\u0E37\u0E2D\u0E2A\u0E48\u0E27\u0E19\u0E1E\u0E23\u0E48\u0E2D\u0E07\u0E21\u0E27\u0E25 \u0E2A\u0E31\u0E21\u0E1E\u0E31\u0E19\u0E18\u0E4C\u0E01\u0E31\u0E1A\u0E1E\u0E25\u0E31\u0E07\u0E07\u0E32\u0E19\u0E22\u0E36\u0E14\u0E40\u0E2B\u0E19\u0E35\u0E48\u0E22\u0E27\u0E15\u0E32\u0E21\u0E2A\u0E21\u0E01\u0E32\u0E23 ${math("E = (\\Delta m)c^2")}`
     }),
     choiceTemplate({
       id: "C5",
@@ -2636,21 +2594,24 @@
       sourceTh: "\u0E15\u0E31\u0E27\u0E2D\u0E22\u0E48\u0E32\u0E07 20.3 \u0E01 \u0E2B\u0E19\u0E49\u0E32 128",
       equationId: "20.2b",
       decimals: 2,
+      standardDataChanged: true,
       stemOf: (item) => `\u0E08\u0E07\u0E2B\u0E32\u0E1E\u0E25\u0E31\u0E07\u0E07\u0E32\u0E19\u0E22\u0E36\u0E14\u0E40\u0E2B\u0E19\u0E35\u0E48\u0E22\u0E27\u0E15\u0E48\u0E2D\u0E19\u0E34\u0E27\u0E04\u0E25\u0E35\u0E2D\u0E2D\u0E19\u0E02\u0E2D\u0E07${namedNuclide(item)} \u0E0B\u0E36\u0E48\u0E07\u0E21\u0E35\u0E21\u0E27\u0E25\u0E2D\u0E30\u0E15\u0E2D\u0E21 ${formatMassU(item.atomicMassU)} u \u0E43\u0E19\u0E2B\u0E19\u0E48\u0E27\u0E22 MeV/nucleon`
     }),
     bindingEnergyTemplate({
       id: "N4",
-      standardNuclide: "U-238-EX",
+      standardNuclide: "U-238",
       pool: ["Cd-114", "W-182", "Au-197", "Pb-208", "Bi-209"],
       sourceTh: "\u0E41\u0E1A\u0E1A\u0E1D\u0E36\u0E01\u0E2B\u0E31\u0E14 20.1 \u0E02\u0E49\u0E2D 1 \u0E02 \u0E2B\u0E19\u0E49\u0E32 130",
-      decimals: 3
+      decimals: 3,
+      standardDataChanged: true
     }),
     numericTemplate({
       id: "N5",
       category: "calculation",
       part: "C",
+      tolerance: APP_CONFIG.atomicMassAnswerTolerance,
       standard: Object.freeze({ nuclide: "Ca-40" }),
-      // K-39 is left out: its mass defect is within 3% of that of Ca-40.
+      // K-39 is left out: its mass defect is close to that of Ca-40.
       grid: Object.freeze({ nuclide: ["Al-27", "Cl-35", "Mn-55", "Fe-56", "Kr-84"] }),
       check: ({ nuclide: nuclide2 }) => isBound(nuclide2),
       provenanceTh: provenance("\u0E41\u0E1A\u0E1A\u0E1D\u0E36\u0E01\u0E2B\u0E31\u0E14 20.1 \u0E02\u0E49\u0E2D 2 \u0E01 \u0E2B\u0E19\u0E49\u0E32 130"),
@@ -2676,13 +2637,12 @@
       part: "D",
       standard: Object.freeze({ nuclide: "He-4" }),
       grid: Object.freeze({ nuclide: ["Fe-56", "Kr-84", "Cd-110", "Cd-114"] }),
-      check: ({ nuclide: nuclide2 }) => nuclide2 in GIVEN_BINDING_DATA || isBound(nuclide2),
-      provenanceTh: ({ mode }) => mode === "standard" ? `${BOOK} \xB7 \u0E41\u0E1A\u0E1A\u0E1D\u0E36\u0E01\u0E2B\u0E31\u0E14 20.1 \u0E02\u0E49\u0E2D 4 \u0E2B\u0E19\u0E49\u0E32 130` : `\u0E14\u0E31\u0E14\u0E41\u0E1B\u0E25\u0E07\u0E08\u0E32\u0E01${BOOK} \xB7 \u0E41\u0E1A\u0E1A\u0E1D\u0E36\u0E01\u0E2B\u0E31\u0E14 20.1 \u0E02\u0E49\u0E2D 4 \u0E2B\u0E19\u0E49\u0E32 130 \u0E42\u0E14\u0E22\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19\u0E19\u0E34\u0E27\u0E40\u0E04\u0E25\u0E35\u0E22\u0E2A (\u0E04\u0E48\u0E32\u0E17\u0E35\u0E48\u0E01\u0E33\u0E2B\u0E19\u0E14\u0E04\u0E33\u0E19\u0E27\u0E13\u0E08\u0E32\u0E01\u0E21\u0E27\u0E25\u0E2D\u0E30\u0E15\u0E2D\u0E21\u0E43\u0E19\u0E2B\u0E19\u0E31\u0E07\u0E2A\u0E37\u0E2D\u0E40\u0E23\u0E35\u0E22\u0E19)`,
+      check: ({ nuclide: nuclide2 }) => isBound(nuclide2),
+      provenanceTh: ({ mode }) => mode === "standard" ? `${BOOK} \xB7 \u0E41\u0E1A\u0E1A\u0E1D\u0E36\u0E01\u0E2B\u0E31\u0E14 20.1 \u0E02\u0E49\u0E2D 4 \u0E2B\u0E19\u0E49\u0E32 130` : `\u0E14\u0E31\u0E14\u0E41\u0E1B\u0E25\u0E07\u0E08\u0E32\u0E01${BOOK} \xB7 \u0E41\u0E1A\u0E1A\u0E1D\u0E36\u0E01\u0E2B\u0E31\u0E14 20.1 \u0E02\u0E49\u0E2D 4 \u0E2B\u0E19\u0E49\u0E32 130 \u0E42\u0E14\u0E22\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19\u0E19\u0E34\u0E27\u0E40\u0E04\u0E25\u0E35\u0E22\u0E2A (\u0E04\u0E48\u0E32\u0E17\u0E35\u0E48\u0E01\u0E33\u0E2B\u0E19\u0E14\u0E04\u0E33\u0E19\u0E27\u0E13\u0E08\u0E32\u0E01\u0E21\u0E27\u0E25\u0E2D\u0E30\u0E15\u0E2D\u0E21\u0E02\u0E2D\u0E07 NIST)`,
       unitLabel: "u",
       build: ({ nuclide: nuclide2 }) => {
-        const given = GIVEN_BINDING_DATA[nuclide2];
-        const item = given ?? getNuclide(nuclide2);
-        const energyPerNucleon = given ? given.energyPerNucleonMeV : asPrinted(analyseNuclide(nuclide2).energyPerNucleon);
+        const { item, energyPerNucleon: computed } = analyseNuclide(nuclide2);
+        const energyPerNucleon = asPrinted(computed);
         const massDefect = massDefectFromBindingEnergyPerNucleon(energyPerNucleon, item.A);
         const energy = energyPerNucleon * item.A;
         return {
@@ -2702,7 +2662,7 @@
               }
             ],
             answerLatex: `\\Delta m \\approx ${formatLatexSignificant(massDefect, 3)}\\ \\text{u}`,
-            notes: []
+            notes: nuclide2 === "He-4" ? [STANDARD_DATA_NOTE2] : []
           }
         };
       }
@@ -2714,6 +2674,7 @@
       sourceTh: "\u0E41\u0E1A\u0E1A\u0E1D\u0E36\u0E01\u0E2B\u0E31\u0E14 20.1 \u0E02\u0E49\u0E2D 5 \u0E2B\u0E19\u0E49\u0E32 130",
       equationId: "20.2a",
       decimals: 2,
+      standardDataChanged: true,
       stemOf: (item) => `\u0E42\u0E1B\u0E23\u0E15\u0E2D\u0E19\u0E41\u0E15\u0E48\u0E25\u0E30\u0E2D\u0E19\u0E38\u0E20\u0E32\u0E04\u0E43\u0E19\u0E19\u0E34\u0E27\u0E40\u0E04\u0E25\u0E35\u0E22\u0E2A\u0E02\u0E2D\u0E07${namedNuclide(item)} \u0E16\u0E39\u0E01\u0E22\u0E36\u0E14\u0E40\u0E2B\u0E19\u0E35\u0E48\u0E22\u0E27\u0E44\u0E27\u0E49\u0E14\u0E49\u0E27\u0E22\u0E1E\u0E25\u0E31\u0E07\u0E07\u0E32\u0E19\u0E40\u0E09\u0E25\u0E35\u0E48\u0E22\u0E40\u0E17\u0E48\u0E32\u0E43\u0E14 \u0E43\u0E19\u0E2B\u0E19\u0E48\u0E27\u0E22 MeV/nucleon \u0E01\u0E33\u0E2B\u0E19\u0E14\u0E43\u0E2B\u0E49\u0E21\u0E27\u0E25\u0E2D\u0E30\u0E15\u0E2D\u0E21\u0E40\u0E17\u0E48\u0E32\u0E01\u0E31\u0E1A ${formatMassU(item.atomicMassU)} u`
     }),
     numericTemplate({
@@ -2723,7 +2684,7 @@
       standard: Object.freeze({ nuclide: "Ni-60" }),
       grid: Object.freeze({ nuclide: ["Cl-35", "K-39", "Ca-40", "Mn-55", "Kr-84"] }),
       check: ({ nuclide: nuclide2 }) => nuclide2 in GIVEN_BINDING_DATA || isBound(nuclide2),
-      provenanceTh: ({ mode }) => mode === "standard" ? `${BOOK} \xB7 \u0E1B\u0E31\u0E0D\u0E2B\u0E32\u0E17\u0E49\u0E32\u0E22\u0E1A\u0E17\u0E17\u0E35\u0E48 20 \u0E02\u0E49\u0E2D 2 \u0E2B\u0E19\u0E49\u0E32 213 (\u0E1C\u0E39\u0E49\u0E1E\u0E31\u0E12\u0E19\u0E32\u0E1B\u0E23\u0E31\u0E1A\u0E04\u0E33\u0E16\u0E32\u0E21\u0E2A\u0E38\u0E14\u0E17\u0E49\u0E32\u0E22\u0E43\u0E2B\u0E49\u0E15\u0E23\u0E27\u0E08\u0E04\u0E33\u0E15\u0E2D\u0E1A\u0E44\u0E14\u0E49)` : `\u0E14\u0E31\u0E14\u0E41\u0E1B\u0E25\u0E07\u0E08\u0E32\u0E01${BOOK} \xB7 \u0E1B\u0E31\u0E0D\u0E2B\u0E32\u0E17\u0E49\u0E32\u0E22\u0E1A\u0E17\u0E17\u0E35\u0E48 20 \u0E02\u0E49\u0E2D 2 \u0E2B\u0E19\u0E49\u0E32 213 \u0E42\u0E14\u0E22\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19\u0E19\u0E34\u0E27\u0E40\u0E04\u0E25\u0E35\u0E22\u0E2A (\u0E04\u0E48\u0E32\u0E17\u0E35\u0E48\u0E01\u0E33\u0E2B\u0E19\u0E14\u0E04\u0E33\u0E19\u0E27\u0E13\u0E08\u0E32\u0E01\u0E21\u0E27\u0E25\u0E2D\u0E30\u0E15\u0E2D\u0E21\u0E43\u0E19\u0E2B\u0E19\u0E31\u0E07\u0E2A\u0E37\u0E2D\u0E40\u0E23\u0E35\u0E22\u0E19)`,
+      provenanceTh: ({ mode }) => mode === "standard" ? `${BOOK} \xB7 \u0E1B\u0E31\u0E0D\u0E2B\u0E32\u0E17\u0E49\u0E32\u0E22\u0E1A\u0E17\u0E17\u0E35\u0E48 20 \u0E02\u0E49\u0E2D 2 \u0E2B\u0E19\u0E49\u0E32 213 (\u0E1C\u0E39\u0E49\u0E1E\u0E31\u0E12\u0E19\u0E32\u0E1B\u0E23\u0E31\u0E1A\u0E04\u0E33\u0E16\u0E32\u0E21\u0E2A\u0E38\u0E14\u0E17\u0E49\u0E32\u0E22\u0E43\u0E2B\u0E49\u0E15\u0E23\u0E27\u0E08\u0E04\u0E33\u0E15\u0E2D\u0E1A\u0E44\u0E14\u0E49)` : `\u0E14\u0E31\u0E14\u0E41\u0E1B\u0E25\u0E07\u0E08\u0E32\u0E01${BOOK} \xB7 \u0E1B\u0E31\u0E0D\u0E2B\u0E32\u0E17\u0E49\u0E32\u0E22\u0E1A\u0E17\u0E17\u0E35\u0E48 20 \u0E02\u0E49\u0E2D 2 \u0E2B\u0E19\u0E49\u0E32 213 \u0E42\u0E14\u0E22\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19\u0E19\u0E34\u0E27\u0E40\u0E04\u0E25\u0E35\u0E22\u0E2A (\u0E04\u0E48\u0E32\u0E17\u0E35\u0E48\u0E01\u0E33\u0E2B\u0E19\u0E14\u0E04\u0E33\u0E19\u0E27\u0E13\u0E08\u0E32\u0E01\u0E21\u0E27\u0E25\u0E2D\u0E30\u0E15\u0E2D\u0E21\u0E08\u0E32\u0E01 NIST)`,
       unitLabel: "u",
       build: ({ nuclide: nuclide2 }) => {
         const given = GIVEN_BINDING_DATA[nuclide2];
@@ -2761,6 +2722,7 @@
             ],
             answerLatex: `m_{\\text{atom}} = ${massLatex(atomicMass)}\\quad\\Rightarrow\\quad ${massLatex(below)}`,
             notes: [
+              ...nuclide2 === "Ni-60" ? [STANDARD_DATA_NOTE2] : [],
               {
                 kind: "info",
                 textTh: `\u0E15\u0E49\u0E2D\u0E07\u0E04\u0E34\u0E14\u0E40\u0E25\u0E02\u0E2D\u0E22\u0E48\u0E32\u0E07\u0E19\u0E49\u0E2D\u0E22 5 \u0E15\u0E33\u0E41\u0E2B\u0E19\u0E48\u0E07\u0E17\u0E28\u0E19\u0E34\u0E22\u0E21 \u0E40\u0E1E\u0E23\u0E32\u0E30\u0E21\u0E27\u0E25\u0E2D\u0E30\u0E15\u0E2D\u0E21\u0E15\u0E48\u0E32\u0E07\u0E08\u0E32\u0E01 ${A} u \u0E40\u0E1E\u0E35\u0E22\u0E07\u0E40\u0E25\u0E47\u0E01\u0E19\u0E49\u0E2D\u0E22`
@@ -2818,15 +2780,16 @@
       category: "application",
       part: "D",
       provenanceTh: `PART D \xB7 ${BOOK} \u0E41\u0E1A\u0E1A\u0E1D\u0E36\u0E01\u0E2B\u0E31\u0E14 20.1 \u0E02\u0E49\u0E2D 3 \u0E2B\u0E19\u0E49\u0E32 130`,
-      stemTh: `\u0E22\u0E39\u0E40\u0E23\u0E40\u0E19\u0E35\u0E22\u0E21-238 \u0E21\u0E35\u0E1E\u0E25\u0E31\u0E07\u0E07\u0E32\u0E19\u0E22\u0E36\u0E14\u0E40\u0E2B\u0E19\u0E35\u0E48\u0E22\u0E27 ${formatMeV(URANIUM.energy)} MeV \u0E2A\u0E48\u0E27\u0E19\u0E41\u0E04\u0E25\u0E40\u0E0B\u0E35\u0E22\u0E21-40 \u0E21\u0E35\u0E1E\u0E25\u0E31\u0E07\u0E07\u0E32\u0E19\u0E22\u0E36\u0E14\u0E40\u0E2B\u0E19\u0E35\u0E48\u0E22\u0E27 ${formatMeV(CALCIUM.energy)} MeV \u0E19\u0E34\u0E27\u0E40\u0E04\u0E25\u0E35\u0E22\u0E2A\u0E43\u0E14\u0E21\u0E35\u0E40\u0E2A\u0E16\u0E35\u0E22\u0E23\u0E20\u0E32\u0E1E\u0E21\u0E32\u0E01\u0E01\u0E27\u0E48\u0E32 \u0E40\u0E1E\u0E23\u0E32\u0E30\u0E40\u0E2B\u0E15\u0E38\u0E43\u0E14`,
+      stemTh: `\u0E22\u0E39\u0E40\u0E23\u0E40\u0E19\u0E35\u0E22\u0E21-238 \u0E21\u0E35\u0E1E\u0E25\u0E31\u0E07\u0E07\u0E32\u0E19\u0E22\u0E36\u0E14\u0E40\u0E2B\u0E19\u0E35\u0E48\u0E22\u0E27 ${formatMeV(URANIUM.energy)} MeV \u0E2A\u0E48\u0E27\u0E19\u0E41\u0E04\u0E25\u0E40\u0E0B\u0E35\u0E22\u0E21-40 \u0E21\u0E35\u0E1E\u0E25\u0E31\u0E07\u0E07\u0E32\u0E19\u0E22\u0E36\u0E14\u0E40\u0E2B\u0E19\u0E35\u0E48\u0E22\u0E27 ${formatMeV(CALCIUM.energy)} MeV \u0E02\u0E49\u0E2D\u0E43\u0E14\u0E15\u0E35\u0E04\u0E27\u0E32\u0E21\u0E1E\u0E25\u0E31\u0E07\u0E07\u0E32\u0E19\u0E22\u0E36\u0E14\u0E40\u0E2B\u0E19\u0E35\u0E48\u0E22\u0E27\u0E15\u0E48\u0E2D\u0E19\u0E34\u0E27\u0E04\u0E25\u0E35\u0E2D\u0E2D\u0E19\u0E02\u0E2D\u0E07\u0E17\u0E31\u0E49\u0E07\u0E2A\u0E2D\u0E07\u0E19\u0E34\u0E27\u0E40\u0E04\u0E25\u0E35\u0E22\u0E2A\u0E44\u0E14\u0E49\u0E16\u0E39\u0E01\u0E15\u0E49\u0E2D\u0E07`,
       options: [
         { id: "a", textTh: "\u0E22\u0E39\u0E40\u0E23\u0E40\u0E19\u0E35\u0E22\u0E21-238 \u0E40\u0E1E\u0E23\u0E32\u0E30\u0E21\u0E35\u0E1E\u0E25\u0E31\u0E07\u0E07\u0E32\u0E19\u0E22\u0E36\u0E14\u0E40\u0E2B\u0E19\u0E35\u0E48\u0E22\u0E27\u0E23\u0E27\u0E21\u0E21\u0E32\u0E01\u0E01\u0E27\u0E48\u0E32" },
         { id: "b", textTh: "\u0E22\u0E39\u0E40\u0E23\u0E40\u0E19\u0E35\u0E22\u0E21-238 \u0E40\u0E1E\u0E23\u0E32\u0E30\u0E21\u0E35\u0E08\u0E33\u0E19\u0E27\u0E19\u0E19\u0E34\u0E27\u0E15\u0E23\u0E2D\u0E19\u0E21\u0E32\u0E01\u0E01\u0E27\u0E48\u0E32" },
-        { id: "c", textTh: "\u0E41\u0E04\u0E25\u0E40\u0E0B\u0E35\u0E22\u0E21-40 \u0E40\u0E1E\u0E23\u0E32\u0E30\u0E21\u0E35\u0E1E\u0E25\u0E31\u0E07\u0E07\u0E32\u0E19\u0E22\u0E36\u0E14\u0E40\u0E2B\u0E19\u0E35\u0E48\u0E22\u0E27\u0E15\u0E48\u0E2D\u0E19\u0E34\u0E27\u0E04\u0E25\u0E35\u0E2D\u0E2D\u0E19\u0E21\u0E32\u0E01\u0E01\u0E27\u0E48\u0E32" },
-        { id: "d", textTh: "\u0E41\u0E04\u0E25\u0E40\u0E0B\u0E35\u0E22\u0E21-40 \u0E40\u0E1E\u0E23\u0E32\u0E30\u0E21\u0E35\u0E1E\u0E25\u0E31\u0E07\u0E07\u0E32\u0E19\u0E22\u0E36\u0E14\u0E40\u0E2B\u0E19\u0E35\u0E48\u0E22\u0E27\u0E23\u0E27\u0E21\u0E19\u0E49\u0E2D\u0E22\u0E01\u0E27\u0E48\u0E32" }
+        { id: "c", textTh: "\u0E19\u0E34\u0E27\u0E04\u0E25\u0E35\u0E2D\u0E2D\u0E19\u0E43\u0E19\u0E41\u0E04\u0E25\u0E40\u0E0B\u0E35\u0E22\u0E21-40 \u0E16\u0E39\u0E01\u0E22\u0E36\u0E14\u0E44\u0E27\u0E49\u0E41\u0E19\u0E48\u0E19\u0E01\u0E27\u0E48\u0E32\u0E42\u0E14\u0E22\u0E40\u0E09\u0E25\u0E35\u0E48\u0E22 \u0E41\u0E15\u0E48 E/A \u0E40\u0E1E\u0E35\u0E22\u0E07\u0E04\u0E48\u0E32\u0E40\u0E14\u0E35\u0E22\u0E27\u0E43\u0E0A\u0E49\u0E15\u0E31\u0E14\u0E2A\u0E34\u0E19\u0E01\u0E32\u0E23\u0E2A\u0E25\u0E32\u0E22\u0E44\u0E21\u0E48\u0E44\u0E14\u0E49" },
+        { id: "d", textTh: "\u0E41\u0E04\u0E25\u0E40\u0E0B\u0E35\u0E22\u0E21-40 \u0E15\u0E49\u0E2D\u0E07\u0E40\u0E2A\u0E16\u0E35\u0E22\u0E23\u0E40\u0E2A\u0E21\u0E2D \u0E40\u0E1E\u0E23\u0E32\u0E30\u0E21\u0E35\u0E1E\u0E25\u0E31\u0E07\u0E07\u0E32\u0E19\u0E22\u0E36\u0E14\u0E40\u0E2B\u0E19\u0E35\u0E48\u0E22\u0E27\u0E23\u0E27\u0E21\u0E19\u0E49\u0E2D\u0E22\u0E01\u0E27\u0E48\u0E32" }
       ],
       correctOptionId: "c",
-      explanationTh: `\u0E41\u0E04\u0E25\u0E40\u0E0B\u0E35\u0E22\u0E21-40 \u0E21\u0E35 E/A = ${formatMeV(CALCIUM.energy)}/40 = ${formatMeV(CALCIUM.energyPerNucleon)} MeV/nucleon \u0E21\u0E32\u0E01\u0E01\u0E27\u0E48\u0E32\u0E22\u0E39\u0E40\u0E23\u0E40\u0E19\u0E35\u0E22\u0E21-238 \u0E0B\u0E36\u0E48\u0E07\u0E21\u0E35 E/A = ${formatMeV(URANIUM.energy)}/238 = ${formatMeV(URANIUM.energyPerNucleon)} MeV/nucleon \u0E1E\u0E25\u0E31\u0E07\u0E07\u0E32\u0E19\u0E22\u0E36\u0E14\u0E40\u0E2B\u0E19\u0E35\u0E48\u0E22\u0E27\u0E23\u0E27\u0E21\u0E02\u0E2D\u0E07\u0E22\u0E39\u0E40\u0E23\u0E40\u0E19\u0E35\u0E22\u0E21-238 \u0E21\u0E32\u0E01\u0E01\u0E27\u0E48\u0E32\u0E40\u0E1E\u0E23\u0E32\u0E30\u0E21\u0E35\u0E19\u0E34\u0E27\u0E04\u0E25\u0E35\u0E2D\u0E2D\u0E19\u0E21\u0E32\u0E01\u0E01\u0E27\u0E48\u0E32 \u0E08\u0E36\u0E07\u0E43\u0E0A\u0E49\u0E40\u0E1B\u0E23\u0E35\u0E22\u0E1A\u0E40\u0E17\u0E35\u0E22\u0E1A\u0E40\u0E2A\u0E16\u0E35\u0E22\u0E23\u0E20\u0E32\u0E1E\u0E44\u0E21\u0E48\u0E44\u0E14\u0E49`
+      explanationTh: `\u0E41\u0E04\u0E25\u0E40\u0E0B\u0E35\u0E22\u0E21-40 \u0E21\u0E35 E/A = ${formatMeV(CALCIUM.energy)}/40 = ${formatMeV(CALCIUM.energyPerNucleon)} MeV/nucleon \u0E21\u0E32\u0E01\u0E01\u0E27\u0E48\u0E32\u0E22\u0E39\u0E40\u0E23\u0E40\u0E19\u0E35\u0E22\u0E21-238 \u0E0B\u0E36\u0E48\u0E07\u0E21\u0E35 E/A = ${formatMeV(URANIUM.energy)}/238 = ${formatMeV(URANIUM.energyPerNucleon)} MeV/nucleon E/A \u0E1A\u0E2D\u0E01\u0E27\u0E48\u0E32\u0E19\u0E34\u0E27\u0E04\u0E25\u0E35\u0E2D\u0E2D\u0E19\u0E41\u0E15\u0E48\u0E25\u0E30\u0E15\u0E31\u0E27\u0E16\u0E39\u0E01\u0E22\u0E36\u0E14\u0E44\u0E27\u0E49\u0E41\u0E19\u0E48\u0E19\u0E40\u0E1E\u0E35\u0E22\u0E07\u0E43\u0E14\u0E42\u0E14\u0E22\u0E40\u0E09\u0E25\u0E35\u0E48\u0E22 \u0E22\u0E39\u0E40\u0E23\u0E40\u0E19\u0E35\u0E22\u0E21-238 \u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19\u0E44\u0E1B\u0E40\u0E1B\u0E47\u0E19\u0E19\u0E34\u0E27\u0E40\u0E04\u0E25\u0E35\u0E22\u0E2A\u0E17\u0E35\u0E48\u0E22\u0E36\u0E14\u0E40\u0E2B\u0E19\u0E35\u0E48\u0E22\u0E27\u0E41\u0E19\u0E48\u0E19\u0E01\u0E27\u0E48\u0E32\u0E44\u0E14\u0E49 \u0E41\u0E15\u0E48 E/A \u0E44\u0E21\u0E48\u0E43\u0E0A\u0E48\u0E40\u0E01\u0E13\u0E11\u0E4C\u0E15\u0E31\u0E14\u0E2A\u0E34\u0E19\u0E40\u0E2A\u0E16\u0E35\u0E22\u0E23\u0E20\u0E32\u0E1E\u0E42\u0E14\u0E22\u0E15\u0E23\u0E07 \u0E19\u0E34\u0E27\u0E40\u0E04\u0E25\u0E35\u0E22\u0E2A\u0E08\u0E30\u0E2A\u0E25\u0E32\u0E22\u0E44\u0E14\u0E49\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E21\u0E27\u0E25\u0E23\u0E27\u0E21\u0E2B\u0E25\u0E31\u0E07\u0E01\u0E32\u0E23\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19\u0E41\u0E1B\u0E25\u0E07\u0E19\u0E49\u0E2D\u0E22\u0E01\u0E27\u0E48\u0E32\u0E21\u0E27\u0E25\u0E01\u0E48\u0E2D\u0E19\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19\u0E41\u0E1B\u0E25\u0E07 \u0E08\u0E36\u0E07\u0E21\u0E35\u0E1A\u0E32\u0E07\u0E19\u0E34\u0E27\u0E40\u0E04\u0E25\u0E35\u0E22\u0E2A\u0E17\u0E35\u0E48\u0E21\u0E35 E/A \u0E2A\u0E39\u0E07\u0E01\u0E27\u0E48\u0E32\u0E19\u0E34\u0E27\u0E40\u0E04\u0E25\u0E35\u0E22\u0E2A\u0E40\u0E2A\u0E16\u0E35\u0E22\u0E23\u0E41\u0E15\u0E48\u0E22\u0E31\u0E07\u0E2A\u0E25\u0E32\u0E22\u0E44\u0E14\u0E49 (\u0E14\u0E39\u0E15\u0E31\u0E27\u0E2D\u0E22\u0E48\u0E32\u0E07\u0E43\u0E19\u0E2B\u0E31\u0E27\u0E02\u0E49\u0E2D 20.2)`,
+      explanationSourceTh: "\u0E41\u0E2B\u0E25\u0E48\u0E07\u0E2D\u0E49\u0E32\u0E07\u0E2D\u0E34\u0E07 \xB7 NIST Atomic Weights and Isotopic Compositions \xB7 \u0E04\u0E33\u0E19\u0E27\u0E13\u0E14\u0E49\u0E27\u0E22 1 u = " + U_TO_MEV + " MeV"
     }),
     numericTemplate({
       id: "A3",
@@ -2842,19 +2805,19 @@
         const massKg = massDefect * U_TO_KG;
         const energy = bindingEnergyJoules(massDefect);
         const massKgLatex = `${formatLatexSignificant(massKg, 4)}\\ \\text{kg}`;
-        const speedLatex = `${formatLatexSignificant(SPEED_OF_LIGHT, 3)}\\ \\text{m/s}`;
+        const speedLatex = `${formatLatexSignificant(SPEED_OF_LIGHT, 4)}\\ \\text{m/s}`;
         return {
-          stemTh: `\u0E19\u0E34\u0E27\u0E40\u0E04\u0E25\u0E35\u0E22\u0E2A\u0E02\u0E2D\u0E07${namedNuclide(item)} \u0E21\u0E35\u0E2A\u0E48\u0E27\u0E19\u0E1E\u0E23\u0E48\u0E2D\u0E07\u0E21\u0E27\u0E25 ${formatMassU(massDefect)} u \u0E08\u0E07\u0E2B\u0E32\u0E1E\u0E25\u0E31\u0E07\u0E07\u0E32\u0E19\u0E22\u0E36\u0E14\u0E40\u0E2B\u0E19\u0E35\u0E48\u0E22\u0E27\u0E43\u0E19\u0E2B\u0E19\u0E48\u0E27\u0E22\u0E08\u0E39\u0E25 (\u0E01\u0E33\u0E2B\u0E19\u0E14\u0E43\u0E2B\u0E49 ${math(`1\\ \\text{u} = ${formatLatexSignificant(U_TO_KG, 3)}\\ \\text{kg}`)} \u0E41\u0E25\u0E30 ${math(`c = ${speedLatex}`)})`,
+          stemTh: `\u0E19\u0E34\u0E27\u0E40\u0E04\u0E25\u0E35\u0E22\u0E2A\u0E02\u0E2D\u0E07${namedNuclide(item)} \u0E21\u0E35\u0E2A\u0E48\u0E27\u0E19\u0E1E\u0E23\u0E48\u0E2D\u0E07\u0E21\u0E27\u0E25 ${formatMassU(massDefect)} u \u0E08\u0E07\u0E2B\u0E32\u0E1E\u0E25\u0E31\u0E07\u0E07\u0E32\u0E19\u0E22\u0E36\u0E14\u0E40\u0E2B\u0E19\u0E35\u0E48\u0E22\u0E27\u0E43\u0E19\u0E2B\u0E19\u0E48\u0E27\u0E22\u0E08\u0E39\u0E25 (\u0E01\u0E33\u0E2B\u0E19\u0E14\u0E43\u0E2B\u0E49 ${math(`1\\ \\text{u} = ${formatLatexSignificant(U_TO_KG, 7)}\\ \\text{kg}`)} \u0E41\u0E25\u0E30 ${math(`c = ${speedLatex}`)})`,
           expected: energy,
           decimals: 3,
           solution: {
             given: [
               `\\Delta m = ${massLatex(massDefect)}`,
-              `1\\ \\text{u} = ${formatLatexSignificant(U_TO_KG, 3)}\\ \\text{kg}`,
+              `1\\ \\text{u} = ${formatLatexSignificant(U_TO_KG, 7)}\\ \\text{kg}`,
               `c = ${speedLatex}`
             ],
             steps: [
-              { labelTh: "\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19\u0E2B\u0E19\u0E48\u0E27\u0E22\u0E2A\u0E48\u0E27\u0E19\u0E1E\u0E23\u0E48\u0E2D\u0E07\u0E21\u0E27\u0E25\u0E40\u0E1B\u0E47\u0E19\u0E01\u0E34\u0E42\u0E25\u0E01\u0E23\u0E31\u0E21", latex: `\\Delta m = (${formatMassU(massDefect)})(${formatLatexSignificant(U_TO_KG, 3)}\\ \\text{kg}) = ${massKgLatex}` },
+              { labelTh: "\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19\u0E2B\u0E19\u0E48\u0E27\u0E22\u0E2A\u0E48\u0E27\u0E19\u0E1E\u0E23\u0E48\u0E2D\u0E07\u0E21\u0E27\u0E25\u0E40\u0E1B\u0E47\u0E19\u0E01\u0E34\u0E42\u0E25\u0E01\u0E23\u0E31\u0E21", latex: `\\Delta m = (${formatMassU(massDefect)})(${formatLatexSignificant(U_TO_KG, 7)}\\ \\text{kg}) = ${massKgLatex}` },
               { labelTh: "\u0E1E\u0E25\u0E31\u0E07\u0E07\u0E32\u0E19\u0E22\u0E36\u0E14\u0E40\u0E2B\u0E19\u0E35\u0E48\u0E22\u0E27 \u0E15\u0E32\u0E21\u0E2A\u0E21\u0E01\u0E32\u0E23 (20.1a)", latex: `E = (\\Delta m)c^2 = (${massKgLatex})(${speedLatex})^2` },
               { labelTh: "\u0E15\u0E23\u0E27\u0E08\u0E2A\u0E2D\u0E1A\u0E2B\u0E19\u0E48\u0E27\u0E22", latex: "\\text{kg}\\cdot(\\text{m/s})^2 = \\text{J}" }
             ],
@@ -2883,6 +2846,7 @@
       id: "A5",
       category: "application",
       part: "D",
+      tolerance: APP_CONFIG.atomicMassAnswerTolerance,
       standard: Object.freeze({ heavy: "Cd-114", light: "K-39" }),
       grid: Object.freeze({ heavy: ["Kr-84", "Cd-110", "Ba-138", "W-182"], light: ["Al-27", "Cl-35", "Ca-40"] }),
       check: ({ heavy, light }) => isBound(heavy) && isBound(light),
@@ -2914,6 +2878,7 @@
             ],
             answerLatex: `\\dfrac{E_{\\text{${big.item.symbol}}}}{E_{\\text{${small.item.symbol}}}} \\approx ${formatLatexSignificant(ratio, 3)}`,
             notes: [
+              ...heavy === "Cd-114" && light === "K-39" ? [STANDARD_DATA_NOTE2] : [],
               {
                 kind: "info",
                 textTh: `\u0E1E\u0E25\u0E31\u0E07\u0E07\u0E32\u0E19\u0E22\u0E36\u0E14\u0E40\u0E2B\u0E19\u0E35\u0E48\u0E22\u0E27\u0E23\u0E27\u0E21\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E15\u0E32\u0E21\u0E08\u0E33\u0E19\u0E27\u0E19\u0E19\u0E34\u0E27\u0E04\u0E25\u0E35\u0E2D\u0E2D\u0E19 \u0E41\u0E15\u0E48\u0E04\u0E48\u0E32\u0E15\u0E48\u0E2D\u0E19\u0E34\u0E27\u0E04\u0E25\u0E35\u0E2D\u0E2D\u0E19\u0E43\u0E01\u0E25\u0E49\u0E40\u0E04\u0E35\u0E22\u0E07\u0E01\u0E31\u0E19 \u0E04\u0E37\u0E2D ${formatMeV(big.energyPerNucleon)} \u0E41\u0E25\u0E30 ${formatMeV(small.energyPerNucleon)} MeV/nucleon \u0E15\u0E32\u0E21\u0E25\u0E33\u0E14\u0E31\u0E1A`
@@ -2936,7 +2901,7 @@
   }
   function acceptsStandardAnswer(template, params) {
     if (template.keepStandardAnswer) return false;
-    return isWithinRelativeTolerance(standardAnswerOf(template), template.build(params).expected, APP_CONFIG.numericAnswerTolerance);
+    return isWithinRelativeTolerance(standardAnswerOf(template), template.build(params).expected, template.tolerance);
   }
   function generateRandomParams(template, studentNumber, seed) {
     const keys = Object.keys(template.grid);
@@ -2953,10 +2918,16 @@
     }
     throw new QuestionGenerationError(template.id, retries);
   }
-  var formatRangeLimit = (value) => formatSignificant(value, Math.max(3, String(Math.trunc(value)).length));
+  function formatRangeLimit(value, round) {
+    if (value === 0) return "0";
+    const digits = Math.max(5, Math.floor(Math.log10(Math.abs(value))) + 1);
+    const step = 10 ** (Math.floor(Math.log10(Math.abs(value))) - digits + 1);
+    return formatSignificant(round(value / step) * step, digits);
+  }
   function acceptedRangeText(expected, tolerance, unitLabel) {
-    const low = formatRangeLimit(expected * (1 - tolerance));
-    const high = formatRangeLimit(expected * (1 + tolerance));
+    if (tolerance === 0) return expected + " " + unitLabel;
+    const low = formatRangeLimit(expected - Math.abs(expected) * tolerance, Math.ceil);
+    const high = formatRangeLimit(expected + Math.abs(expected) * tolerance, Math.floor);
     return `${low} \u2013 ${high} ${unitLabel}`;
   }
   function buildQuestion(templateId, { mode, studentNumber, seed } = {}) {
@@ -2989,12 +2960,13 @@
         options: Object.freeze(options.map((option) => Object.freeze({ ...option }))),
         correctOptionId: template.correctOptionId,
         explanationTh: template.explanationTh,
+        ...template.explanationSourceTh && { explanationSourceTh: template.explanationSourceTh },
         params: Object.freeze({})
       });
     }
     const params = mode === "standard" ? { ...template.standard } : generateRandomParams(template, studentNumber, seed);
     const built = template.build(params);
-    const tolerance = APP_CONFIG.numericAnswerTolerance;
+    const { tolerance } = template;
     const decimals = built.decimals;
     return Object.freeze({
       ...base,
@@ -3359,7 +3331,7 @@
       const hint = el2(
         "p",
         "text-xs text-slate-600 leading-relaxed",
-        `\u0E15\u0E2D\u0E1A\u0E40\u0E1B\u0E47\u0E19\u0E15\u0E31\u0E27\u0E40\u0E25\u0E02\u0E43\u0E19\u0E2B\u0E19\u0E48\u0E27\u0E22 ${question.unitLabel} \u0E43\u0E0A\u0E49\u0E08\u0E38\u0E14\u0E40\u0E1B\u0E47\u0E19\u0E08\u0E38\u0E14\u0E17\u0E28\u0E19\u0E34\u0E22\u0E21 \u0E40\u0E0A\u0E48\u0E19 0.167 \u0E2B\u0E23\u0E37\u0E2D 7.94e-15 \u0E2B\u0E23\u0E37\u0E2D 7.94\xD710^-15 (\u0E22\u0E2D\u0E21\u0E23\u0E31\u0E1A\u0E04\u0E27\u0E32\u0E21\u0E04\u0E25\u0E32\u0E14\u0E40\u0E04\u0E25\u0E37\u0E48\u0E2D\u0E19\u0E44\u0E21\u0E48\u0E40\u0E01\u0E34\u0E19 \xB1${Math.round(question.tolerance * 100)}% \u0E08\u0E32\u0E01\u0E04\u0E48\u0E32\u0E17\u0E35\u0E48\u0E04\u0E33\u0E19\u0E27\u0E13\u0E44\u0E14\u0E49)`
+        `\u0E15\u0E2D\u0E1A\u0E40\u0E1B\u0E47\u0E19\u0E15\u0E31\u0E27\u0E40\u0E25\u0E02\u0E43\u0E19\u0E2B\u0E19\u0E48\u0E27\u0E22 ${question.unitLabel} \u0E43\u0E0A\u0E49\u0E08\u0E38\u0E14\u0E40\u0E1B\u0E47\u0E19\u0E08\u0E38\u0E14\u0E17\u0E28\u0E19\u0E34\u0E22\u0E21 \u0E40\u0E0A\u0E48\u0E19 0.167 \u0E2B\u0E23\u0E37\u0E2D 7.94e-15 \u0E2B\u0E23\u0E37\u0E2D 7.94\xD710^-15 ` + (question.tolerance === 0 ? "(\u0E04\u0E33\u0E15\u0E2D\u0E1A\u0E15\u0E49\u0E2D\u0E07\u0E15\u0E23\u0E07\u0E17\u0E38\u0E01\u0E2B\u0E25\u0E31\u0E01)" : `(\u0E22\u0E2D\u0E21\u0E23\u0E31\u0E1A\u0E04\u0E27\u0E32\u0E21\u0E04\u0E25\u0E32\u0E14\u0E40\u0E04\u0E25\u0E37\u0E48\u0E2D\u0E19\u0E44\u0E21\u0E48\u0E40\u0E01\u0E34\u0E19 \xB1${Math.round(question.tolerance * 100)}% \u0E08\u0E32\u0E01\u0E04\u0E48\u0E32\u0E17\u0E35\u0E48\u0E04\u0E33\u0E19\u0E27\u0E13\u0E44\u0E14\u0E49)`)
       );
       hint.id = `${idPrefix}-hint`;
       field.append(label, row, hint);
@@ -3401,6 +3373,7 @@
       );
       const why = el2("div", "rounded-xl bg-slate-50 border border-slate-200 px-4 py-2");
       why.append(el2("div", "text-xs font-bold text-slate-600", "\u0E40\u0E2B\u0E15\u0E38\u0E1C\u0E25"), el2("p", "text-sm text-slate-900 leading-relaxed", question.explanationTh));
+      if (question.explanationSourceTh) why.append(el2("p", "text-xs text-slate-600", question.explanationSourceTh));
       box.append(answer2, why);
       return box;
     }
@@ -3771,7 +3744,7 @@
   // src/application/timed-assessment.js
   var EXAM = APP_CONFIG.exam;
   var SECONDS = 1e3;
-  var SESSION_VERSION = 1;
+  var SESSION_VERSION = 2;
   var MAX_DATE_MS = 864e13;
   var EXAM_RULES = Object.freeze({
     id: "EXAM01",
@@ -3783,7 +3756,7 @@
     contentScopeTh: Object.freeze([
       "\u0E19\u0E34\u0E27\u0E04\u0E25\u0E35\u0E2D\u0E2D\u0E19\u0E41\u0E25\u0E30\u0E2A\u0E31\u0E0D\u0E25\u0E31\u0E01\u0E29\u0E13\u0E4C\u0E19\u0E34\u0E27\u0E40\u0E04\u0E25\u0E35\u0E22\u0E23\u0E4C A = Z + N",
       "\u0E41\u0E23\u0E07\u0E19\u0E34\u0E27\u0E40\u0E04\u0E25\u0E35\u0E22\u0E23\u0E4C \u0E41\u0E25\u0E30\u0E04\u0E27\u0E32\u0E21\u0E2A\u0E31\u0E21\u0E1E\u0E31\u0E19\u0E18\u0E4C\u0E02\u0E2D\u0E07 N \u0E01\u0E31\u0E1A Z",
-      "\u0E2A\u0E48\u0E27\u0E19\u0E1E\u0E23\u0E48\u0E2D\u0E07\u0E21\u0E27\u0E25\u0E41\u0E25\u0E30\u0E1E\u0E25\u0E31\u0E07\u0E07\u0E32\u0E19\u0E22\u0E36\u0E14\u0E40\u0E2B\u0E19\u0E35\u0E48\u0E22\u0E27 E = (\u0394m)(931.5 MeV/u)",
+      "\u0E2A\u0E48\u0E27\u0E19\u0E1E\u0E23\u0E48\u0E2D\u0E07\u0E21\u0E27\u0E25\u0E41\u0E25\u0E30\u0E1E\u0E25\u0E31\u0E07\u0E07\u0E32\u0E19\u0E22\u0E36\u0E14\u0E40\u0E2B\u0E19\u0E35\u0E48\u0E22\u0E27 E = (\u0394m)(931.494 MeV/u)",
       "\u0E1E\u0E25\u0E31\u0E07\u0E07\u0E32\u0E19\u0E22\u0E36\u0E14\u0E40\u0E2B\u0E19\u0E35\u0E48\u0E22\u0E27\u0E15\u0E48\u0E2D\u0E19\u0E34\u0E27\u0E04\u0E25\u0E35\u0E2D\u0E2D\u0E19\u0E01\u0E31\u0E1A\u0E40\u0E2A\u0E16\u0E35\u0E22\u0E23\u0E20\u0E32\u0E1E\u0E02\u0E2D\u0E07\u0E19\u0E34\u0E27\u0E40\u0E04\u0E25\u0E35\u0E22\u0E2A"
     ]),
     questionCount: EXAM.totalQuestions,
@@ -3797,7 +3770,8 @@
     calculationQuestions: ASSESSMENT_SETTINGS.examCalculationQuestions,
     conceptPercent: ASSESSMENT_SETTINGS.examConceptQuestions / EXAM.totalQuestions * 100,
     calculationPercent: ASSESSMENT_SETTINGS.examCalculationQuestions / EXAM.totalQuestions * 100,
-    tolerancePercent: EXAM.tolerancePercent
+    tolerancePercent: EXAM.tolerancePercent,
+    atomicMassTolerancePercent: APP_CONFIG.atomicMassAnswerTolerance * 100
   });
   var ASSESSMENT_STATUS = Object.freeze({
     IN_PROGRESS: "in-progress",
@@ -4046,7 +4020,7 @@
           pointsPerQuestion: EXAM_RULES.pointsPerQuestion,
           totalScore: EXAM_RULES.totalScore,
           timeLimitSeconds: EXAM_RULES.timeLimitSeconds,
-          numericalAnswerRule: { tolerance: APP_CONFIG.numericAnswerTolerance, unitRequired: false }
+          numericalAnswerRule: { unitRequired: false }
         },
         learner: {
           fullName: this.learner.fullName,
@@ -4506,7 +4480,8 @@
       calculationQuestions: EXAM_RULES.calculationQuestions,
       conceptPercent: EXAM_RULES.conceptPercent,
       calculationPercent: EXAM_RULES.calculationPercent,
-      tolerancePercent: EXAM_RULES.tolerancePercent
+      tolerancePercent: EXAM_RULES.tolerancePercent,
+      atomicMassTolerancePercent: EXAM_RULES.atomicMassTolerancePercent
     };
     host.querySelectorAll("[data-exam-rule]").forEach((node) => {
       const key = node.dataset.examRule;

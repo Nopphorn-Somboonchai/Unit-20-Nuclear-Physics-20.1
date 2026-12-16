@@ -8,7 +8,7 @@
  * Model (documented per Simulation-Standards.md)
  * ----------------------------------------------
  *  - Δm from equation 20.2a (m_p, m_n, m_e) or 20.2b (m_H, m_n) and the atomic mass in the textbook.
- *  - E = (Δm)(931.5 MeV/u) and, in joules, E = (Δm)c² with 1 u = 1.66 × 10^-27 kg, c = 3.00 × 10^8 m/s.
+ *  - E = (Δm)(931.494 MeV/u) and, in joules, E = (Δm)c² with 1 u = 1.660539 × 10^-27 kg, c = 2.998 × 10^8 m/s.
  *  - E/A = E divided by the number of nucleons.
  * Assumptions: the atom is neutral, so the electron masses cancel as the textbook explains (p.122).
  * Limits: only nuclides whose atomic mass is printed in the textbook can be chosen.
@@ -118,7 +118,7 @@ function buildSteps(item, equationId, values) {
       labelTh: 'พลังงานยึดเหนี่ยว ตามสมการ (20.1b) และ (20.1a)',
       latex: isBound
         ? `\\begin{aligned} E &= (${formatMassU(values.massDefect)}\\ \\text{u})(${U_TO_MEV}\\ \\text{MeV/u}) = ${energyLatex(values.energy)} \\\\ ` +
-          `E &= (${formatLatexSignificant(massKg, 3)}\\ \\text{kg})(${formatLatexSignificant(SPEED_OF_LIGHT, 3)}\\ \\text{m/s})^2 = ` +
+          `E &= (${formatLatexSignificant(massKg, 3)}\\ \\text{kg})(${formatLatexSignificant(SPEED_OF_LIGHT, 4)}\\ \\text{m/s})^2 = ` +
           `${scientificLatex(values.energyJoules, 3, '\\text{J}')} \\end{aligned}`
         : `E = (0\\ \\text{u})(${U_TO_MEV}\\ \\text{MeV/u}) = 0\\ \\text{MeV}`
     },

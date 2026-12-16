@@ -112,7 +112,7 @@
 | D-09 | ตัวอย่าง 20.3 เหล็ก-56: 0.528465 u → 8.79 MeV/nucleon | T หน้า 128 · คำนวณ |
 | D-10 | ตัวอย่าง 20.3 ยูเรเนียม-238: 1.934203 u → 7.57 MeV/nucleon | T หน้า 128–129 · คำนวณ |
 | D-11 | นิวเคลียสที่มี E/A มากอาจเสถียรหรือไม่เสถียรก็ได้ | T หน้า 129 · หัวข้อกล่องโดย DEV |
-| D-12 | U-238 7.57, He 6.82, N 7.47 MeV/nucleon | M บรรทัด 4408–4412 · ค่า He รอเจ้าของโครงการตัดสิน (O-01) |
+| D-12 | เปรียบเทียบ E/A ของ U-238, He-4 และ N-14 | D2 · มวล N-14 14.003074 u ที่เจ้าของโครงการอนุมัติเพิ่ม · [NIST Atomic Weights and Isotopic Compositions](https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ascii=ascii) |
 | D-13 | คำถามตรวจสอบความเข้าใจ 20.1 ข้อ 1–5 | T หน้า 129 |
 | D-14 | แนวคำตอบ ข้อ 1–5 | M บรรทัด 4428–4450 |
 | D-15 | รายการแหล่งอ้างอิงท้ายบทเรียน (หน้า 112–130, 209 และ 213) | DEV (บรรณานุกรม) |
@@ -134,7 +134,7 @@
 | S2-04 | Z = 20 แสดงเป็นเส้นแบ่ง ไม่จัดเข้าช่วงใด | DEV (แผน §7: หนังสือเรียนไม่ได้จัดค่านี้) |
 | S2-05 | คำแนะนำการอ่านภาพและข้อจำกัด | DEV |
 | I1-01 | จุด E/A 21 จุดที่คำนวณจากมวลอะตอม | มวลจาก T หน้า 116, 128, 130, 213 · คำนวณ |
-| I1-02 | จุดฮีเลียม-4 = 6.82 MeV/nucleon (สัญลักษณ์ต่างจากจุดอื่น) | T หน้า 130 (แบบฝึกหัด 20.1 ข้อ 4) |
+| I1-02 | จุด He-4 คำนวณได้ 7.07 MeV/nucleon | D2 และ O-01 · [NIST Atomic Weights and Isotopic Compositions](https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ascii=ascii) |
 | I1-03 | แถบเน้นช่วงเลขมวล 55–70 | T หน้า 127 |
 | I1-04 | ข้อความนิกเกิล-62 มีค่ามากที่สุด (ไม่มีจุดบนกราฟ) | T หน้า 127 |
 | I1-05 | เปรียบเทียบเหล็ก-56 กับยูเรเนียม-238 | T หน้า 128–129 · คำนวณ |
@@ -164,7 +164,7 @@
 | Q-N7 | Li-7 → E/A | T หน้า 130 (แบบฝึกหัด 20.1 ข้อ 5) |
 | Q-N8 | Ni-60 จาก E = 526.80 MeV | T หน้า 213 (ปัญหาข้อ 2) · คำถามสุดท้ายปรับโดย DEV |
 | Q-A1 | พลังงานแกมมาต่ำสุดที่แยกดิวเทอรอน | T หน้า 119–122 · ข้อความโจทย์โดย DEV |
-| Q-A2 | U-238 กับ Ca-40 ชนิดใดเสถียรกว่า | T หน้า 130 (แบบฝึกหัด 20.1 ข้อ 3) |
+| Q-A2 | แปลความหมายของ E/A ใน U-238 และ Ca-40 กับเงื่อนไขการสลาย | T-04 · ดัดแปลงจาก T หน้า 130 ข้อ 3 |
 | Q-A3 | C-12 → E หน่วยจูล | T หน้า 123–124 |
 | Q-A4 | ช่วงเลขมวลที่มี E/A มากที่สุด | T หน้า 127 |
 | Q-A5 | K-39 กับ Cd-114 | มวลจาก T หน้า 213 (ปัญหาข้อ 1) · การเปรียบเทียบโดย DEV |
@@ -188,3 +188,13 @@
 - มวลอะตอมของฮีเลียม-4 ในหัวข้อ 20.3 (4.002602 u หน้า 173) ซึ่งให้ E/A 7.07 MeV/nucleon ดู O-01 ใน [PROJECT_STATE.md](PROJECT_STATE.md)
 - เนื้อหาของหัวข้อ 20.2–20.5 นอกจากชื่อหัวข้อและแนวโน้มการสลายใน B-17
 - ค่า Δm ของ K-39 จากเฉลยในคู่มือ (0.347834 u) ดู R1-D01 ใน [PROJECT_STATE.md](PROJECT_STATE.md)
+
+## R1-POLISH · แหล่งที่มาของข้อมูลและข้อความที่แก้
+
+| รายการ | จุดใช้ | แหล่งอ้างอิง |
+| :-- | :-- | :-- |
+| T-03 | PART A A-11, การค้นพบนีออนและดิวเทอเรียม | [FRIB Discovery of Nuclides Project](https://frib.msu.edu/public-engagement/learning-resources-and-programs/brief-history-of-rare-isotopes/discovery-of-isotopes) · [Discovery of isotopes with Z ≤ 10](https://www.sciencedirect.com/science/article/pii/S0092640X1100057X) · [NIST การค้นพบในปี 1931](https://www.nist.gov/news-events/news/2008/11/nist-columbia-honored-1931-discovery-heavy-hydrogen) · [OSTI ประวัติและรายงานการค้นพบ](https://www.osti.gov/servlets/purl/7110296#page=6) |
+| T-04 | PART D ข้อ 5 และ Q-A2, E/A ใน U-238 และ Ca-40 | [NIST Atomic Weights and Isotopic Compositions](https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ascii=ascii) · คำนวณด้วย 931.494 MeV/u |
+| D1 | มวลอนุภาคและตัวแปลงหน่วยในทั้งเว็บ | [NIST CODATA 2022](https://physics.nist.gov/cuu/pdf/all.pdf) · มวล H-1 จาก [NIST Atomic Weights and Isotopic Compositions](https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ascii=ascii) |
+| D2 | มวลอะตอมในตาราง ตัวอย่าง ตัวสำรวจและโจทย์ | [NIST Atomic Weights and Isotopic Compositions](https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ascii=ascii) · ความชุกในตาราง 20.1 จาก T หน้า 116 |
+| D3 | N6 He-4, N8 Ni-60, ข้อมูล Mg-24 | [NIST Atomic Weights and Isotopic Compositions](https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ascii=ascii) · Mg-24 ใช้ค่าในโจทย์ T หน้า 213 ข้อ 3 ซึ่งตรงกับ NIST ที่ความละเอียด 2 ตำแหน่ง |

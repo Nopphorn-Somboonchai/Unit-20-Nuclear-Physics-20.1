@@ -40,7 +40,8 @@ export const APP_CONFIG = {
   // --- P03 baseline values (Practice / Timed Exam), Owner-approved in P01 and used since P03. ---
   minRollNumber: 1,
   maxRollNumber: 40,
-  numericAnswerTolerance: 0.03, // ±3% tolerance
+  numericAnswerTolerance: 0.03,
+  atomicMassAnswerTolerance: 0.01,
 
   exam: {
     durationMinutes: 15,

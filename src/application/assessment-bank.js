@@ -26,9 +26,9 @@
  *             seed B: for the k-th parameter with allowed values g[0..N-1],
  *                 index = (floor(u·N) + R·s_k) mod N,   u = seeded uniform(0,1) from B and the question id,
  *             s_k = 1, 2, 3, 5 for k = 0, 1, 2, 3. Multiple-choice options are shuffled with the same seed.
- *             The grids hold only nuclides whose atomic mass is printed in the textbook, so random
+ *             The grids hold only nuclides with an approved atomic mass, so random
  *             mode never invents a mass or an energy. They leave out the textbook's own nuclide and
- *             any nuclide whose answer lies within the ±3% band of the textbook answer: the textbook
+ *             any nuclide whose answer lies within the grading band of the textbook answer: the textbook
  *             answer is never accepted in random mode. The generator also rejects such a candidate as
  *             a safety net.
  *   Both are reproducible: the same (mode, R, B) always builds the same paper, so the displayed
@@ -39,7 +39,7 @@
  * `QuestionGenerationError`; a question is never shown half-generated and a generation failure is
  * never scored as a wrong answer.
  *
- * Numeric answers use a relative tolerance of ±3% (APP_CONFIG.numericAnswerTolerance). Multiple
+ * Numeric answers use ±1% for calculations from atomic masses and ±3% for other inputs. Multiple
  * choice questions are exact. The unit of a numeric answer is fixed by the question and printed next
  * to the answer box, so the learner types the number only. N8 asks how far the atomic mass lies below
  * A u instead of the atomic mass itself: ±3% of 59.93 u would accept the mass number 60 as an answer.
@@ -200,20 +200,22 @@ function choiceTemplate(def) {
 
 /** Numeric template. `grid` lists the allowed values of each random parameter. */
 function numericTemplate(def) {
-  return Object.freeze({ type: 'numeric', kind: 'calculation', ...def });
+  return Object.freeze({ type: 'numeric', kind: 'calculation', tolerance: APP_CONFIG.numericAnswerTolerance, ...def });
 }
 
+const STANDARD_DATA_NOTE = Object.freeze({ kind: 'info', textTh: 'ค่านี้ใช้ข้อมูลมาตรฐาน (NIST/CODATA) จึงต่างจากหนังสือเรียนเล็กน้อย' });
 const BOOK = 'หนังสือเรียน สสวท. ฟิสิกส์ เล่ม 6';
 
 /** Provenance of a numeric question: its source, and the fact that random mode changes the nuclide. */
 const provenance = (sourceTh) => ({ mode }) => (mode === 'standard'
   ? `${BOOK} · ${sourceTh}`
-  : `ดัดแปลงจาก${BOOK} · ${sourceTh} โดยเปลี่ยนนิวเคลียส (มวลอะตอมจากหนังสือเรียน)`);
+  : `ดัดแปลงจาก${BOOK} · ${sourceTh} โดยเปลี่ยนนิวเคลียส (มวลอะตอมจาก NIST)`);
 
 /** "Find the binding energy in MeV" with equation 20.2a (N1, N2, N4). */
-function bindingEnergyTemplate({ id, standardNuclide, pool, sourceTh, decimals }) {
+function bindingEnergyTemplate({ id, standardNuclide, pool, sourceTh, decimals, standardDataChanged = false }) {
   return numericTemplate({
     id, category: 'calculation', part: 'C',
+    tolerance: APP_CONFIG.atomicMassAnswerTolerance,
     standard: Object.freeze({ nuclide: standardNuclide }),
     grid: Object.freeze({ nuclide: pool }),
     check: ({ nuclide }) => isBound(nuclide),
@@ -231,7 +233,7 @@ function bindingEnergyTemplate({ id, standardNuclide, pool, sourceTh, decimals }
           given,
           steps: [...steps, energyStep(massDefect, energy)],
           answerLatex: `E = ${energyLatex(energy, decimals)}`,
-          notes: []
+          notes: standardDataChanged && nuclide === standardNuclide ? [STANDARD_DATA_NOTE] : []
         }
       };
     }
@@ -239,9 +241,10 @@ function bindingEnergyTemplate({ id, standardNuclide, pool, sourceTh, decimals }
 }
 
 /** "Find the binding energy per nucleon" with either equation (N3, N7). */
-function perNucleonTemplate({ id, standardNuclide, pool, sourceTh, equationId, stemOf, decimals }) {
+function perNucleonTemplate({ id, standardNuclide, pool, sourceTh, equationId, stemOf, decimals, standardDataChanged = false }) {
   return numericTemplate({
     id, category: 'calculation', part: 'D',
+    tolerance: APP_CONFIG.atomicMassAnswerTolerance,
     standard: Object.freeze({ nuclide: standardNuclide }),
     grid: Object.freeze({ nuclide: pool }),
     check: ({ nuclide }) => isBound(nuclide),
@@ -257,7 +260,7 @@ function perNucleonTemplate({ id, standardNuclide, pool, sourceTh, equationId, s
           given,
           steps: [...steps, energyStep(massDefect, energy), perNucleonStep(energy, item.A, energyPerNucleon)],
           answerLatex: `\\dfrac{E}{A} = ${perNucleonLatex(energyPerNucleon, decimals)}`,
-          notes: []
+          notes: standardDataChanged && nuclide === standardNuclide ? [STANDARD_DATA_NOTE] : []
         }
       };
     }
@@ -265,7 +268,7 @@ function perNucleonTemplate({ id, standardNuclide, pool, sourceTh, equationId, s
 }
 
 /** The two nuclides of exercise 20.1 item 3 (A2), calculated once. */
-const URANIUM = analyseNuclide('U-238-EX');
+const URANIUM = analyseNuclide('U-238');
 const CALCIUM = analyseNuclide('Ca-40');
 
 const TEMPLATES = Object.freeze([
@@ -327,7 +330,7 @@ const TEMPLATES = Object.freeze([
     ],
     correctOptionId: 'd',
     explanationTh:
-      'มวลของนิวเคลียสน้อยกว่ามวลรวมของนิวคลีออน เพราะการที่นิวคลีออนมารวมกันในนิวเคลียสต้องมีการเปลี่ยนมวลบางส่วนเป็นพลังงานสำหรับยึดเหนี่ยว ' +
+      'เมื่อนิวคลีออนรวมตัวเป็นนิวเคลียส จะปล่อยพลังงานออกมาเท่ากับพลังงานที่ต้องให้เพื่อแยกนิวคลีออนออกจากกัน ' +
       `ส่วนของมวลที่แตกต่างกันนี้คือส่วนพร่องมวล สัมพันธ์กับพลังงานยึดเหนี่ยวตามสมการ ${math('E = (\\Delta m)c^2')}`
   }),
   choiceTemplate({
@@ -389,18 +392,19 @@ const TEMPLATES = Object.freeze([
   }),
   perNucleonTemplate({
     id: 'N3', standardNuclide: 'Fe-56', pool: ['O-16', 'Al-27', 'Ba-138', 'W-182', 'Au-197', 'Pb-208', 'Bi-209'],
-    sourceTh: 'ตัวอย่าง 20.3 ก หน้า 128', equationId: '20.2b', decimals: 2,
+    sourceTh: 'ตัวอย่าง 20.3 ก หน้า 128', equationId: '20.2b', decimals: 2, standardDataChanged: true,
     stemOf: (item) =>
       `จงหาพลังงานยึดเหนี่ยวต่อนิวคลีออนของ${namedNuclide(item)} ซึ่งมีมวลอะตอม ${formatMassU(item.atomicMassU)} u ในหน่วย MeV/nucleon`
   }),
   bindingEnergyTemplate({
-    id: 'N4', standardNuclide: 'U-238-EX', pool: ['Cd-114', 'W-182', 'Au-197', 'Pb-208', 'Bi-209'],
-    sourceTh: 'แบบฝึกหัด 20.1 ข้อ 1 ข หน้า 130', decimals: 3
+    id: 'N4', standardNuclide: 'U-238', pool: ['Cd-114', 'W-182', 'Au-197', 'Pb-208', 'Bi-209'],
+    sourceTh: 'แบบฝึกหัด 20.1 ข้อ 1 ข หน้า 130', decimals: 3, standardDataChanged: true
   }),
   numericTemplate({
     id: 'N5', category: 'calculation', part: 'C',
+    tolerance: APP_CONFIG.atomicMassAnswerTolerance,
     standard: Object.freeze({ nuclide: 'Ca-40' }),
-    // K-39 is left out: its mass defect is within 3% of that of Ca-40.
+    // K-39 is left out: its mass defect is close to that of Ca-40.
     grid: Object.freeze({ nuclide: ['Al-27', 'Cl-35', 'Mn-55', 'Fe-56', 'Kr-84'] }),
     check: ({ nuclide }) => isBound(nuclide),
     provenanceTh: provenance('แบบฝึกหัด 20.1 ข้อ 2 ก หน้า 130'),
@@ -425,16 +429,14 @@ const TEMPLATES = Object.freeze([
     id: 'N6', category: 'calculation', part: 'D',
     standard: Object.freeze({ nuclide: 'He-4' }),
     grid: Object.freeze({ nuclide: ['Fe-56', 'Kr-84', 'Cd-110', 'Cd-114'] }),
-    check: ({ nuclide }) => nuclide in GIVEN_BINDING_DATA || isBound(nuclide),
+    check: ({ nuclide }) => isBound(nuclide),
     provenanceTh: ({ mode }) => (mode === 'standard'
       ? `${BOOK} · แบบฝึกหัด 20.1 ข้อ 4 หน้า 130`
-      : `ดัดแปลงจาก${BOOK} · แบบฝึกหัด 20.1 ข้อ 4 หน้า 130 โดยเปลี่ยนนิวเคลียส (ค่าที่กำหนดคำนวณจากมวลอะตอมในหนังสือเรียน)`),
+      : `ดัดแปลงจาก${BOOK} · แบบฝึกหัด 20.1 ข้อ 4 หน้า 130 โดยเปลี่ยนนิวเคลียส (ค่าที่กำหนดคำนวณจากมวลอะตอมของ NIST)`),
     unitLabel: 'u',
     build: ({ nuclide }) => {
-      // Helium-4 is given by the textbook; the others are calculated and used as printed.
-      const given = GIVEN_BINDING_DATA[nuclide];
-      const item = given ?? getNuclide(nuclide);
-      const energyPerNucleon = given ? given.energyPerNucleonMeV : asPrinted(analyseNuclide(nuclide).energyPerNucleon);
+      const { item, energyPerNucleon: computed } = analyseNuclide(nuclide);
+      const energyPerNucleon = asPrinted(computed);
       const massDefect = massDefectFromBindingEnergyPerNucleon(energyPerNucleon, item.A);
       const energy = energyPerNucleon * item.A;
       return {
@@ -456,14 +458,14 @@ const TEMPLATES = Object.freeze([
             }
           ],
           answerLatex: `\\Delta m \\approx ${formatLatexSignificant(massDefect, 3)}\\ \\text{u}`,
-          notes: []
+          notes: nuclide === 'He-4' ? [STANDARD_DATA_NOTE] : []
         }
       };
     }
   }),
   perNucleonTemplate({
     id: 'N7', standardNuclide: 'Li-7', pool: ['H-2', 'C-12', 'C-13', 'O-17'],
-    sourceTh: 'แบบฝึกหัด 20.1 ข้อ 5 หน้า 130', equationId: '20.2a', decimals: 2,
+    sourceTh: 'แบบฝึกหัด 20.1 ข้อ 5 หน้า 130', equationId: '20.2a', decimals: 2, standardDataChanged: true,
     stemOf: (item) =>
       `โปรตอนแต่ละอนุภาคในนิวเคลียสของ${namedNuclide(item)} ถูกยึดเหนี่ยวไว้ด้วยพลังงานเฉลี่ยเท่าใด ในหน่วย MeV/nucleon ` +
       `กำหนดให้มวลอะตอมเท่ากับ ${formatMassU(item.atomicMassU)} u`
@@ -475,7 +477,7 @@ const TEMPLATES = Object.freeze([
     check: ({ nuclide }) => nuclide in GIVEN_BINDING_DATA || isBound(nuclide),
     provenanceTh: ({ mode }) => (mode === 'standard'
       ? `${BOOK} · ปัญหาท้ายบทที่ 20 ข้อ 2 หน้า 213 (ผู้พัฒนาปรับคำถามสุดท้ายให้ตรวจคำตอบได้)`
-      : `ดัดแปลงจาก${BOOK} · ปัญหาท้ายบทที่ 20 ข้อ 2 หน้า 213 โดยเปลี่ยนนิวเคลียส (ค่าที่กำหนดคำนวณจากมวลอะตอมในหนังสือเรียน)`),
+      : `ดัดแปลงจาก${BOOK} · ปัญหาท้ายบทที่ 20 ข้อ 2 หน้า 213 โดยเปลี่ยนนิวเคลียส (ค่าที่กำหนดคำนวณจากมวลอะตอมจาก NIST)`),
     unitLabel: 'u',
     build: ({ nuclide }) => {
       const given = GIVEN_BINDING_DATA[nuclide];
@@ -515,6 +517,7 @@ const TEMPLATES = Object.freeze([
           ],
           answerLatex: `m_{\\text{atom}} = ${massLatex(atomicMass)}\\quad\\Rightarrow\\quad ${massLatex(below)}`,
           notes: [
+            ...(nuclide === 'Ni-60' ? [STANDARD_DATA_NOTE] : []),
             {
               kind: 'info',
               textTh: `ต้องคิดเลขอย่างน้อย 5 ตำแหน่งทศนิยม เพราะมวลอะตอมต่างจาก ${A} u เพียงเล็กน้อย`
@@ -577,18 +580,19 @@ const TEMPLATES = Object.freeze([
     provenanceTh: `PART D · ${BOOK} แบบฝึกหัด 20.1 ข้อ 3 หน้า 130`,
     stemTh:
       `ยูเรเนียม-238 มีพลังงานยึดเหนี่ยว ${formatMeV(URANIUM.energy)} MeV ส่วนแคลเซียม-40 มีพลังงานยึดเหนี่ยว ${formatMeV(CALCIUM.energy)} MeV ` +
-      'นิวเคลียสใดมีเสถียรภาพมากกว่า เพราะเหตุใด',
+      'ข้อใดตีความพลังงานยึดเหนี่ยวต่อนิวคลีออนของทั้งสองนิวเคลียสได้ถูกต้อง',
     options: [
       { id: 'a', textTh: 'ยูเรเนียม-238 เพราะมีพลังงานยึดเหนี่ยวรวมมากกว่า' },
       { id: 'b', textTh: 'ยูเรเนียม-238 เพราะมีจำนวนนิวตรอนมากกว่า' },
-      { id: 'c', textTh: 'แคลเซียม-40 เพราะมีพลังงานยึดเหนี่ยวต่อนิวคลีออนมากกว่า' },
-      { id: 'd', textTh: 'แคลเซียม-40 เพราะมีพลังงานยึดเหนี่ยวรวมน้อยกว่า' }
+      { id: 'c', textTh: 'นิวคลีออนในแคลเซียม-40 ถูกยึดไว้แน่นกว่าโดยเฉลี่ย แต่ E/A เพียงค่าเดียวใช้ตัดสินการสลายไม่ได้' },
+      { id: 'd', textTh: 'แคลเซียม-40 ต้องเสถียรเสมอ เพราะมีพลังงานยึดเหนี่ยวรวมน้อยกว่า' }
     ],
     correctOptionId: 'c',
     explanationTh:
       `แคลเซียม-40 มี E/A = ${formatMeV(CALCIUM.energy)}/40 = ${formatMeV(CALCIUM.energyPerNucleon)} MeV/nucleon ` +
       `มากกว่ายูเรเนียม-238 ซึ่งมี E/A = ${formatMeV(URANIUM.energy)}/238 = ${formatMeV(URANIUM.energyPerNucleon)} MeV/nucleon ` +
-      'พลังงานยึดเหนี่ยวรวมของยูเรเนียม-238 มากกว่าเพราะมีนิวคลีออนมากกว่า จึงใช้เปรียบเทียบเสถียรภาพไม่ได้'
+      'E/A บอกว่านิวคลีออนแต่ละตัวถูกยึดไว้แน่นเพียงใดโดยเฉลี่ย ยูเรเนียม-238 สามารถเปลี่ยนไปเป็นนิวเคลียสที่ยึดเหนี่ยวแน่นกว่าได้ แต่ E/A ไม่ใช่เกณฑ์ตัดสินเสถียรภาพโดยตรง นิวเคลียสจะสลายได้เมื่อมวลรวมหลังการเปลี่ยนแปลงน้อยกว่ามวลก่อนเปลี่ยนแปลง จึงมีบางนิวเคลียสที่มี E/A สูงกว่านิวเคลียสเสถียรแต่ยังสลายได้ (ดูตัวอย่างในหัวข้อ 20.2)',
+    explanationSourceTh: 'แหล่งอ้างอิง · NIST Atomic Weights and Isotopic Compositions · คำนวณด้วย 1 u = ' + U_TO_MEV + ' MeV'
   }),
   numericTemplate({
     id: 'A3', category: 'application', part: 'C',
@@ -602,21 +606,21 @@ const TEMPLATES = Object.freeze([
       const massKg = massDefect * U_TO_KG;
       const energy = bindingEnergyJoules(massDefect);
       const massKgLatex = `${formatLatexSignificant(massKg, 4)}\\ \\text{kg}`;
-      const speedLatex = `${formatLatexSignificant(SPEED_OF_LIGHT, 3)}\\ \\text{m/s}`;
+      const speedLatex = `${formatLatexSignificant(SPEED_OF_LIGHT, 4)}\\ \\text{m/s}`;
       return {
         stemTh:
           `นิวเคลียสของ${namedNuclide(item)} มีส่วนพร่องมวล ${formatMassU(massDefect)} u จงหาพลังงานยึดเหนี่ยวในหน่วยจูล ` +
-          `(กำหนดให้ ${math(`1\\ \\text{u} = ${formatLatexSignificant(U_TO_KG, 3)}\\ \\text{kg}`)} และ ${math(`c = ${speedLatex}`)})`,
+          `(กำหนดให้ ${math(`1\\ \\text{u} = ${formatLatexSignificant(U_TO_KG, 7)}\\ \\text{kg}`)} และ ${math(`c = ${speedLatex}`)})`,
         expected: energy,
         decimals: 3,
         solution: {
           given: [
             `\\Delta m = ${massLatex(massDefect)}`,
-            `1\\ \\text{u} = ${formatLatexSignificant(U_TO_KG, 3)}\\ \\text{kg}`,
+            `1\\ \\text{u} = ${formatLatexSignificant(U_TO_KG, 7)}\\ \\text{kg}`,
             `c = ${speedLatex}`
           ],
           steps: [
-            { labelTh: 'เปลี่ยนหน่วยส่วนพร่องมวลเป็นกิโลกรัม', latex: `\\Delta m = (${formatMassU(massDefect)})(${formatLatexSignificant(U_TO_KG, 3)}\\ \\text{kg}) = ${massKgLatex}` },
+            { labelTh: 'เปลี่ยนหน่วยส่วนพร่องมวลเป็นกิโลกรัม', latex: `\\Delta m = (${formatMassU(massDefect)})(${formatLatexSignificant(U_TO_KG, 7)}\\ \\text{kg}) = ${massKgLatex}` },
             { labelTh: 'พลังงานยึดเหนี่ยว ตามสมการ (20.1a)', latex: `E = (\\Delta m)c^2 = (${massKgLatex})(${speedLatex})^2` },
             { labelTh: 'ตรวจสอบหน่วย', latex: '\\text{kg}\\cdot(\\text{m/s})^2 = \\text{J}' }
           ],
@@ -643,6 +647,7 @@ const TEMPLATES = Object.freeze([
   }),
   numericTemplate({
     id: 'A5', category: 'application', part: 'D',
+    tolerance: APP_CONFIG.atomicMassAnswerTolerance,
     standard: Object.freeze({ heavy: 'Cd-114', light: 'K-39' }),
     grid: Object.freeze({ heavy: ['Kr-84', 'Cd-110', 'Ba-138', 'W-182'], light: ['Al-27', 'Cl-35', 'Ca-40'] }),
     check: ({ heavy, light }) => isBound(heavy) && isBound(light),
@@ -677,6 +682,7 @@ const TEMPLATES = Object.freeze([
           ],
           answerLatex: `\\dfrac{E_{\\text{${big.item.symbol}}}}{E_{\\text{${small.item.symbol}}}} \\approx ${formatLatexSignificant(ratio, 3)}`,
           notes: [
+            ...(heavy === 'Cd-114' && light === 'K-39' ? [STANDARD_DATA_NOTE] : []),
             {
               kind: 'info',
               textTh:
@@ -736,7 +742,7 @@ function standardAnswerOf(template) {
 /** True when the textbook answer would be accepted for these random parameters (it could be passed by memory). */
 function acceptsStandardAnswer(template, params) {
   if (template.keepStandardAnswer) return false;
-  return isWithinRelativeTolerance(standardAnswerOf(template), template.build(params).expected, APP_CONFIG.numericAnswerTolerance);
+  return isWithinRelativeTolerance(standardAnswerOf(template), template.build(params).expected, template.tolerance);
 }
 
 /**
@@ -763,16 +769,18 @@ function generateRandomParams(template, studentNumber, seed) {
   throw new QuestionGenerationError(template.id, retries);
 }
 
-/**
- * Three significant figures, or every digit before the decimal point when there are more: three
- * figures would print the limit 1856 as "1860", a value that the ±3% check rejects.
- */
-const formatRangeLimit = (value) => formatSignificant(value, Math.max(3, String(Math.trunc(value)).length));
+/** Round inwards so both displayed limits are accepted, including in scientific notation. */
+function formatRangeLimit(value, round) {
+  if (value === 0) return '0';
+  const digits = Math.max(5, Math.floor(Math.log10(Math.abs(value))) + 1);
+  const step = 10 ** (Math.floor(Math.log10(Math.abs(value))) - digits + 1);
+  return formatSignificant(round(value / step) * step, digits);
+}
 
-/** @returns {string} Accepted answer range, such as "89.4 – 94.9 MeV" or "1748 – 1856 MeV". */
 function acceptedRangeText(expected, tolerance, unitLabel) {
-  const low = formatRangeLimit(expected * (1 - tolerance));
-  const high = formatRangeLimit(expected * (1 + tolerance));
+  if (tolerance === 0) return expected + " " + unitLabel;
+  const low = formatRangeLimit(expected - Math.abs(expected) * tolerance, Math.ceil);
+  const high = formatRangeLimit(expected + Math.abs(expected) * tolerance, Math.floor);
   return `${low} – ${high} ${unitLabel}`;
 }
 
@@ -820,13 +828,14 @@ export function buildQuestion(templateId, { mode, studentNumber, seed } = {}) {
       options: Object.freeze(options.map((option) => Object.freeze({ ...option }))),
       correctOptionId: template.correctOptionId,
       explanationTh: template.explanationTh,
+      ...(template.explanationSourceTh && { explanationSourceTh: template.explanationSourceTh }),
       params: Object.freeze({})
     });
   }
 
   const params = mode === 'standard' ? { ...template.standard } : generateRandomParams(template, studentNumber, seed);
   const built = template.build(params);
-  const tolerance = APP_CONFIG.numericAnswerTolerance;
+  const { tolerance } = template;
   const decimals = built.decimals;
   return Object.freeze({
     ...base,

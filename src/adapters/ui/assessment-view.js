@@ -168,7 +168,9 @@ export function createQuestionForm(question, { idPrefix, number, value = '', dis
       'p',
       'text-xs text-slate-600 leading-relaxed',
       `ตอบเป็นตัวเลขในหน่วย ${question.unitLabel} ใช้จุดเป็นจุดทศนิยม เช่น 0.167 หรือ 7.94e-15 หรือ 7.94×10^-15 ` +
-        `(ยอมรับความคลาดเคลื่อนไม่เกิน ±${Math.round(question.tolerance * 100)}% จากค่าที่คำนวณได้)`
+        (question.tolerance === 0
+          ? "(คำตอบต้องตรงทุกหลัก)"
+          : `(ยอมรับความคลาดเคลื่อนไม่เกิน ±${Math.round(question.tolerance * 100)}% จากค่าที่คำนวณได้)`)
     );
     hint.id = `${idPrefix}-hint`;
     field.append(label, row, hint);
@@ -221,6 +223,7 @@ export function createSolution(question) {
     );
     const why = el('div', 'rounded-xl bg-slate-50 border border-slate-200 px-4 py-2');
     why.append(el('div', 'text-xs font-bold text-slate-600', 'เหตุผล'), el('p', 'text-sm text-slate-900 leading-relaxed', question.explanationTh));
+    if (question.explanationSourceTh) why.append(el('p', 'text-xs text-slate-600', question.explanationSourceTh));
     box.append(answer, why);
     return box;
   }
