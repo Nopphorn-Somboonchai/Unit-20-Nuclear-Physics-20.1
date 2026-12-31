@@ -4,7 +4,7 @@
 
 [![Standard](https://img.shields.io/badge/Physics_Learning_Standard-v1.13.0-orange.svg)](.agents/skills/physics-learning-standard/SKILL.md)
 [![Status](https://img.shields.io/badge/Status-R1--POLISH_local_only-blue.svg)](#1-ข้อมูลและอัตลักษณ์ของโครงการ-project-identity)
-[![Tests](https://img.shields.io/badge/Tests-225_Node_%2B_79_E2E-success.svg)](#8-การทดสอบและการตรวจสอบความถูกต้อง-validation-and-testing)
+[![Tests](https://img.shields.io/badge/Tests-225_Node_%2B_80_E2E-success.svg)](#8-การทดสอบและการตรวจสอบความถูกต้อง-validation-and-testing)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 > [!IMPORTANT]
@@ -203,7 +203,7 @@
 npm ci               # ติดตั้ง dependency ตาม package-lock.json
 npm run build        # สร้าง assets/styles/style.css และ dist/bundle.js
 npm test             # Node tests 8 ไฟล์ (225 checks)
-npm run test:e2e     # E2E บน Chromium 6 ไฟล์ (79 tests) ต้องไม่มีโปรแกรมอื่นใช้พอร์ต 8080
+npm run test:e2e     # E2E บน Chromium 6 ไฟล์ (80 tests) ต้องไม่มีโปรแกรมอื่นใช้พอร์ต 8080
 npm run serve        # เปิดเว็บที่ http://localhost:8080
 ```
 
@@ -233,7 +233,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .agents/skills/physics-learn
 | [`tests/assessment.test.js`](tests/assessment.test.js) | คลังโจทย์ 7/8/5, โหมดสุ่ม, การตรวจคำตอบ, EXAM01 และ schema | 71 |
 | [`tests/integration.test.js`](tests/integration.test.js) | ชั้นสถาปัตยกรรม, ไม่มีเศษของ 19.3, ตัวเลขบนหน้าเว็บตรงกับโมดูลฟิสิกส์ | 59 |
 | [`tests/r1-polish.test.js`](tests/r1-polish.test.js) | ชุดข้อมูลมาตรฐาน เกณฑ์รายข้อ และคำตอบตรงทุกหลัก | 5 |
-| [`tests/e2e/`](tests/e2e) | smoke, scroll-regions, SIM01, SIM02, INFO01, practice-assessment ที่ 320/390/768/1280 px | 79 |
+| [`tests/e2e/`](tests/e2e) | smoke, scroll-regions, SIM01, SIM02, INFO01, practice-assessment ที่ 320/390/768/1280 px | 80 |
 
 ผลการรันและรายการที่ NOT RUN อยู่ใน [PROJECT_STATE.md](PROJECT_STATE.md#7-ผลการตรวจสอบ)
 
