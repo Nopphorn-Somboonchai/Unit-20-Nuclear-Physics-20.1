@@ -4,7 +4,7 @@
 
 [![Standard](https://img.shields.io/badge/Physics_Learning_Standard-v1.13.0-orange.svg)](.agents/skills/physics-learning-standard/SKILL.md)
 [![Status](https://img.shields.io/badge/Status-R1--POLISH_local_only-blue.svg)](#1-ข้อมูลและอัตลักษณ์ของโครงการ-project-identity)
-[![Tests](https://img.shields.io/badge/Tests-224_Node_%2B_79_E2E-success.svg)](#8-การทดสอบและการตรวจสอบความถูกต้อง-validation-and-testing)
+[![Tests](https://img.shields.io/badge/Tests-225_Node_%2B_79_E2E-success.svg)](#8-การทดสอบและการตรวจสอบความถูกต้อง-validation-and-testing)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 > [!IMPORTANT]
@@ -202,7 +202,7 @@
 ```bash
 npm ci               # ติดตั้ง dependency ตาม package-lock.json
 npm run build        # สร้าง assets/styles/style.css และ dist/bundle.js
-npm test             # Node tests 8 ไฟล์ (224 checks)
+npm test             # Node tests 8 ไฟล์ (225 checks)
 npm run test:e2e     # E2E บน Chromium 6 ไฟล์ (79 tests) ต้องไม่มีโปรแกรมอื่นใช้พอร์ต 8080
 npm run serve        # เปิดเว็บที่ http://localhost:8080
 ```
